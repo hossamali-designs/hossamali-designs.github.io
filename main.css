@@ -163,3 +163,29 @@
 .pf-hero-actions{margin-top:14px;gap:8px}
 .pf-avatar-stage{max-width:176px;margin-top:14px}
 }
+
+/* ===== desktop hero type scale: one step up, approved Dec 11 ===== */
+@media (min-width:768px){
+  .pf-hero .pf-kicker{font-size:17px;line-height:1.4;letter-spacing:.12em}
+  .pf-hero .pf-intro{font-size:20px;line-height:1.6;max-width:42ch}
+  .pf-hero .pf-picker-label{font-size:clamp(24px,2.2vw,30px)}
+  .pf-hero .pf-picker-chip{font-size:18px!important;flex:0 0 auto}
+  .pf-hero .pf-picker-options{flex-wrap:wrap}
+}
+
+/* ===== desktop hero: type scale + vertical composition (approved Dec 11) ===== */
+@media (min-width:768px){
+  .pf-hero .pf-kicker{font-size:17px;line-height:1.4;letter-spacing:.12em}
+  .pf-hero .pf-intro{font-size:20px;line-height:1.6;max-width:42ch}
+  .pf-hero .pf-picker-label{font-size:clamp(24px,2.2vw,30px)}
+  .pf-hero .pf-picker-chip{font-size:18px!important;flex:0 0 auto}
+  .pf-hero .pf-picker-options{flex-wrap:wrap}
+}
+@media (min-width:900px){
+  .pf .pf-hero{align-content:space-between;padding-top:34px;padding-bottom:40px}
+  .pf .pf-hero .pf-kicker{margin-bottom:8px}
+  .pf .pf-hero .pf-intro{margin-top:0}
+  .pf .pf-hero .pf-hero-actions{margin-top:40px}
+  .pf .pf-hero .pf-hero-picker{margin-top:56px}
+  .pf .pf-hero .pf-btn{font-size:17px}
+}
