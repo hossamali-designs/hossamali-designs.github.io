@@ -1,0 +1,505 @@
+/* ============================================================
+   main-phone-2.css - the phone layer, one file, in <head> before
+   the first paint. Replaces the CSS that main-21 .. main-29 injected
+   one <style> at a time after load. Phone only (max-width 899px).
+   ============================================================ */
+
+/* ---------- from main-21 ---------- */
+@media (max-width: 899px){
+html body,html body #root{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+html body main.file-card{padding:0!important;max-width:100%!important;width:100%!important;margin:0!important;box-sizing:border-box!important}
+html body main.file-card section,html body .pf section,html body section{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;padding-left:8%!important;padding-right:8%!important}
+html body .pf,html body #work,html body #brands,html body #services,html body #process,html body #about,html body #contact,html body #pf-sky{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+html body .pf-hero{min-height:0!important;height:auto!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
+html body .pf-hero>*{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+html body .pf-hero .pf-kicker br{display:none!important}
+html body .pf-hero .pf-btn-ghost::before,html body .pf-hero .pf-btn-ghost::after{display:none!important;content:none!important;border:0!important;width:0!important}
+}
+
+/* ---------- from main-22 ---------- */
+@media (max-width:899px){
+html body #brands{padding-top:4vw!important;padding-bottom:6vw!important}
+html body #brands .pf-brands-top{margin-bottom:4.5vw!important}
+html body #brands .pf-brands-accent{color:rgb(242,49,62)!important}
+html body #brands .pf-brandrow{height:auto!important;overflow:visible!important}
+html body #brands .pf-brandmarquee{overflow:hidden!important;display:block!important;padding:0!important;position:relative!important;box-sizing:border-box!important}
+html body #brands .pf-brandtrack{display:none!important}
+html body #brands .m22-strip{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important;touch-action:none!important;will-change:transform!important;cursor:grab!important}
+html body #brands .m22-cell{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;overflow:hidden!important;background:rgba(255,255,255,0.02)!important;border:1px solid rgba(255,255,255,0.09)!important}
+html body #brands .m22-cell img{display:block!important;width:auto!important;height:auto!important;max-width:86%!important;max-height:100%!important;object-fit:contain!important}
+html body #brands .pf-brands-statcell-inner{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0.3vw!important}
+html body #brands .pf-brands-stat-num{font-family:Aime,Georgia,serif!important;color:rgb(242,49,62)!important;font-size:7.8vw!important;line-height:0.94!important;letter-spacing:-0.02em!important;font-weight:400!important;display:flex!important;align-items:flex-start!important}
+html body #brands .pf-brands-stat-num span{font-family:inherit!important;color:inherit!important;font-size:inherit!important;font-weight:400!important;letter-spacing:inherit!important;line-height:inherit!important}
+html body #brands .pf-brands-stat-plus{font-size:6.6vw!important}
+html body #brands .pf-brands-stat-label{font-family:Aime,Georgia,serif!important;color:rgb(244,239,236)!important;font-size:3.6vw!important;line-height:1.1!important;letter-spacing:-0.01em!important;font-weight:400!important}
+html body .pf-hero .pf-swash-box,html body .pf-swash-box{display:none!important}
+html body h1 em,html body h2 em,html body h3 em{color:rgb(242,49,62)!important}
+html body .pf-hero h1 em,html body .pf-hero .pf-qa em{color:rgb(239,27,44)!important}
+html body .pf-c2-title em{color:rgb(255,45,63)!important}
+html body .pf-subhead,html body .file-group-label{color:rgb(255,255,255)!important}
+html body .pf-topbar.pf-nav-open .pf-nav{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;height:100vh!important;height:100dvh!important;width:84vw!important;max-width:360px!important;margin:0!important;padding:calc(16vw) 8vw 10vw!important;background:#0e0b0c!important;border-left:1px solid rgba(255,255,255,0.08)!important;box-shadow:-24px 0 60px rgba(0,0,0,0.55)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1.2vw!important;transform:translateX(0)!important;visibility:visible!important;opacity:1!important;z-index:80!important;overflow-y:auto!important;box-sizing:border-box!important}
+html body .pf-nav{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;height:100vh!important;height:100dvh!important;width:84vw!important;max-width:360px!important;margin:0!important;padding:calc(16vw) 8vw 10vw!important;background:#0e0b0c!important;border-left:1px solid rgba(255,255,255,0.08)!important;box-shadow:-24px 0 60px rgba(0,0,0,0.55)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1.2vw!important;transform:translateX(105%)!important;visibility:hidden!important;opacity:0!important;z-index:80!important;overflow-y:auto!important;box-sizing:border-box!important;transition:transform .34s cubic-bezier(.22,.61,.36,1),opacity .24s ease,visibility 0s linear .34s!important}
+html body .pf-topbar.pf-nav-open .pf-nav{transition:transform .34s cubic-bezier(.22,.61,.36,1),opacity .24s ease,visibility 0s!important}
+html body .pf-nav .pf-nav-link{display:block!important;width:100%!important;font-size:6.4vw!important;line-height:1.1!important;padding:3.4vw 0!important;border-bottom:1px solid rgba(255,255,255,0.09)!important;text-align:left!important}
+html body .m22-scrim{position:fixed!important;inset:0!important;background:rgba(0,0,0,0.6)!important;opacity:0!important;pointer-events:none!important;transition:opacity .3s ease!important;z-index:70!important}
+html body .pf-topbar.pf-nav-open .m22-scrim{opacity:1!important;pointer-events:auto!important}
+html body .pf-hero .pf-avatar-stage{overflow:visible!important}
+}
+
+/* ---------- from main-26 ---------- */
+@media (max-width:899px){
+html body .pf-avatar-stage .pf-avatar-img{transition:opacity .5s ease!important;z-index:1!important}
+html body .pf-avatar-stage .pf-avatar-img.pf-pose-on{transition:opacity .5s ease!important;z-index:2!important}
+html body #brands .m22-strip{display:none!important}
+html body #brands .pf-brandmarquee .pf-brandrow{display:none!important}
+html body #brands .pf-brandmarquee{gap:0!important}
+html body #brands .pf-brandmarquee{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,1) 12%,rgba(0,0,0,1) 88%,rgba(0,0,0,0) 100%)!important;mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,1) 12%,rgba(0,0,0,1) 88%,rgba(0,0,0,0) 100%)!important}
+html body #brands .m26-rows{display:flex;flex-direction:column;width:100%;touch-action:pan-y}
+html body #brands .m26-row{display:flex;flex-shrink:0;align-items:center}
+html body #brands .m26-card{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;overflow:hidden;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.09)}
+html body #brands .m26-card img{display:block;width:auto;height:auto;max-width:74%;max-height:58%;object-fit:contain}
+}
+
+/* ---------- from main-27 ---------- */
+@media (max-width:899px){
+html body .pf-cav-vp,html body .pf .pf-cav-vp{perspective:1400px!important;perspective-origin:50% 45%!important;overflow:hidden!important}
+html body .pf-cav-side-l img,html body .pf .pf-cav-side-l img{transform:rotateY(24deg)!important;transform-origin:100% 50%!important}
+html body .pf-cav-side-r img,html body .pf .pf-cav-side-r img{transform:rotateY(-24deg)!important;transform-origin:0 50%!important}
+html body .pf-cav-main,html body .pf .pf-cav-main{transform-style:preserve-3d!important}
+html body .pf-selected-work .pf-work-imgwrap{aspect-ratio:1/1!important;height:auto!important;overflow:hidden!important;display:block!important}
+html body .pf-selected-work .pf-work-imgwrap .pf-cycle-img{aspect-ratio:1/1!important;width:100%!important;height:100%!important;object-fit:cover!important}
+html body .pf-selected-work .pf-work-grid{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:4vw!important;row-gap:6vw!important;width:100%!important;height:auto!important}
+html body .pf-selected-work .pf-reveal-img{aspect-ratio:auto!important;height:auto!important;width:100%!important;position:relative!important;transform:none!important}
+html body .pf-selected-work .pf-work-card{width:100%!important;height:auto!important;display:block!important;position:relative!important}
+html body .pf-selected-work .pf-work-name{font-size:4vw!important;line-height:1.15!important;margin-top:2vw!important}
+html body .pf-selected-work .pf-work-meta{font-size:3vw!important;line-height:1.3!important;margin-top:0.8vw!important}
+html body .pf-selected-work .pf-work-tag{font-size:2.7vw!important}
+html body .pf-selected-work .pf-work-card{border:1.5px solid rgba(242,49,62,0.9)!important;border-radius:16px!important;background:rgb(13,10,11)!important;overflow:hidden!important;box-shadow:rgba(242,49,62,0.7) 0 0 0 1px,rgba(242,49,62,0.6) 0 0 4.6vw 0.5vw,rgba(242,49,62,0.38) 0 0 11vw 2.6vw,rgba(242,49,62,0.2) 0 0 23vw 6.8vw,rgba(242,49,62,0.18) 0 0 6.8vw inset!important;transition:border-color 0.22s,box-shadow 0.22s,transform 0.22s!important}
+html body .pf-selected-work .pf-work-card:active{border-color:rgba(242,49,62,1)!important}
+}
+
+/* ---------- from main-28 ---------- */
+@media (max-width:899px){
+html body .pf-capability-num{width:16vw!important;height:16vw!important;min-width:0!important;min-height:0!important;display:block!important;margin:0 0 1.6vw!important;-webkit-mask-size:contain!important;mask-size:contain!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:50% 50%!important;mask-position:50% 50%!important}
+html body #services .m15-ic{width:6.6vw!important;height:6.6vw!important;-webkit-mask-size:contain!important;mask-size:contain!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:50% 50%!important;mask-position:50% 50%!important}
+}
+
+/* ---------- from main-29 ---------- */
+@media (max-width:899px){
+html body .pf-contact2 .pf-c2-head,html body .pf-contact2 .pf-c2-bulb{display:none!important}
+html body .pf-contact2{padding-top:0!important;margin-top:0!important}
+html body .pf-contact2 .pf-c2-panel{padding-top:2.5vw!important;margin-top:0!important}
+html body .pf-contact2 .pf-c2-chip-label{white-space:normal!important;font-size:2.9vw!important;line-height:1.15!important;text-align:left!important}
+html body .pf-contact2 .pf-c2-chip{flex:1 1 0!important;min-width:0!important}
+}
+
+/* ---------- phone: one settle, no late re-layout ---------- */
+@media (max-width:899px){
+/* top bar: the talk pill lives in the bar, the old hero pill is retired */
+html:root:root body .m19-talk{display:none!important}
+html:root:root body .pf-topbar .pf-nav-talk{display:flex!important}
+html:root:root body .pf-topbar{height:13.3vw!important;padding:0 8%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box!important}
+html:root:root body .pf-nav-talk{display:flex!important;align-items:center!important;justify-content:center!important;position:absolute!important;right:15vw!important;top:50%!important;transform:translateY(-50%)!important;height:8.6vw!important;padding:0 3.4vw!important;border-radius:999px!important;font-size:3.2vw!important;margin:0!important;z-index:4!important;overflow:visible!important}
+html:root:root body .pf-nav-talk span{font-size:3.2vw!important}
+html:root:root body .pf-nav-talk svg{width:3.6vw!important;height:3.6vw!important}
+
+/* hero: exactly one phone screen tall, avatar the last thing on it */
+html:root:root body .pf-hero{height:100svh!important;min-height:100svh!important;max-height:100svh!important;padding:13.3vw 8% 0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden!important;box-sizing:border-box!important;background-image:none!important;background-color:transparent!important}
+html:root:root body .pf-hero .pf-kicker{font-size:2.7vw!important;letter-spacing:.05em!important;white-space:nowrap!important;margin:4.6vw 0 0!important;position:static!important;display:block!important;width:100%!important}
+html:root:root body .pf-hero .pf-qa{margin-top:4.3vw!important;font-size:9.43vw!important;line-height:1.02!important;letter-spacing:-.02em!important;width:100%!important;max-width:100%!important}
+html:root:root body .pf-hero .pf-qa .pf-line,
+html:root:root body .pf-hero .pf-qa .pf-line>span,
+html:root:root body .pf-hero .pf-qa em,
+html:root:root body .pf-hero .pf-qa em>span{display:block!important;white-space:normal!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+html:root:root body .pf-hero .pf-qa br{display:none!important}
+html:root:root body .pf-hero .pf-intro{margin-top:2.8vw!important;font-size:3.2vw!important;line-height:1.17!important;max-width:100%!important}
+html:root:root body .pf-hero .pf-hero-actions{margin-top:3.2vw!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:1.7vw!important;width:100%!important;z-index:3!important;position:relative!important}
+html:root:root body .pf-hero .pf-hero-actions .pf-btn-primary{grid-column:1 / -1!important;height:9vw!important;min-height:0!important;max-height:none!important;border-radius:999px!important;font-size:3.4vw!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important}
+html:root:root body .pf-hero .pf-hero-actions .pf-btn-ghost{height:8.6vw!important;min-height:0!important;max-height:none!important;width:100%!important;border:1px solid rgba(244,239,236,.28)!important;border-left:1px solid rgba(244,239,236,.28)!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:3.2vw!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:1.6vw!important;padding:0 2vw!important;margin-left:0!important}
+
+/* avatar: one pose at a time, crossfaded; question mark beside the head */
+html:root:root body .pf-hero .pf-avatar-stage{margin:auto auto 5vw!important;width:52vw!important;max-width:220px!important;height:auto!important;aspect-ratio:1/1!important;min-height:0!important;max-height:none!important;overflow:visible!important;transform:none!important;position:relative!important;z-index:0!important;flex:0 0 auto!important;align-self:center!important}
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-parallax,
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-tilt{height:100%!important;width:100%!important;position:relative!important;inset:auto!important;top:0!important;left:0!important;transform:none!important;overflow:visible!important}
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-idle{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;transform:none!important;overflow:visible!important}
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-idle>.pf-avatar-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;scale:none!important;translate:none!important;opacity:0!important;transition:opacity .55s ease!important;z-index:1!important;will-change:opacity!important}
+html:root:root body .pf-hero .pf-avatar-stage:not(.pf-phone-curious) .pf-avatar-idle>.pf-avatar-img:nth-of-type(1){opacity:1!important;z-index:2!important}
+html:root:root body .pf-hero .pf-avatar-stage.pf-phone-curious .pf-avatar-idle>.pf-avatar-img:nth-of-type(2){opacity:1!important;z-index:2!important}
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-fx{display:none!important}
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-fx.pf-fx-mark{display:block!important;position:absolute!important;left:calc(100% + 2vw)!important;right:auto!important;top:1vw!important;bottom:auto!important;width:11vw!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:left top!important;opacity:0!important;transform:scale(.42) translate(-2vw,2vw)!important;transform-origin:0% 100%!important;transition:opacity .26s ease,transform .55s cubic-bezier(.34,1.56,.64,1)!important;z-index:3!important;pointer-events:none!important}
+html:root:root body .pf-hero .pf-avatar-stage.pf-phone-curious .pf-avatar-fx.pf-fx-mark{opacity:1!important;transform:scale(1) translate(0,0)!important}
+
+/* brands: no pull-up (the hero ends on the avatar), fixed marquee height so
+   the rows never change the section's height after they are built */
+html:root:root body #brands{transform:none!important;margin-bottom:0!important;padding-top:6vw!important;padding-bottom:6vw!important}
+html:root:root body #brands .pf-brandmarquee{height:54.4vw!important;overflow:hidden!important;display:block!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+html:root:root body #brands .m26-rows{display:flex!important;flex-direction:column!important;width:100%!important;height:54.4vw!important;row-gap:2.6vw!important;touch-action:pan-y!important}
+html:root:root body #brands .m26-row{display:flex!important;align-items:center!important;flex:0 0 auto!important;height:16.4vw!important;column-gap:2.6vw!important;will-change:transform!important}
+html:root:root body #brands .m26-card{width:40vw!important;height:16.4vw!important;border-radius:3.4vw!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;overflow:hidden!important;background:rgba(255,255,255,.02)!important;border:1px solid rgba(255,255,255,.09)!important}
+html:root:root body #brands .m26-card img{display:block!important;width:auto!important;height:auto!important;max-width:74%!important;max-height:58%!important;object-fit:contain!important}
+html:root:root body #brands .pf-brands-para{padding-left:0!important;border-left:0!important}
+html:root:root body #brands .pf-brands-stat-num{font-size:17.5vw!important;line-height:.92!important}
+html:root:root body #brands .pf-brands-stat-plus{font-size:14.5vw!important;line-height:.92!important}
+
+/* contact: the three chips in one row */
+html:root:root body .pf-contact2 .pf-c2-chips{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:2vw!important;width:100%!important}
+
+/* Selected Work: one card per row, square art, no snap on this section */
+html:root:root body .pf-selected-work .pf-work-grid{display:grid!important;grid-template-columns:1fr!important;column-gap:0!important;row-gap:6vw!important;width:100%!important;height:auto!important}
+html:root:root body .pf-selected-work .pf-work-card{width:100%!important;max-width:100%!important;height:auto!important}
+html:root:root body .pf-selected-work .pf-work-imgwrap{width:100%!important}
+html:root:root body .pf-selected-work .pf-work-imgwrap{aspect-ratio:1/1!important;height:auto!important}
+
+/* scroll: one section per screen, proximity snap so tall sections still scroll */
+html:root:root body #root{scroll-snap-type:y mandatory!important;scroll-behavior:smooth!important;scroll-padding-top:13.3vw!important;overscroll-behavior-y:contain!important}
+html:root:root body .pf>section,
+html:root:root body .pf>.pf-work-anchor,
+html:root:root body .pf>.file-group,
+html:root:root body .pf>.pf-reveal{scroll-snap-align:start!important;scroll-snap-stop:always!important;min-height:100svh!important;box-sizing:border-box!important}
+html:root:root body .pf>.pf-hero{min-height:100svh!important;height:100svh!important}
+html:root:root body #work,html:root:root body .pf-selected-work{scroll-snap-align:none!important;scroll-snap-stop:normal!important;min-height:0!important}
+}
+
+/* ---------- Latest Projects depth, brand note, section heads ---------- */
+@media (max-width:899px){
+html:root:root body .pf-cav-arrow,
+html:root:root body .pf-cav-arrows,
+html:root:root body .pf-cav-next,
+html:root:root body .pf-cav-prev{display:none!important}
+html:root:root body .pf-cav-vp{perspective:1400px!important;perspective-origin:50% 45%!important;overflow:hidden!important}
+html:root:root body .pf-cav-vp .pf-cav-slot{transform-style:preserve-3d!important;transform:rotateX(var(--pf-tx,0deg)) rotateY(var(--pf-ty,0deg))!important;transition:transform .4s cubic-bezier(.22,.61,.36,1)!important;will-change:transform!important}
+html:root:root body .pf-cav-vp.pf-tilting .pf-cav-card{transition:transform .08s linear!important}
+@keyframes pf-lean{0%{transform:perspective(1100px) rotateY(-9deg) rotateX(4deg) scale(.97)}100%{transform:perspective(1100px) rotateY(0deg) rotateX(2deg) scale(1)}}
+html:root:root body .pf-cav-vp .pf-cav-card{overflow:hidden!important;border-radius:18px!important;box-shadow:0 18px 40px rgba(0,0,0,.55)!important;transform:perspective(1100px) rotateX(2deg) rotateY(0deg)!important;transition:transform .45s cubic-bezier(.22,.61,.36,1)!important;transform-style:preserve-3d!important;will-change:transform!important}
+html:root:root body .pf-cav-vp .pf-cav-slot.m4-on .pf-cav-card{animation:pf-lean .8s cubic-bezier(.22,.61,.36,1)}
+html:root:root body .pf-cav-vp.pf-tilting .pf-cav-card{transition:transform .08s linear!important}
+html:root:root body .pf-cav-vp .pf-cav-card img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;display:block!important;border-radius:inherit!important;left:0!important;top:0!important}
+html:root:root body .pf-cav-vp .pf-cav-refl{display:none!important}
+html:root:root body #brands .pf-brands-note{display:none!important}
+html:root:root body .file-group-label{font-size:2.8vw!important;letter-spacing:.06em!important;text-align:left!important;margin-left:0!important}
+html:root:root body .file-group-heading,
+html:root:root body .pf-process-display{font-size:7.7vw!important;line-height:1.08!important;text-align:left!important;margin-left:0!important}
+html:root:root body #work .file-group-head{padding-left:0!important;padding-right:0!important}
+}
+/* brands: self-contained, reserves its rows, clear space above and below */
+@media (max-width:899px){
+html:root:root body #brands{overflow:hidden!important;contain:paint!important;padding-top:10vw!important;padding-bottom:10vw!important}
+html:root:root body #brands .pf-brandmarquee{overflow:hidden!important;contain:paint!important;height:54.4vw!important;max-height:54.4vw!important;margin-top:2vw!important}
+html:root:root body #brands .m26-rows{overflow:hidden!important;height:54.4vw!important;max-height:54.4vw!important}
+html:root:root body .pf-cav-vp{overflow:hidden!important}
+}
+
+/* ---------- heading accent, brands distribution guard ---------- */
+@media (max-width:899px){
+html:root:root body .file-group-heading em,
+html:root:root body .pf-process-display em{color:rgb(242,49,62)!important;font-style:italic!important}
+html:root:root body #brands .pf-brands-foot{margin-top:0!important}
+}
+
+/* ---------- Selected Work: wide landscape panels ---------- */
+@media (max-width:899px){
+html:root:root body .pf-selected-work .pf-work-imgwrap{aspect-ratio:16/10!important;height:auto!important;border-radius:16px!important;overflow:hidden!important;position:relative!important}
+html:root:root body .pf-selected-work .pf-work-imgwrap img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+html:root:root body .pf-selected-work .pf-shade{position:absolute!important;inset:0!important;background:linear-gradient(to top,rgba(10,8,9,.86) 0%,rgba(10,8,9,.18) 55%,rgba(10,8,9,0) 100%)!important;opacity:1!important;display:block!important}
+html:root:root body .pf-selected-work .pf-work-name{position:absolute!important;left:4.5vw!important;right:auto!important;top:auto!important;bottom:3.6vw!important;transform:none!important;opacity:1!important;color:#fff!important;font-size:7.2vw!important;line-height:1.05!important;text-align:left!important;letter-spacing:-.01em!important;z-index:2!important}
+html:root:root body .pf-selected-work .pf-work-card{display:block!important;width:100%!important;height:auto!important;padding:0!important;background:transparent!important;border:0!important;border-radius:18px!important;overflow:hidden!important;position:relative!important;box-shadow:0 0 0 1px rgba(242,49,62,.22),0 18px 44px rgba(0,0,0,.5)!important}
+html:root:root body .pf-selected-work .pf-work-meta{display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"tag arrow" "desc arrow"!important;gap:1.4vw 4vw!important;align-items:center!important;padding:4.4vw 4.4vw 4.8vw!important;text-align:left!important}
+html:root:root body .pf-selected-work .pf-work-tag{grid-area:tag!important;font-size:2.9vw!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:rgba(244,239,236,.72)!important;text-align:left!important}
+html:root:root body .pf-selected-work .pf-work-desc{grid-area:desc!important;font-size:3.5vw!important;color:rgb(244,239,236)!important;text-align:left!important}
+html:root:root body .pf-selected-work .pf-work-view{grid-area:arrow!important;justify-self:end!important;align-self:end!important;width:11vw!important;height:11vw!important;min-width:38px!important;min-height:38px!important;border-radius:50%!important;border:1px solid rgba(242,49,62,.55)!important;background:rgba(242,49,62,.08)!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;color:transparent!important;line-height:1!important}
+html:root:root body .pf-selected-work .pf-work-view::after{content:"\2197"!important;font-size:4.2vw!important;color:rgb(242,49,62)!important;line-height:1!important}
+}
+
+@media (max-width:899px){
+html:root:root body .pf-selected-work .pf-work-intro{text-align:left!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;max-width:none!important}
+html:root:root body .pf-selected-work .pf-work-tag,
+html:root:root body .pf-selected-work .pf-work-desc{padding-right:15vw!important}
+}
+
+/* ---------- Selected Work: card composition, soft fade ---------- */
+@media (max-width:899px){
+html:root:root body .pf-selected-work .pf-work-card{background:#0f0c0d!important;border-radius:20px!important;overflow:hidden!important;box-shadow:0 0 0 1px rgba(242,49,62,.28),0 0 34px rgba(242,49,62,.10),0 20px 46px rgba(0,0,0,.55)!important}
+html:root:root body .pf-selected-work .pf-work-imgwrap{border-radius:0!important}
+html:root:root body .pf-selected-work .pf-shade{background:linear-gradient(to top,rgba(4,3,4,.94) 0%,rgba(4,3,4,.72) 14%,rgba(4,3,4,.34) 34%,rgba(4,3,4,0) 62%)!important}
+html:root:root body .pf-selected-work .pf-work-meta{grid-template-columns:1fr auto!important;align-items:end!important;padding:4vw 4vw 4.4vw!important}
+html:root:root body .pf-selected-work .pf-work-view{width:12vw!important;height:12vw!important;min-width:42px!important;min-height:42px!important;align-self:center!important;margin-bottom:0!important}
+html:root:root body .pf-selected-work .pf-work-view::after{font-size:4.6vw!important}
+}
+/* ---------- deck neighbours: artwork visible, dimmed not sheeted ---------- */
+@media (max-width:899px){
+html:root:root body .pf-cav-vp>.pf-side>img{filter:brightness(.62) saturate(.92)!important}
+html:root:root body .pf-cav-vp>.pf-side-l::after{background:linear-gradient(to left,rgba(4,3,4,0) 34%,rgba(4,3,4,.78) 100%)!important}
+html:root:root body .pf-cav-vp>.pf-side-r::after{background:linear-gradient(to right,rgba(4,3,4,0) 34%,rgba(4,3,4,.78) 100%)!important}
+}
+/* ---------- Skills & tools: one screen, content distributed ---------- */
+@media (max-width:899px){
+html:root:root body #services{display:flex!important;flex-direction:column!important;justify-content:space-between!important;height:100svh!important;min-height:100svh!important;max-height:100svh!important;overflow:hidden!important;padding-top:5vw!important;padding-bottom:5vw!important;box-sizing:border-box!important}
+html:root:root body #services>*{flex:0 0 auto!important}
+html:root:root body #services>.file-group-head{margin-bottom:1.5vw!important}
+html:root:root body #services .pf-services{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;min-height:0!important;overflow:hidden!important;margin:0!important}
+html:root:root body #services .pf-services>.pf-reveal{flex:0 0 auto!important}
+html:root:root body #services .pf-service{padding:2vw 0!important}
+html:root:root body #services .pf-service-detail{font-size:3vw!important;line-height:1.26!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html:root:root body #services .pf-statnum{font-size:6.8vw!important;line-height:1!important}
+html:root:root body #services .pf-stat{padding:2.4vw 2vw!important}
+html:root:root body #services .pf-statlabel{font-size:2.7vw!important;line-height:1.2!important}
+html:root:root body #services .pf-subhead{margin:1.4vw 0!important}
+}
+
+/* ---------- Selected Work: visible card surface + deck neighbour artwork slices ---------- */
+@media (max-width:899px){
+html:root:root body .pf-selected-work .pf-work-card{background:#171314!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 0 0 1px rgba(242,49,62,.26),0 0 40px rgba(242,49,62,.12),0 20px 46px rgba(0,0,0,.55)!important}
+html:root:root body .pf-cav-vp>.pf-side-l>img{object-position:72% 50%!important;transform:scale(1.28)!important;transform-origin:right center!important}
+html:root:root body .pf-cav-vp>.pf-side-r>img{object-position:28% 50%!important;transform:scale(1.28)!important;transform-origin:left center!important}
+}
+
+/* ---------- Skills: fit one screen without clipping + service row arrow ---------- */
+@media (max-width:899px){
+html:root:root body #services{justify-content:flex-start!important;gap:26px!important;padding:10px 0 24px!important}
+html:root:root body #services>.pf-subhead{margin:0!important}
+html:root:root body .pf-service{position:relative!important;padding-right:58px!important}
+html:root:root body .pf-service::after{content:"\2197"!important;position:absolute;right:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(242,49,62,.55);color:#f2313e;display:grid;place-items:center;font-size:15px;line-height:1}
+}
+
+/* ---------- About: one screen ---------- */
+@media (max-width:899px){
+html:root:root body #about{height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:14px 0 20px!important;gap:10px!important}
+html:root:root body .pf-about-photo{width:62%!important;height:196px!important;margin:0 auto!important;object-fit:cover!important;object-position:50% 16%!important;border-radius:18px!important}
+html:root:root body .pf-about-motto{font-size:15px!important;line-height:1.35!important;text-align:center!important;margin:0!important}
+html:root:root body #about .pf-reveal{height:auto!important}
+html:root:root body .pf-about-grid{display:block!important}
+html:root:root body .pf-about{display:block!important}
+html:root:root body #about .file-text{display:block!important;height:auto!important}
+html:root:root body #about .file-p{font-size:12.5px!important;line-height:1.45!important;margin:0 0 7px!important}
+html:root:root body #about .file-rows{gap:0!important}
+html:root:root body #about .file-row{height:auto!important;min-height:0!important;padding:7px 0!important}
+html:root:root body #about .file-row-body{gap:0!important}
+html:root:root body #about .file-row-main{gap:0!important}
+}
+
+/* ---------- Process + Contact: one screen ---------- */
+@media (max-width:899px){
+html:root:root body #process{height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:16px!important;padding:10px 0 16px!important}
+html:root:root body #process .file-group-label{margin:0!important}
+html:root:root body .pf-process-heading{height:auto!important;margin:0!important;font-size:27px!important;line-height:1.12!important}
+html:root:root body #process .pf-process{height:auto!important}
+html:root:root body #contact{height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:8px 0 14px!important;gap:8px!important}
+html:root:root body #contact .pf-contact2{height:auto!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+html:root:root body #contact .pf-contact2>*{margin:0!important}
+}
+
+/* ---------- Process: four steps inside one screen; Contact: panel inside one screen ---------- */
+@media (max-width:899px){
+html:root:root body #process{overflow:hidden!important;justify-content:flex-start!important;gap:10px!important}
+html:root:root body .pf-process-heading{font-size:24px!important}
+html:root:root body #process img{height:150px!important;max-height:150px!important;width:auto!important;margin:0 auto!important;display:block!important}
+html:root:root body #process .pf-process{gap:4px!important}
+html:root:root body #process .pf-process>*{padding:6px 0!important;height:auto!important;min-height:0!important}
+html:root:root body #process .pf-process .pf-reveal{height:auto!important}
+html:root:root body #process .pf-process p{font-size:11.5px!important;line-height:1.35!important;margin:0!important}
+html:root:root body #process .pf-process h3,html:root:root body #process .pf-process strong{font-size:14px!important}
+html:root:root body #contact{overflow:hidden!important;justify-content:flex-start!important;gap:6px!important}
+html:root:root body .pf-c2-panel{height:auto!important;gap:8px!important}
+html:root:root body .pf-c2-panel>*{margin:0!important}
+}
+
+/* ---------- Process: kill the float wrapper dead space, compact steps ---------- */
+@media (max-width:899px){
+html:root:root body #process .pf-pa-float{height:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+html:root:root body #process .pf-process{gap:4px!important}
+html:root:root body #process .pf-process .pf-reveal{height:94px!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+html:root:root body #process .pf-process .pf-reveal>*{padding:9px 12px!important;height:100%!important}
+html:root:root body #process .pf-process p{font-size:11px!important;line-height:1.3!important}
+html:root:root body .pf-c2-panel .pf-c2-opts{gap:8px!important}
+html:root:root body .pf-c2-panel button,html:root:root body .pf-c2-panel [role=button]{padding-top:8px!important;padding-bottom:8px!important}
+}
+
+/* ---------- Process: natural step heights, no clipping, dead space removed ---------- */
+@media (max-width:899px){
+html:root:root body #process .pf-process .pf-reveal{height:auto!important;overflow:visible!important;padding:0!important}
+html:root:root body #process .pf-process{gap:2px!important}
+html:root:root body #process{gap:8px!important}
+html:root:root body #contact .pf-contact2{gap:6px!important}
+html:root:root body #contact .pf-c2-panel{gap:6px!important}
+html:root:root body #contact .pf-c2-panel button,html:root:root body #contact .pf-c2-panel [role=button]{padding:7px 10px!important}
+}
+
+/* ---------- Process: close gap under the character; Contact: trim to one screen ---------- */
+@media (max-width:899px){
+html:root:root body #process .pf-pa-float{margin-bottom:0!important}
+html:root:root body #process .pf-process{margin-top:0!important}
+html:root:root body #contact .pf-c2-panel>div:first-of-type{flex-wrap:wrap!important;overflow:visible!important;gap:6px!important}
+html:root:root body #contact .pf-c2-panel h2{font-size:23px!important;margin:0!important}
+html:root:root body #contact .pf-c2-panel label,html:root:root body #contact .pf-c2-panel .pf-c2-opt{min-height:0!important;padding:9px 10px!important}
+}
+
+/* ---------- Process: clear the sticky header; Contact: chips wrap, no character bleed; About: Let's Talk pill ---------- */
+@media (max-width:899px){
+html:root:root body #process{padding-top:56px!important;justify-content:flex-start!important;gap:6px!important}
+html:root:root body #process img{height:112px!important;max-height:112px!important}
+html:root:root body #process .pf-process .pf-reveal>*{padding:7px 10px!important}
+html:root:root body #contact .pf-c2-chips{flex-wrap:wrap!important;overflow:visible!important}
+html:root:root body #contact .pf-cta-avatar,html:root:root body #contact .pf-cta-left img{display:none!important}
+html:root:root body #contact .pf-cta-left{height:0!important;overflow:hidden!important}
+html:root:root body #about .pf-about-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:16px 0 4px;padding:15px 18px;border:1px solid rgba(242,49,62,.55);border-radius:999px;background:rgba(242,49,62,.07);color:#fff;font-size:14px;letter-spacing:.02em;text-decoration:none;box-shadow:0 0 26px rgba(242,49,62,.18)}
+}
+
+/* ---------- Contact: hide the stray 3D head, fit the wrapped chips row inside one screen ---------- */
+@media (max-width:899px){
+html:root:root body #contact .pf-c2-head{display:none!important}
+html:root:root body #contact .pf-c2-chips{gap:6px!important;margin:0!important}
+html:root:root body #contact .pf-c2-chips>*{padding:7px 12px!important;font-size:12px!important}
+html:root:root body #contact .pf-brief-q{font-size:20px!important;margin:2px 0!important}
+html:root:root body #contact .pf-c2-panel{gap:5px!important}
+html:root:root body #contact .pf-c2-panel label,html:root:root body #contact .pf-c2-panel .pf-c2-opt{padding:8px 10px!important}
+html:root:root body #contact .pf-c2-panel p{margin:0!important}
+}
+
+/* ---------- Contact: keep the eyebrow + headline block, hide only the stray head ---------- */
+@media (max-width:899px){
+html:root:root body #contact .pf-cta-left{height:auto!important;overflow:visible!important}
+html:root:root body #contact .pf-cta-left img,html:root:root body #contact .pf-cta-avatar{display:none!important}
+html:root:root body #contact .pf-c2-head{display:none!important}
+}
+
+/* ---------- Header clearance: every snapped section starts below the sticky bar ---------- */
+@media (max-width:899px){
+html:root:root body #services{padding-top:52px!important;gap:18px!important}
+html:root:root body #contact{padding-top:52px!important}
+html:root:root body #process{padding-top:56px!important}
+html:root:root body #about{padding-top:52px!important}
+}
+
+/* ---------- Header clearance, second pass: kicker fully clear on contact; skills back inside 844 ---------- */
+@media (max-width:899px){
+html:root:root body #contact{padding-top:82px!important}
+html:root:root body #services{padding-top:48px!important;gap:16px!important}
+}
+
+/* ---------- Skills: all five services inside one screen, arrows inside the rows ---------- */
+@media (max-width:899px){
+html:root:root body #services{padding-top:44px!important;gap:10px!important}
+html:root:root body .pf-services{height:auto!important;overflow:visible!important;gap:8px!important}
+html:root:root body .pf-service{padding:8px 12px!important;border-radius:14px!important}
+html:root:root body .pf-service-name{font-size:13.5px!important;padding-right:44px!important}
+html:root:root body .pf-service-detail{font-size:10.5px!important;line-height:1.3!important;padding-right:44px!important}
+html:root:root body .pf-service::after{right:10px!important;width:26px!important;height:26px!important;font-size:12px!important}
+}
+
+/* ---------- Skills: rows keep their own height and fit inside one screen ---------- */
+@media (max-width:899px){
+html:root:root body #services{gap:8px!important}
+html:root:root body .pf-services{flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important;gap:6px!important}
+html:root:root body .pf-service{padding:6px 10px!important;flex:0 0 auto!important;min-height:0!important}
+html:root:root body .pf-service-name{font-size:13px!important;line-height:1.2!important}
+html:root:root body .pf-service-detail{font-size:10px!important;line-height:1.25!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;max-height:25px!important}
+}
+
+/* ---------- Skills: stack the service rows as plain blocks so nothing overlaps ---------- */
+@media (max-width:899px){
+html:root:root body .pf-services{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html:root:root body .pf-services>.pf-reveal{display:block!important;height:auto!important;margin:0 0 6px!important}
+html:root:root body .pf-services>.pf-reveal:last-child{margin-bottom:0!important}
+}
+
+/* ---------- Skills: rows are positioned by the page reveal layer; put them back in flow ---------- */
+@media (max-width:899px){
+html:root:root body .pf-services{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;position:relative!important}
+html:root:root body .pf-services>.pf-reveal,html:root:root body .pf-services .pf-service{position:static!important;transform:none!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;opacity:1!important;visibility:visible!important}
+html:root:root body .pf-services>.pf-reveal{display:block!important;margin:0 0 6px!important}
+}
+
+/* ---------- Skills: beat the page's ID-scoped height rule on the service list ---------- */
+@media (max-width:899px){
+html:root:root body #services .pf-services{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
+html:root:root body #services .pf-services>.pf-reveal{display:block!important;height:auto!important;margin:0 0 6px!important;position:static!important}
+}
+
+/* ---------- Skills: stop the column flexbox from shrinking the service list ---------- */
+@media (max-width:899px){
+html:root:root body #services .pf-services{flex:0 0 auto!important;flex-shrink:0!important;flex-grow:0!important}
+html:root:root body #services>*{flex-shrink:0!important}
+}
+
+/* ---------- Skills: heading clear of the sticky header, no dead gap, five rows and the tools inside one screen ---------- */
+html:root:root body #services{padding-top:60px!important;padding-bottom:14px!important}
+html:root:root body #services .pf-stats .pf-statgrid{margin-bottom:10px!important}
+html:root:root body #services .pf-stats{margin:0!important;padding:0!important}
+html:root:root body #services .pf-capability{margin:6px 0 0!important;font-size:11.5px!important;line-height:1.35!important}
+html:root:root body #services .pf-tools{margin-top:0!important;gap:6px!important}
+html:root:root body #services .pf-chip{padding:6px 10px!important;font-size:11px!important;min-height:0!important}
+html:root:root body #services .pf-services{gap:4px!important}
+html:root:root body #services .pf-service{padding:5px 0!important;gap:2px 12px!important}
+html:root:root body #services .pf-service-name{font-size:13.5px!important;line-height:1.25!important}
+html:root:root body #services .pf-service-detail{font-size:11px!important;line-height:1.3!important}
+html:root:root body #services .pf-subhead{margin:0!important;padding:0!important}
+
+/* ---------- About: the section follows its own copy, so it cannot paint over the next section ---------- */
+html:root:root body #about{height:auto!important;min-height:0!important;overflow:visible!important}
+/* an older cached script can still add a second Let's Talk pill; the page's own pill stays */
+html:root:root body #about .pf-about-cta{display:none!important}
+
+/* ---------- About: the portrait card from his mock, motto under it ---------- */
+html:root:root body #about .pf-about-photo{display:none!important}
+html:root:root body #about .pf-about-person{position:static!important;display:block!important;height:auto!important;min-height:0!important;margin:0 0 6px!important}
+html:root:root body #about .pf-about-person::before{display:none!important}
+html:root:root body #about .pf-about-card{display:block!important;position:relative!important;inset:auto!important;width:100%!important;max-width:300px!important;aspect-ratio:4/5!important;height:auto!important;margin:0 auto!important;border-radius:26px!important;overflow:hidden!important;border:1px solid rgba(242,49,62,.35)!important;background:#1a0b0e!important;box-shadow:0 0 70px rgba(242,49,62,.20)!important}
+html:root:root body #about .pf-about-card img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important;border-radius:0!important}
+html:root:root body #about .pf-about-motto{position:static!important;width:auto!important;left:auto!important;top:auto!important;margin:14px 0 0!important;font-size:17px!important;line-height:1.35!important;text-align:center!important;padding-left:0!important;text-indent:0!important}
+html:root:root body #about .pf-about-motto::before{display:none!important}
+
+/* ---------- About: work rows as in the mock, name and years on one line ---------- */
+html:root:root body #about .file-rows{gap:0!important}
+html:root:root body #about .file-row{display:block!important;height:auto!important;min-height:0!important;padding:9px 0!important;margin:0!important}
+html:root:root body #about .file-row-main{display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"name value" "detail detail"!important;align-items:baseline!important;row-gap:1px!important;column-gap:10px!important;height:auto!important;min-height:0!important}
+html:root:root body #about .file-strong{grid-area:name!important;font-size:14px!important;line-height:1.25!important}
+html:root:root body #about .file-row-detail{grid-area:detail!important;font-size:12px!important;line-height:1.3!important}
+html:root:root body #about .file-row-value{grid-area:value!important;justify-self:end!important;padding-top:0!important;font-size:13px!important;white-space:nowrap!important}
+html:root:root body #about .file-row-body{height:auto!important;min-height:0!important}
+
+/* ---------- About runs two screens while its copy length is undecided: keep it out of the snap ---------- */
+html:root:root body #about{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+
+/* ---------- About: work rows, name and years on one line as in the mock ---------- */
+html:root:root body #about .file-row-body{display:grid!important;grid-template-columns:1fr auto!important;align-items:baseline!important;column-gap:10px!important;height:auto!important;min-height:0!important}
+html:root:root body #about .file-row-main{display:block!important;height:auto!important;min-height:0!important;grid-column:1!important;grid-row:1!important}
+html:root:root body #about .file-row-value{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:baseline!important;padding:0!important;white-space:nowrap!important}
+html:root:root body #about .file-row{padding:8px 0!important}
+html:root:root body #about .pf-about-person{width:100%!important;margin:0 auto 4px!important}
+
+/* ---------- About: the same breathing room under the sticky header as the other sections ---------- */
+html:root:root body #about{padding-top:64px!important}
+
+/* ---------- Closing section: exactly one screen, so its last line stays above the fold ---------- */
+html:root:root body .pf > .pf-reveal:has(.pf-cta){padding-top:52px!important;padding-bottom:0!important;height:100svh!important;max-height:100svh!important;min-height:0!important;overflow:hidden!important}
+html:root:root body .pf-cta{min-height:0!important;height:calc(100svh - 52px)!important;max-height:calc(100svh - 52px)!important}
+
+/* ---------- FAQ: a moderate fill instead of a block stranded at the top ---------- */
+html:root:root body #about + section{justify-content:center!important;padding-bottom:52px!important}
+html:root:root body #about + section .pf-faq-item{min-height:78px!important}
+html:root:root body #about + section .pf-faq-q{padding-top:14px!important;padding-bottom:14px!important}
+
+/* ---------- Scroll snap removed everywhere: plain free scrolling ---------- */
+html:root:root body #root{scroll-snap-type:none!important;scroll-behavior:auto!important;scroll-padding-top:0!important}
+html:root:root body #root *{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+
+/* ---------- Latest Projects: still a full screen, no forced stop ---------- */
+html:root:root body #work{height:100svh!important;min-height:100svh!important;max-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+
+/* ---------- Short phones: compress the skills screen so the service list ends above the fold ---------- */
+@media (max-height:900px){
+  html:root:root body #services{padding-top:56px!important;padding-bottom:10px!important;justify-content:space-between!important}
+  html:root:root body #services > *{margin-top:0!important;margin-bottom:0!important}
+  html:root:root body #services .pf-service{padding-top:2px!important;padding-bottom:2px!important}
+  html:root:root body #services .pf-services > *{margin-bottom:2px!important}
+  html:root:root body #services .pf-statgrid{padding-top:6px!important;padding-bottom:6px!important}
+}
+
+/* question mark: placed by CSS inside the head's own stage box, no JS measurement */
+@media (max-width:899px){
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-fx.pf-fx-mark{position:absolute!important;left:17%!important;right:auto!important;top:auto!important;bottom:calc(100% + 6px)!important;width:17%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:left bottom!important;opacity:1!important;transform:none!important;z-index:3!important;pointer-events:none!important;animation:pf-mark-bob 3.6s ease-in-out infinite!important}
+}
+@media (max-width:899px) and (max-height:819px){
+html:root:root body .pf-hero .pf-avatar-stage .pf-avatar-fx.pf-fx-mark{width:13%!important;animation-name:pf-mark-bob-s!important}
+}
+@keyframes pf-mark-bob-s{0%,100%{translate:0 0}50%{translate:0 -2px}}
