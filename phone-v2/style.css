@@ -747,3 +747,6 @@ html.albopen,html.albopen body{overflow:hidden}
 .werr{margin-top:calc(8 * var(--u));font-size:calc(9 * var(--u));color:#ff5a66}
 .wok{margin-top:calc(9 * var(--u));font-size:calc(9 * var(--u));color:var(--soft);text-align:center;line-height:1.5}
 .wok a{color:var(--ink);text-decoration:underline}
+.wiz [hidden]{display:none !important}
+.opt .ck{display:none}
+.opt.on .ck{display:flex}
