@@ -688,3 +688,41 @@ html.navopen{scrollbar-gutter:stable}
 /* tools row: his own Drive SVG marks instead of lettered tiles */
 .tool .timg{width:calc(20 * var(--u));height:calc(20 * var(--u));object-fit:contain;flex:0 0 auto;display:block}
 .tool .timg[src*="drive-ai-spark"]{width:calc(17 * var(--u));height:calc(17 * var(--u))}
+
+/* ================= selected work: albums + show more ================= */
+.swcard.hidden{display:none}
+.showmore{position:relative;z-index:2;margin-top:calc(18 * var(--u));width:100%;
+  display:flex;align-items:center;justify-content:center;gap:calc(8 * var(--u));
+  padding:calc(13 * var(--u)) calc(16 * var(--u));border-radius:999px;
+  border:1px solid rgba(242,31,47,.55);background:rgba(242,31,47,.08);color:var(--red);
+  font-family:KMR,sans-serif;font-size:clamp(11px,calc(11 * var(--u)),13px);font-weight:600;
+  letter-spacing:calc(.7 * var(--u));text-transform:uppercase;cursor:pointer}
+.showmore .smn{color:var(--ink);opacity:.55;font-weight:500;letter-spacing:0}
+.showmore.done{border-color:rgba(244,239,236,.18);background:none;color:rgba(213,208,204,.7)}
+
+.alb{position:fixed;inset:0;z-index:90;background:#050403;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + calc(12 * var(--u))) var(--pad) calc(env(safe-area-inset-bottom,0px) + calc(20 * var(--u)));
+  opacity:0;visibility:hidden;transform:translateY(2%);
+  transition:opacity .26s ease,transform .3s cubic-bezier(.32,.72,0,1),visibility 0s linear .3s}
+.alb.on{opacity:1;visibility:visible;transform:none;
+  transition:opacity .26s ease,transform .3s cubic-bezier(.32,.72,0,1),visibility 0s}
+html.albopen,html.albopen body{overflow:hidden}
+.albhead{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(10 * var(--u))}
+.albt{min-width:0}
+.albn{display:block;font-family:Aime,serif;font-weight:300;color:var(--ink);
+  font-size:clamp(19px,calc(23 * var(--u)),26px);line-height:1.1}
+.albc{display:block;margin-top:calc(4 * var(--u));color:var(--red);
+  font-size:clamp(9px,calc(9 * var(--u)),10.5px);letter-spacing:calc(1.2 * var(--u));text-transform:uppercase}
+.albclose{position:relative;width:calc(34 * var(--u));height:calc(34 * var(--u));flex:0 0 auto;
+  background:none;border:1px solid rgba(244,239,236,.22);border-radius:50%;padding:0;cursor:pointer}
+.albclose span{position:absolute;left:50%;top:50%;width:calc(14 * var(--u));height:calc(1.7 * var(--u));
+  background:var(--ink);border-radius:2px}
+.albclose span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
+.albclose span:nth-child(2){transform:translate(-50%,-50%) rotate(-45deg)}
+.albdeck{margin-top:calc(12 * var(--u));flex:1 1 auto;display:flex;align-items:center;justify-content:center}
+.alb .cav-stage{position:relative;inset:auto;width:100%;height:calc(300 * var(--u))}
+.alb .cav-card{top:calc(20 * var(--u));width:min(calc(300 * var(--u)),86%);height:calc(250 * var(--u));margin-left:calc(-150 * var(--u));border-radius:calc(16 * var(--u))}
+.alb .cavdots{position:static;margin-top:calc(10 * var(--u))}
+.albcount{margin-top:calc(8 * var(--u));text-align:center;color:rgba(213,208,204,.68);
+  font-size:clamp(9px,calc(9 * var(--u)),10.5px);letter-spacing:calc(1.4 * var(--u))}
+@media (prefers-reduced-motion:reduce){.alb{transition:none !important}}
