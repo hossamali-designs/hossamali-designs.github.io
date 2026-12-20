@@ -669,16 +669,16 @@ html.navopen{scrollbar-gutter:stable}
 .avatar{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .avatar:focus-visible{outline:1px solid rgba(242,31,47,.7);outline-offset:calc(8 * var(--u))}
 .avatar .stack{position:relative;width:calc(262 * var(--u));line-height:0}
-.avatar .pose{position:absolute;left:0;top:0;width:100%;height:auto;display:block;
+.avatar .pose{position:absolute;left:0;top:0;z-index:1;width:100%;height:auto;display:block;
   opacity:0;transition:opacity .26s ease}
 .avatar .pose[data-pose="default"]{position:relative}
 .avatar .pose.on{opacity:1}
-.avatar .fx{position:absolute;display:block;width:calc(96 * var(--u));height:auto;
+.avatar .fx{position:absolute;z-index:3;display:block;width:calc(96 * var(--u));height:auto;
   opacity:0;pointer-events:none;transition:opacity .24s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
-.avatar .fxmark{left:calc(-14 * var(--u));top:calc(2 * var(--u));transform-origin:30% 80%;
+.avatar .fxmark{left:calc(-26 * var(--u));top:calc(-6 * var(--u));transform-origin:30% 80%;
   transform:rotate(-8deg) scale(.45)}
 .avatar .fxmark.on{opacity:1;transform:rotate(-8deg) scale(1)}
-.avatar .fxbulb{left:auto;right:calc(-10 * var(--u));top:calc(-14 * var(--u));width:calc(104 * var(--u));
+.avatar .fxbulb{left:auto;right:calc(-18 * var(--u));top:calc(-26 * var(--u));width:calc(104 * var(--u));
   transform-origin:50% 65%;transform:scale(.45) rotate(4deg)}
 .avatar .fxbulb.on{opacity:1;transform:scale(1) rotate(4deg)}
 @media (prefers-reduced-motion:reduce){
