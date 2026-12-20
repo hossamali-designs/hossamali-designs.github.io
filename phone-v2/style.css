@@ -726,3 +726,24 @@ html.albopen,html.albopen body{overflow:hidden}
 .albcount{margin-top:calc(8 * var(--u));text-align:center;color:rgba(213,208,204,.68);
   font-size:clamp(9px,calc(9 * var(--u)),10.5px);letter-spacing:calc(1.4 * var(--u))}
 @media (prefers-reduced-motion:reduce){.alb{transition:none !important}}
+
+/* ================= contact wizard: 4 steps ================= */
+.wstep{display:none}
+.wstep.on{display:block}
+.fld{display:block;margin-top:calc(10 * var(--u))}
+.fld>span{display:block;font-size:calc(8.5 * var(--u));letter-spacing:calc(1.1 * var(--u));text-transform:uppercase;color:var(--soft);margin-bottom:calc(5 * var(--u))}
+.fld input,.fld textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.03);border:1px solid rgba(244,239,236,.16);
+  border-radius:calc(10 * var(--u));padding:calc(9 * var(--u)) calc(11 * var(--u));color:var(--ink);font-family:inherit;
+  font-size:calc(10.5 * var(--u));line-height:1.35;outline:none;display:block;-webkit-appearance:none;appearance:none}
+.fld textarea{resize:none;min-height:calc(74 * var(--u))}
+.fld input:focus,.fld textarea:focus{border-color:var(--red);background:rgba(242,31,47,.08)}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(244,239,236,.30)}
+.opts1{grid-template-columns:1fr 1fr}
+.opts1 .opt{justify-content:center;text-align:center;padding:calc(10 * var(--u)) calc(6 * var(--u))}
+.wnav{display:flex;gap:calc(8 * var(--u));margin-top:calc(12 * var(--u))}
+.wnav .next{flex:1 1 auto;margin-top:0;width:auto}
+.back{flex:0 0 auto;height:calc(40 * var(--u));padding:0 calc(15 * var(--u));border-radius:999px;background:transparent;
+  border:1px solid rgba(244,239,236,.22);color:var(--ink);font-family:inherit;font-size:calc(10.5 * var(--u));cursor:pointer}
+.werr{margin-top:calc(8 * var(--u));font-size:calc(9 * var(--u));color:#ff5a66}
+.wok{margin-top:calc(9 * var(--u));font-size:calc(9 * var(--u));color:var(--soft);text-align:center;line-height:1.5}
+.wok a{color:var(--ink);text-decoration:underline}
