@@ -684,3 +684,7 @@ html.navopen{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){
   .avatar .pose,.avatar .fx,.navdrawer,.navscrim,.ndlist a{transition:none !important}
 }
+
+/* tools row: his own Drive SVG marks instead of lettered tiles */
+.tool .timg{width:calc(20 * var(--u));height:calc(20 * var(--u));object-fit:contain;flex:0 0 auto;display:block}
+.tool .timg[src*="drive-ai-spark"]{width:calc(17 * var(--u));height:calc(17 * var(--u))}
