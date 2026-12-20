@@ -421,7 +421,7 @@ body{
 .rows{
   position:relative;z-index:2;
   margin-top:calc(26 * var(--u));
-  display:flex;flex-direction:column;gap:calc(15 * var(--u));
+  display:flex;flex-direction:column;gap:calc(20 * var(--u));
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
 }
@@ -430,9 +430,9 @@ body{
 .row.rev .track{animation-direction:reverse}
 .track img{
   display:block;flex:0 0 auto;
-  height:calc(23 * var(--u));width:auto;max-width:calc(118 * var(--u));
-  object-fit:contain;margin-right:calc(34 * var(--u));
-  opacity:.94;
+  height:calc(34 * var(--u));width:auto;max-width:calc(150 * var(--u));
+  object-fit:contain;margin-right:calc(26 * var(--u));
+  opacity:.96;
 }
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
