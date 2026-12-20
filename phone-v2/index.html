@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=31">
+<link rel="stylesheet" href="./style.css?v=32">
 </head>
 <body>
 <main class="stage">
@@ -427,15 +427,17 @@
       if(bulb) bulb.classList.toggle('on', p==='idea');
     }
     function heroProgress(){
-      var r=av.getBoundingClientRect(), vh=window.innerHeight||1;
-      var p=(vh-r.top)/(vh*0.92);
+      var hero=document.querySelector('.hero')||av;
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      var top=hero.offsetTop||0;
+      var p=(y-top)/Math.max(1,hero.offsetHeight*0.55);
       return Math.min(1,Math.max(0,p));
     }
     function idea(){
       window.clearTimeout(ideaT);
       set('idea');
       ideaT=window.setTimeout(function(){
-        set(heroProgress()>0.2 ? 'curious' : 'default');
+        set(heroProgress()>0.12 ? 'curious' : 'default');
       },2500);
     }
     av.addEventListener('click',function(){
@@ -452,7 +454,7 @@
         raf=0;
         if(cur==='idea') return;
         var p=heroProgress(), idx=-1;
-        if(p>0.2) idx=Math.min(cycle.length-1,Math.floor((p-0.2)/0.2));
+        if(p>0.12) idx=Math.min(cycle.length-1,Math.floor((p-0.12)/0.22));
         if(idx!==lastIdx){
           lastIdx=idx;
           set(idx<0 ? 'default' : cycle[idx]);
