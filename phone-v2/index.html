@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=40">
+<link rel="stylesheet" href="./style.css?v=41">
 </head>
 <body>
 <main class="stage">
@@ -110,7 +110,7 @@
     <img class="cavlogo" src="/preview/p1/assets/cavlogo.png" alt="Cavilo">
     <p class="meta">Advertising Campaigns &middot; 3D &amp; CGI</p>
     <p class="desc">Skincare &amp; body care campaign</p>
-    <a class="case" href="#cavilo">View Case Study <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M17 7H9m8 0v8"/></g></svg></a>
+    <a class="case" href="#album" data-brand="Cavilo">View Case Study <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M17 7H9m8 0v8"/></g></svg></a>
   </section>
 
   <section class="frame sel" id="selected-work">
@@ -638,7 +638,7 @@
     rootEl.classList.remove('albopen');
     if(lastFocus&&lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
   }
-  [].forEach.call(document.querySelectorAll('.swcard'),function(c){
+  [].forEach.call(document.querySelectorAll('.swcard, .case[data-brand]'),function(c){
     c.addEventListener('click',function(e){ e.preventDefault(); open(c.getAttribute('data-brand')); });
   });
   closeBtn.addEventListener('click',close);
