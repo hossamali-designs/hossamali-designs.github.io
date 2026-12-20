@@ -5,14 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=30">
+<link rel="stylesheet" href="./style.css?v=31">
 </head>
 <body>
 <main class="stage">
 <header class="site-head">
   <img class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
-  <div class="b2right"><a class="talkpill" href="#contact">Let's Talk <span class="arw2">&#8599;</span></a><button class="burger" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  <div class="b2right"><a class="talkpill" href="#contact">Let's Talk <span class="arw2">&#8599;</span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navdrawer"><i></i><i></i><i></i></button></div>
 </header>
+
+<div class="navscrim" id="navscrim" aria-hidden="true"></div>
+<nav class="navdrawer" id="navdrawer" aria-label="Main navigation" aria-hidden="true">
+  <div class="ndtop">
+    <img class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+    <button class="ndclose" id="ndclose" type="button" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <ul class="ndlist">
+    <li><a href="#work"><span class="ndn">01</span>Work</a></li>
+    <li><a href="#selected-work"><span class="ndn">02</span>Selected Work</a></li>
+    <li><a href="#services"><span class="ndn">03</span>Skills &amp; Tools</a></li>
+    <li><a href="#process"><span class="ndn">04</span>Process</a></li>
+    <li><a href="#about"><span class="ndn">05</span>About</a></li>
+    <li><a href="#faq"><span class="ndn">06</span>FAQ</a></li>
+    <li><a href="#contact"><span class="ndn">07</span>Contact</a></li>
+  </ul>
+  <div class="ndfoot">
+    <a class="btn btn-red" href="#contact">Start a Project <span class="arw">&#8594;</span></a>
+    <p class="ndnote">Alexandria, Egypt &middot; Available for freelance</p>
+  </div>
+</nav>
 
 <section class="frame hero">
     <div class="divider"></div>
@@ -35,13 +56,19 @@
       </div>
     </div>
 
-    <div class="avatar">
+    <div class="avatar" id="av" role="button" tabindex="0" aria-label="Hossam's 3D avatar. Tap to see another expression.">
       <span class="glow" aria-hidden="true"></span>
-      <img class="mark" src="/preview/p1/assets/qmark.png" alt="">
-      <img class="head" src="/preview/p1/assets/X2GIRPXV.webp" alt="Hossam's 3D avatar">
+      <div class="stack">
+        <img class="fx fxmark" src="./assets/AV-mark.webp" alt="" aria-hidden="true">
+        <img class="fx fxbulb" src="./assets/AV-bulb.webp" alt="" aria-hidden="true">
+        <img class="pose on" data-pose="default" src="./assets/AV-def.webp" alt="Hossam's 3D avatar">
+        <img class="pose" data-pose="curious" src="./assets/AV-curious.webp" alt="" aria-hidden="true">
+        <img class="pose" data-pose="idea" src="./assets/AV-idea.webp" alt="" aria-hidden="true">
+        <img class="pose" data-pose="smirk" src="./assets/AV-smirk.webp" alt="" aria-hidden="true">
+        <img class="pose" data-pose="wink" src="./assets/AV-wink.webp" alt="" aria-hidden="true">
+      </div>
     </div>
 
-    <a class="talk" href="#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.4 9.4 0 0 1-3.9-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Let's Talk</a>
   </section>
 
   <section class="frame brands" id="brands">
@@ -197,7 +224,6 @@
     <p class="body">My work focuses on turning ideas into compelling visual experiences. From advertising campaigns and photo manipulation to brand identities, product visualization, and 3D compositions.</p>
     <h4 class="exp-h">Work Experience <span class="dash"></span></h4>
     <ol class="exp"><li class=on><div><b>MEA Productions</b><span>Lead Visual Artist</span></div><em>2025 &ndash; 2026</em></li><li><div><b>Kiwana Agency</b><span>Senior Photo Manipulator &amp; Compositor</span></div><em>2024 &ndash; 2025</em></li><li><div><b>DHPS Agency</b><span>Photo Manipulator</span></div><em>2022 &ndash; 2023</em></li><li><div><b>Blue Ocean Agency</b><span>Graphic Designer &amp; Digital Artist</span></div><em>2020 &ndash; 2021</em></li></ol>
-    <a class="talk solid" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.4 9.4 0 0 1-3.9-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></g></svg>Let's Talk <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M17 7H9m8 0v8"/></g></svg></a>
   </section>
 
   <section class="frame faq" id="faq">
@@ -349,6 +375,92 @@
       if(!on) qa.classList.add('on');
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  /* ---------- mobile navigation drawer ---------- */
+  var burger=document.getElementById('burger'),
+      drawer=document.getElementById('navdrawer'),
+      scrim=document.getElementById('navscrim'),
+      closeBtn=document.getElementById('ndclose'),
+      rootEl=document.documentElement,
+      lastFocus=null, isOpen=false;
+  function setOpen(v){
+    isOpen=v;
+    drawer.classList.toggle('on',v);
+    scrim.classList.toggle('on',v);
+    rootEl.classList.toggle('navopen',v);
+    burger.setAttribute('aria-expanded',v?'true':'false');
+    drawer.setAttribute('aria-hidden',v?'false':'true');
+    if(v){ lastFocus=document.activeElement; try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); } }
+    else if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  if(burger && drawer && scrim && closeBtn){
+    burger.addEventListener('click',function(e){ e.preventDefault(); setOpen(!isOpen); });
+    closeBtn.addEventListener('click',function(){ setOpen(false); });
+    scrim.addEventListener('click',function(){ setOpen(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen) setOpen(false); });
+    drawer.addEventListener('click',function(e){
+      var a=e.target && e.target.closest ? e.target.closest('a') : null;
+      if(a){ var h=a.getAttribute('href')||''; if(h.charAt(0)==='#') setOpen(false); }
+    });
+  }
+
+  /* ---------- hero avatar: default / curious / idea (original Drive assets) ---------- */
+  var av=document.getElementById('av');
+  if(av){
+    var poses=[].slice.call(av.querySelectorAll('.pose')),
+        mark=av.querySelector('.fxmark'),
+        bulb=av.querySelector('.fxbulb'),
+        cycle=['curious','idea','smirk','wink'],
+        cur='default', ideaT=0, lastIdx=-2, raf=0;
+    function set(p){
+      if(p===cur) return;
+      cur=p;
+      for(var i=0;i<poses.length;i++){
+        var im=poses[i];
+        im.classList.toggle('on', im.getAttribute('data-pose')===p);
+      }
+      if(mark) mark.classList.toggle('on', p==='curious');
+      if(bulb) bulb.classList.toggle('on', p==='idea');
+    }
+    function heroProgress(){
+      var r=av.getBoundingClientRect(), vh=window.innerHeight||1;
+      var p=(vh-r.top)/(vh*0.92);
+      return Math.min(1,Math.max(0,p));
+    }
+    function idea(){
+      window.clearTimeout(ideaT);
+      set('idea');
+      ideaT=window.setTimeout(function(){
+        set(heroProgress()>0.2 ? 'curious' : 'default');
+      },2500);
+    }
+    av.addEventListener('click',function(){
+      if(cur==='idea') return;
+      if(cur==='curious'){ idea(); return; }
+      set('curious');
+    });
+    av.addEventListener('keydown',function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); av.click(); }
+    });
+    function onScroll(){
+      if(raf) return;
+      raf=window.requestAnimationFrame(function(){
+        raf=0;
+        if(cur==='idea') return;
+        var p=heroProgress(), idx=-1;
+        if(p>0.2) idx=Math.min(cycle.length-1,Math.floor((p-0.2)/0.2));
+        if(idx!==lastIdx){
+          lastIdx=idx;
+          set(idx<0 ? 'default' : cycle[idx]);
+        }
+      });
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+  }
 })();
 </script>
 </body>
