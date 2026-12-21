@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=54">
+<link rel="stylesheet" href="./style.css?v=56">
 </head>
 <body>
 <main class="stage">
@@ -557,8 +557,11 @@
     sel.forEach(function(s){ [].forEach.call(document.querySelectorAll(s),function(el){ items.push(el); }); });
     items.forEach(function(el){
       var idx=[].indexOf.call(el.parentNode.children, el);
-      el.style.transitionDelay=(Math.min(idx,8)*80)+'ms';
-      el.classList.add('rv');
+      el.style.transitionDelay=(Math.min(idx,8)*90)+'ms';
+      var cls='rv';
+      if(el.matches('.h2, .h1p, .h2b, .h2c')) cls='rvh';
+      else if(el.matches('.sc, .srow, .tools, .three60, .qa')) cls='rv';
+      el.classList.add(cls);
     });
     if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('in'); }); return; }
     var obs=new IntersectionObserver(function(es){
@@ -566,6 +569,61 @@
     },{threshold:.1, rootMargin:'0px 0px -6% 0px'});
     items.forEach(function(el){ obs.observe(el); });
     setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); }, 4000);
+  })();
+  /* ---- pass 7: selected work card previews ---- */
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('.swcard[data-brand]'));
+    if(!cards.length) return;
+    var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(RM.matches||!('IntersectionObserver' in window)) return;
+    var active=null, ratios=new Map();
+    cards.forEach(function(c){
+      var a=document.createElement('img'), b=document.createElement('img');
+      a.className='pv'; b.className='pv'; a.alt=''; b.alt=''; a.setAttribute('aria-hidden','true'); b.setAttribute('aria-hidden','true');
+      c.insertBefore(b,c.firstChild); c.insertBefore(a,c.firstChild);
+      c._pv=[a,b]; c._i=0; c._pi=-1; c._iv=null;
+    });
+    function albumOf(card){ var n=card.getAttribute('data-brand'); var m=window.__albums||{}; return m[n]||[]; }
+    function stop(card){
+      if(!card) return;
+      if(card._iv){ clearInterval(card._iv); card._iv=null; }
+      card._pv[0].classList.remove('show'); card._pv[1].classList.remove('show');
+    }
+    function advance(card){
+      var list=albumOf(card); if(!list.length) return;
+      card._pi=(card._pi+1)%list.length;
+      var cur=card._pv[card._i], nxt=card._pv[1-card._i];
+      var show=function(){ nxt.classList.add('show'); cur.classList.remove('show'); card._i=1-card._i; };
+      nxt.onload=show; nxt.onerror=function(){ nxt.onload=null; };
+      nxt.src=list[card._pi];
+      if(nxt.complete&&nxt.naturalWidth){ nxt.onload=null; show(); }
+    }
+    function start(card){
+      if(!card||card._iv) return;
+      advance(card);
+      card._iv=window.setInterval(function(){ advance(card); },1500);
+    }
+    function setActive(card){
+      if(card===active) return;
+      stop(active);
+      active=card;
+      if(active) start(active);
+    }
+    function pick(){
+      var best=null, bestR=0;
+      ratios.forEach(function(r,c){ if(r>bestR){ bestR=r; best=c; } });
+      setActive(bestR>=0.55?best:null);
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ ratios.set(en.target, en.isIntersecting?en.intersectionRatio:0); });
+      pick();
+    },{threshold:[0,.25,.55,.75,1]});
+    cards.forEach(function(c){ io.observe(c); });
+    cards.forEach(function(c){
+      c.addEventListener('pointerdown',function(){ setActive(c); },{passive:true});
+      c.addEventListener('click',function(){ setActive(null); });
+    });
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) setActive(null); });
   })();
 })();
 </script>
@@ -646,6 +704,7 @@
 (function(){
   var ALBUM_AR={"/assets/2H4RKIM2.webp":1.7778,"/assets/365BHVTH.webp":1.0,"/assets/3VGLRRC3.webp":1.0,"/assets/4BK4N2LS.webp":1.7778,"/assets/4Y33SUBZ.webp":0.5625,"/assets/5F2BQJX7.webp":1.0,"/assets/5NUIKP6L.webp":0.705,"/assets/62LD67IF.webp":1.4147,"/assets/63VAEGJ5.webp":1.7778,"/assets/66H2MGEV.webp":1.0,"/assets/6G6LA2GF.webp":1.0,"/assets/7G2NWDXV.webp":1.0,"/assets/7J43T2OG.webp":1.4184,"/assets/AH3Y3QWN.webp":1.4184,"/assets/AU5N46CH.webp":1.4995,"/assets/BECDZ3AK.webp":1.0,"/assets/BWZKMG5D.webp":0.9131,"/assets/CARE11XX.webp":1.8659,"/assets/CIUKDX5C.webp":0.8,"/assets/D43C5VAQ.webp":1.0,"/assets/DABKV3E3.webp":0.9131,"/assets/DD55HZFW.webp":1.7778,"/assets/DQTKYD4A.webp":1.4184,"/assets/E6NGNNMJ.webp":2.0202,"/assets/EUEUTH2F.webp":1.0,"/assets/EY4QUD56.webp":1.0,"/assets/FAHXLJCQ.webp":0.9131,"/assets/FB3P2TB7.webp":1.0,"/assets/FI26RT3M.webp":1.4184,"/assets/FWLCRIG5.webp":1.0,"/assets/G35ICT2T.webp":2.7972,"/assets/HG77KXSP.webp":0.5625,"/assets/HVNCO7XY.webp":1.0,"/assets/IGCSVOHX.webp":1.0,"/assets/IIU5FCYV.webp":1.0,"/assets/ILRCTWC7.webp":1.0,"/assets/IZTM7XO3.webp":1.4147,"/assets/LIT5YK7S.webp":1.4184,"/assets/LM4IUB65.webp":1.4995,"/assets/LR3CGTIB.webp":0.8,"/assets/MCX3GM34.webp":1.8648,"/assets/MKGTXDPP.webp":2.627,"/assets/MVJGFMYG.webp":1.7778,"/assets/MYNSQUOK.webp":1.4184,"/assets/N5KZ4RDK.webp":0.8,"/assets/NR6M6CS3.webp":0.7469,"/assets/O4SWU62N.webp":0.5625,"/assets/OEON5B6G.webp":0.9131,"/assets/OKUIGQFZ.webp":1.0,"/assets/OQLKKWIG.webp":1.0,"/assets/PGGULDT2.webp":1.4184,"/assets/PHWABMQK.webp":0.5625,"/assets/PJ7VVNSY.webp":1.0,"/assets/QGVGCRPO.webp":1.0,"/assets/QU7EW3HZ.webp":0.9131,"/assets/QUOQEJRZ.webp":0.7469,"/assets/QZ5CDV62.webp":1.0,"/assets/QZEDTMH3.webp":1.0,"/assets/RZ3IVV5M.webp":0.705,"/assets/SXKWP5XY.webp":1.0,"/assets/SXSS6ASG.webp":0.9131,"/assets/T2AOHMPE.webp":1.7778,"/assets/T4V3IM5T.webp":1.7505,"/assets/TLCUZK5P.webp":1.0,"/assets/TMC6JZKZ.webp":1.7778,"/assets/TQ6G3IAO.webp":1.25,"/assets/U3KNM6IA.webp":1.0,"/assets/USNXBRTT.webp":1.4995,"/assets/VNY3N7VF.webp":1.0,"/assets/W7KXBFDJ.webp":1.0,"/assets/WBF5CWAW.webp":1.4995,"/assets/WH26MCVP.webp":1.0,"/assets/WM2MFSJE.webp":0.7469,"/assets/WOUZAL36.webp":1.0,"/assets/X5G2P5BN.webp":1.0,"/assets/XP5IMO54.webp":0.705,"/assets/XQXLK5U7.webp":1.0,"/assets/Y35MULA2.webp":1.0,"/assets/Y42ZVVYF.webp":1.4184,"/assets/Y54WYZDO.webp":0.9131,"/assets/Y7XVWHRA.webp":1.7778,"/assets/YPAZPQF3.webp":0.705,"/assets/Z5ZGEZE6.webp":0.9131,"/assets/ZBXNJ2TC.webp":1.0,"/assets/ZGHJWCC7.webp":0.5625,"/assets/ZOXWKUCQ.webp":1.4995,"/assets/ZPM7ZP2W.webp":1.0,"/assets/ZXOGWZ7B.webp":1.7505,"/assets/ZZHS2TR2.webp":2.627};
   var ALBUMS={"Pura Dor": ["/assets/AH3Y3QWN.webp", "/assets/QUOQEJRZ.webp", "/assets/NR6M6CS3.webp", "/assets/WM2MFSJE.webp", "/assets/Y35MULA2.webp", "/assets/TMC6JZKZ.webp", "/assets/PGGULDT2.webp", "/assets/DQTKYD4A.webp"], "Wonder": ["/assets/QGVGCRPO.webp", "/assets/W7KXBFDJ.webp", "/assets/WOUZAL36.webp", "/assets/SXKWP5XY.webp", "/assets/MKGTXDPP.webp", "/assets/ZZHS2TR2.webp"], "Ahlawy Dueto": ["/assets/LR3CGTIB.webp", "/assets/TQ6G3IAO.webp", "/assets/QZEDTMH3.webp", "/assets/5F2BQJX7.webp"], "Sleek": ["/assets/OQLKKWIG.webp", "/assets/MCX3GM34.webp", "/assets/VNY3N7VF.webp", "/assets/3VGLRRC3.webp", "/assets/OKUIGQFZ.webp", "/assets/FWLCRIG5.webp", "/assets/LIT5YK7S.webp"], "Dreem & Dreem Fit": ["/assets/ZPM7ZP2W.webp", "/assets/BECDZ3AK.webp", "/assets/FB3P2TB7.webp", "/assets/6G6LA2GF.webp", "/assets/IGCSVOHX.webp", "/assets/IIU5FCYV.webp", "/assets/WH26MCVP.webp", "/assets/U3KNM6IA.webp", "/assets/TLCUZK5P.webp"], "Lipton Teas & Infusions": ["/assets/MVJGFMYG.webp", "/assets/E6NGNNMJ.webp"], "Cavilo": ["/assets/EUEUTH2F.webp", "/assets/T4V3IM5T.webp", "/assets/G35ICT2T.webp", "/assets/ZXOGWZ7B.webp", "/assets/7J43T2OG.webp", "/assets/FI26RT3M.webp", "/assets/Y42ZVVYF.webp", "/assets/MYNSQUOK.webp", "/assets/EY4QUD56.webp", "/assets/66H2MGEV.webp", "/assets/CARE11XX.webp"], "Glow": ["/assets/ILRCTWC7.webp", "/assets/X5G2P5BN.webp", "/assets/7G2NWDXV.webp"], "Knorr, Ramadan Campaign": ["/assets/Y7XVWHRA.webp", "/assets/2H4RKIM2.webp", "/assets/365BHVTH.webp", "/assets/4BK4N2LS.webp", "/assets/PJ7VVNSY.webp", "/assets/HVNCO7XY.webp", "/assets/63VAEGJ5.webp", "/assets/QZ5CDV62.webp", "/assets/ZBXNJ2TC.webp", "/assets/T2AOHMPE.webp", "/assets/XQXLK5U7.webp", "/assets/DD55HZFW.webp", "/assets/D43C5VAQ.webp"], "Knorr, Packaging": ["/assets/Y54WYZDO.webp", "/assets/DABKV3E3.webp", "/assets/Z5ZGEZE6.webp", "/assets/SXSS6ASG.webp", "/assets/OEON5B6G.webp", "/assets/QU7EW3HZ.webp", "/assets/FAHXLJCQ.webp", "/assets/BWZKMG5D.webp"], "Dove": ["/assets/XP5IMO54.webp", "/assets/RZ3IVV5M.webp", "/assets/YPAZPQF3.webp", "/assets/5NUIKP6L.webp", "/assets/IZTM7XO3.webp", "/assets/62LD67IF.webp"], "MEA Jordan": ["/assets/ZGHJWCC7.webp", "/assets/4Y33SUBZ.webp", "/assets/HG77KXSP.webp", "/assets/PHWABMQK.webp", "/assets/O4SWU62N.webp"], "fastbookings": ["/assets/CIUKDX5C.webp", "/assets/N5KZ4RDK.webp"], "Matrix Cola": ["/assets/ZOXWKUCQ.webp", "/assets/LM4IUB65.webp", "/assets/AU5N46CH.webp", "/assets/WBF5CWAW.webp", "/assets/USNXBRTT.webp"]};
+  try{ window.__albums=ALBUMS; }catch(e){}
   var overlay=document.getElementById('alb');
   if(!overlay) return;
   var stage=document.getElementById('albstage'),
