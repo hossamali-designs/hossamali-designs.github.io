@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=65">
+<link rel="stylesheet" href="./style.css?v=77">
 </head>
 <body>
 <div class="pre" id="pre" role="status" aria-label="Loading">
@@ -830,6 +830,7 @@
   function fitAll(){ computeStageH(); for(var i=0;i<cards.length;i++){ fitCard(cards[i], cards[i]._ar||1); } }
   function go(step){ if(!cards.length) return; idx=((idx+step)%cards.length+cards.length)%cards.length; layout(); }
 
+  var histOpen=false;
   function open(name){
     var list=ALBUMS[name]||[];
     stage.innerHTML='';
@@ -859,14 +860,23 @@
     lastFocus=document.activeElement;
     overlay.classList.add('on'); overlay.setAttribute('aria-hidden','false');
     rootEl.classList.add('albopen');
+    if(!histOpen){ try{ history.pushState({pv2alb:name},''); histOpen=true; }catch(e){} }
     buildDots(); fitAll(); layout(); hintShow();
     try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); }
   }
-  function close(){
+  function doClose(){
     overlay.classList.remove('on'); overlay.setAttribute('aria-hidden','true');
     rootEl.classList.remove('albopen');
     if(lastFocus&&lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
   }
+  function close(){
+    if(!overlay.classList.contains('on')) return;
+    if(histOpen){ histOpen=false; try{ history.back(); return; }catch(e){} }
+    doClose();
+  }
+  window.addEventListener('popstate',function(){
+    if(histOpen){ histOpen=false; doClose(); }
+  });
   [].forEach.call(document.querySelectorAll('.swcard, .case[data-brand]'),function(c){
     c.addEventListener('click',function(e){ e.preventDefault(); open(c.getAttribute('data-brand')); });
   });

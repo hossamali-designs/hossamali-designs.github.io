@@ -940,3 +940,12 @@ html.preopen,html.preopen body{overflow:hidden}
   .pre-logo-wrap:after{animation:none;opacity:0}
   .pre-logo-wrap,.pre-tag{animation-duration:.2s}
 }
+
+
+/* ===== pass 11a: About portrait 40% larger, no glow behind it ===== */
+.photo{width:calc(344 * var(--u));height:calc(344 * var(--u));margin-top:calc(20 * var(--u))}
+.photo:before{display:none;content:none;background:none}
+
+/* ===== pass 11b: SWIPE TO SEE MORE 50% larger, own reserved line ===== */
+.alb .swhint{font-size:clamp(18px, calc(18.6 * var(--u)), 23px);letter-spacing:calc(3.2 * var(--u));
+  line-height:1.4;min-height:calc(34 * var(--u));margin:calc(14 * var(--u)) auto calc(6 * var(--u))}
