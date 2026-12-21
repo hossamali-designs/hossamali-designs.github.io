@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Hossam Ali &mdash; Phone</title>
+<link rel="stylesheet" href="./style.css?v=88">
+<style id="hap-css">
+
+  /* ============================================================
+     HOSSAM ALI DESIGNS — full screen preloader
+     Everything is driven from JS by renderAt(t) so the animation
+     can be seeked frame by frame (that is how the MP4 previews are
+     rendered). No CSS transitions, no timers, no randomness.
+     ============================================================ */
+  #pre { position:fixed; inset:0; background:#000; z-index:999999; overflow:hidden; }
+  #stage { position:absolute; inset:0; }
+
+  /* the final horizontal lockup: mark on the left, wordmark on the right.
+     width is 84% of the viewport on portrait screens, 72% on landscape. */
+  #lockup { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+            width:84vw; aspect-ratio: 251.82 / 60.98; }
+  @media (orientation: landscape) { #lockup { width:72vw; } }
+
+  .abs { position:absolute; }
+
+  /* letterform layers are clipped by the alpha of the supplied artwork,
+     so the letterforms are exactly his file, never retyped or retraced. */
+  /* every box below is his own vector's bounding box, as a percentage of his
+     lockup viewBox 251.82 x 60.98, so the lockup is proportionally his file. */
+  #markWrap { left:3.2603%; top:18.7275%; width:17.2425%; height:62.5451%; transform-origin:50% 50%; }
+  #line1Wrap { left:24.8153%; top:22.7944%; width:69.7681%; height:32.5189%; }
+  #line2Wrap { left:24.8630%; top:65.4149%; width:69.6768%; height:10.1509%; }
+
+  .glyph { position:absolute; inset:0;
+           -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+           -webkit-mask-size:100% 100%; mask-size:100% 100%; }
+  #markFill  { -webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%228.210%2011.420%2043.420%2038.140%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M38.25,24.52l-1.81-3.16c-.53-.92-1.87-.92-2.4,0-1.84,3.21-4.51,7.86-6.17,10.75-.27.46.07,1.04.61,1.03,1.66,0,3.05.19,3.81.38.29.07.6-.05.76-.3l1.61-2.53c.27-.43.89-.43,1.17,0l4.64,7.29c.26.4-.23.85-.61.56-4.6-3.51-11.1-4.02-16.89-3.79-.54.02-.9-.57-.62-1.04,2.57-4.48,8.33-14.5,10.39-18.1.13-.21.13-.47,0-.68-.32-.57-1-1.75-1.61-2.82-.54-.92-1.87-.92-2.4,0-3.98,6.93-16.24,28.27-20.33,35.38-.53.92.14,2.07,1.21,2.07h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.72-6.48,4.7-8.2.23-.39.64-.66,1.1-.69,1.16-.08,2.31-.15,3.44-.19.26,0,.42.27.29.49h0s-4.13,7.2-4.13,7.2c-.54.93.13,2.08,1.2,2.08h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.63-6.33,4.69-8.17.27-.48.81-.75,1.35-.69,6.44.73,11.95,3.12,15.9,8.94.26.38.69.61,1.15.61h2.88c1.07,0,1.74-1.15,1.21-2.08L38.25,24.52Z%22/%3E%3C/g%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%228.210%2011.420%2043.420%2038.140%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M38.25,24.52l-1.81-3.16c-.53-.92-1.87-.92-2.4,0-1.84,3.21-4.51,7.86-6.17,10.75-.27.46.07,1.04.61,1.03,1.66,0,3.05.19,3.81.38.29.07.6-.05.76-.3l1.61-2.53c.27-.43.89-.43,1.17,0l4.64,7.29c.26.4-.23.85-.61.56-4.6-3.51-11.1-4.02-16.89-3.79-.54.02-.9-.57-.62-1.04,2.57-4.48,8.33-14.5,10.39-18.1.13-.21.13-.47,0-.68-.32-.57-1-1.75-1.61-2.82-.54-.92-1.87-.92-2.4,0-3.98,6.93-16.24,28.27-20.33,35.38-.53.92.14,2.07,1.21,2.07h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.72-6.48,4.7-8.2.23-.39.64-.66,1.1-.69,1.16-.08,2.31-.15,3.44-.19.26,0,.42.27.29.49h0s-4.13,7.2-4.13,7.2c-.54.93.13,2.08,1.2,2.08h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.63-6.33,4.69-8.17.27-.48.81-.75,1.35-.69,6.44.73,11.95,3.12,15.9,8.94.26.38.69.61,1.15.61h2.88c1.07,0,1.74-1.15,1.21-2.08L38.25,24.52Z%22/%3E%3C/g%3E%3C/svg%3E"); }
+  #line1Wrap .glyph { -webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2262.490%2013.900%20175.690%2019.830%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M65.33,33.34h-1.78c-.58,0-1.06-.47-1.06-1.06V15.48c0-.59.48-1.06,1.06-1.06h1.78c.59,0,1.06.47,1.06,1.06v16.8C66.39,32.87,65.92,33.34,65.33,33.34ZM67.17,23.91l.5-1c.18-.36.55-.59.95-.59h6.22c.59,0,1.06-.47,1.06-1.06v-5.78c0-.59.48-1.06,1.06-1.06h1.78c.58,0,1.06.47,1.06,1.06v16.8c0,.59-.48,1.06-1.06,1.06h-1.78c-.58,0-1.06-.47-1.06-1.06v-5.78c0-.58-.47-1.06-1.06-1.06h-6.72C67.33,25.44,66.82,24.61,67.17,23.91Z%22/%3E%3Cpath%20d=%22M84.89,30.82q-2.74-2.75-2.75-6.94h0q0-4.32,2.75-7.06,2.92-2.92,8.38-2.92t8.38,2.92q2.75,2.74,2.75,7.06,0,4.18-2.75,6.94-2.91,2.91-8.38,2.91Q87.8,33.73,84.89,30.82ZM98.61,28.88q1.89-1.88,1.89-5,0-3.24-1.89-5.13-1.72-1.73-5.34-1.73-3.61,0-5.35,1.73-1.89,1.89-1.89,5.13,0,3.1,1.89,5,1.74,1.73,5.35,1.73Q96.87,30.61,98.61,28.88Z%22/%3E%3Cpath%20d=%22M121.5,15.89l-.42,1c-.16.39-.55.65-.98.65h-7.63q-.9,0-1.43.56t-.53,1.45q0,1.31,1.92,2.01,1.15.29,3.45.66,2.3.36,4.06,1.15,3.47,1.56,3.42,5.08-.04,2.46-1.88,3.75-1.64,1.14-3.95,1.14h-10.12c-.75,0-1.27-.76-.98-1.46l.42-1c.16-.4.55-.66.98-.66h9.18c.57,0,1.02-.11,1.35-.35q.58-.39.6-1.46.02-1.54-1.44-2.19-1.22-.56-3.85-.98-2.64-.43-4.39-1.27-2.9-1.38-2.91-4.42,0-2.33,1.78-3.78,1.66-1.35,4.06-1.35h8.31C121.27,14.42,121.79,15.19,121.5,15.89Z%22/%3E%3Cpath%20d=%22M139.86,15.89l-.41,1c-.17.39-.55.65-.98.65h-7.64q-.89,0-1.42.56t-.53,1.45q0,1.31,1.92,2.01,1.15.29,3.45.66,2.3.36,4.06,1.15,3.47,1.56,3.42,5.08-.04,2.46-1.88,3.75-1.64,1.14-3.95,1.14h-10.12c-.76,0-1.27-.76-.98-1.46l.41-1c.17-.4.55-.66.98-.66h9.19c.57,0,1.02-.11,1.35-.35q.58-.39.59-1.46.03-1.54-1.43-2.19-1.22-.56-3.86-.98-2.63-.43-4.38-1.27-2.9-1.38-2.92-4.42,0-2.33,1.79-3.78,1.66-1.35,4.06-1.35h8.3C139.64,14.42,140.15,15.19,139.86,15.89Z%22/%3E%3Cpath%20d=%22M155.75,30.93l.45.87c.37.7-.15,1.54-.94,1.54h-12.15c-.79,0-1.31-.82-.95-1.53l8.36-16.8c.18-.36.54-.59.95-.59h1.31c.4,0,.77.23.95.59l8.36,16.8c.35.71-.16,1.53-.95,1.53h-1.8c-.41,0-.78-.23-.96-.6l-5.3-10.97c-.38-.8-1.52-.8-1.91,0l-3.43,7.06c-.34.7.17,1.52.96,1.52h6.11C155.21,30.35,155.57,30.57,155.75,30.93Z%22/%3E%3Cpath%20d=%22M167.18,33.34h-1.71c-.59,0-1.06-.47-1.06-1.06V15.48c0-.59.47-1.06,1.06-1.06h1.21c.35,0,.68.18.88.47l6.37,9.58c.24.35.24.82,0,1.17l-.89,1.35c-.42.63-1.35.63-1.77,0l-1.08-1.63c-.58-.87-1.95-.46-1.95.59v6.33C168.24,32.87,167.77,33.34,167.18,33.34ZM182.62,14.89l-9.31,14.01c-.24.35-.24.82,0,1.17l.9,1.35c.42.63,1.35.63,1.77,0l4.01-6.05c.58-.87,1.95-.46,1.95.59v6.32c0,.59.47,1.06,1.06,1.06h1.71c.59,0,1.06-.47,1.06-1.06V15.48c0-.59-.47-1.06-1.06-1.06h-1.21C183.15,14.42,182.82,14.6,182.62,14.89Z%22/%3E%3Cpath%20d=%22M208.19,30.93l.45.87c.36.7-.15,1.54-.95,1.54h-12.15c-.79,0-1.3-.82-.95-1.53l8.36-16.8c.18-.36.55-.59.95-.59h1.32c.4,0,.77.23.95.59l8.36,16.8c.35.71-.17,1.53-.95,1.53h-1.81c-.41,0-.78-.23-.95-.6l-5.3-10.97c-.39-.8-1.52-.8-1.91,0l-3.43,7.06c-.35.7.17,1.52.95,1.52h6.12C207.64,30.35,208.01,30.57,208.19,30.93Z%22/%3E%3Cpath%20d=%22M216.71,32.28V15.48c0-.59.48-1.06,1.07-1.06h1.77c.59,0,1.06.47,1.06,1.06v16.8c0,.59-.47,1.06-1.06,1.06h-1.77C217.19,33.34,216.71,32.87,216.71,32.28ZM222.22,30.8l-.5,1c-.36.71.15,1.54.94,1.54h7.34c.43,0,.81-.25.98-.65l.41-1c.29-.7-.22-1.47-.98-1.47h-7.24C222.77,30.22,222.4,30.45,222.22,30.8Z%22/%3E%3Cpath%20d=%22M237.12,33.34h-1.78c-.58,0-1.06-.47-1.06-1.06V15.48c0-.59.48-1.06,1.06-1.06h1.78c.58,0,1.06.47,1.06,1.06v16.8C238.18,32.87,237.7,33.34,237.12,33.34Z%22/%3E%3C/g%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2262.490%2013.900%20175.690%2019.830%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M65.33,33.34h-1.78c-.58,0-1.06-.47-1.06-1.06V15.48c0-.59.48-1.06,1.06-1.06h1.78c.59,0,1.06.47,1.06,1.06v16.8C66.39,32.87,65.92,33.34,65.33,33.34ZM67.17,23.91l.5-1c.18-.36.55-.59.95-.59h6.22c.59,0,1.06-.47,1.06-1.06v-5.78c0-.59.48-1.06,1.06-1.06h1.78c.58,0,1.06.47,1.06,1.06v16.8c0,.59-.48,1.06-1.06,1.06h-1.78c-.58,0-1.06-.47-1.06-1.06v-5.78c0-.58-.47-1.06-1.06-1.06h-6.72C67.33,25.44,66.82,24.61,67.17,23.91Z%22/%3E%3Cpath%20d=%22M84.89,30.82q-2.74-2.75-2.75-6.94h0q0-4.32,2.75-7.06,2.92-2.92,8.38-2.92t8.38,2.92q2.75,2.74,2.75,7.06,0,4.18-2.75,6.94-2.91,2.91-8.38,2.91Q87.8,33.73,84.89,30.82ZM98.61,28.88q1.89-1.88,1.89-5,0-3.24-1.89-5.13-1.72-1.73-5.34-1.73-3.61,0-5.35,1.73-1.89,1.89-1.89,5.13,0,3.1,1.89,5,1.74,1.73,5.35,1.73Q96.87,30.61,98.61,28.88Z%22/%3E%3Cpath%20d=%22M121.5,15.89l-.42,1c-.16.39-.55.65-.98.65h-7.63q-.9,0-1.43.56t-.53,1.45q0,1.31,1.92,2.01,1.15.29,3.45.66,2.3.36,4.06,1.15,3.47,1.56,3.42,5.08-.04,2.46-1.88,3.75-1.64,1.14-3.95,1.14h-10.12c-.75,0-1.27-.76-.98-1.46l.42-1c.16-.4.55-.66.98-.66h9.18c.57,0,1.02-.11,1.35-.35q.58-.39.6-1.46.02-1.54-1.44-2.19-1.22-.56-3.85-.98-2.64-.43-4.39-1.27-2.9-1.38-2.91-4.42,0-2.33,1.78-3.78,1.66-1.35,4.06-1.35h8.31C121.27,14.42,121.79,15.19,121.5,15.89Z%22/%3E%3Cpath%20d=%22M139.86,15.89l-.41,1c-.17.39-.55.65-.98.65h-7.64q-.89,0-1.42.56t-.53,1.45q0,1.31,1.92,2.01,1.15.29,3.45.66,2.3.36,4.06,1.15,3.47,1.56,3.42,5.08-.04,2.46-1.88,3.75-1.64,1.14-3.95,1.14h-10.12c-.76,0-1.27-.76-.98-1.46l.41-1c.17-.4.55-.66.98-.66h9.19c.57,0,1.02-.11,1.35-.35q.58-.39.59-1.46.03-1.54-1.43-2.19-1.22-.56-3.86-.98-2.63-.43-4.38-1.27-2.9-1.38-2.92-4.42,0-2.33,1.79-3.78,1.66-1.35,4.06-1.35h8.3C139.64,14.42,140.15,15.19,139.86,15.89Z%22/%3E%3Cpath%20d=%22M155.75,30.93l.45.87c.37.7-.15,1.54-.94,1.54h-12.15c-.79,0-1.31-.82-.95-1.53l8.36-16.8c.18-.36.54-.59.95-.59h1.31c.4,0,.77.23.95.59l8.36,16.8c.35.71-.16,1.53-.95,1.53h-1.8c-.41,0-.78-.23-.96-.6l-5.3-10.97c-.38-.8-1.52-.8-1.91,0l-3.43,7.06c-.34.7.17,1.52.96,1.52h6.11C155.21,30.35,155.57,30.57,155.75,30.93Z%22/%3E%3Cpath%20d=%22M167.18,33.34h-1.71c-.59,0-1.06-.47-1.06-1.06V15.48c0-.59.47-1.06,1.06-1.06h1.21c.35,0,.68.18.88.47l6.37,9.58c.24.35.24.82,0,1.17l-.89,1.35c-.42.63-1.35.63-1.77,0l-1.08-1.63c-.58-.87-1.95-.46-1.95.59v6.33C168.24,32.87,167.77,33.34,167.18,33.34ZM182.62,14.89l-9.31,14.01c-.24.35-.24.82,0,1.17l.9,1.35c.42.63,1.35.63,1.77,0l4.01-6.05c.58-.87,1.95-.46,1.95.59v6.32c0,.59.47,1.06,1.06,1.06h1.71c.59,0,1.06-.47,1.06-1.06V15.48c0-.59-.47-1.06-1.06-1.06h-1.21C183.15,14.42,182.82,14.6,182.62,14.89Z%22/%3E%3Cpath%20d=%22M208.19,30.93l.45.87c.36.7-.15,1.54-.95,1.54h-12.15c-.79,0-1.3-.82-.95-1.53l8.36-16.8c.18-.36.55-.59.95-.59h1.32c.4,0,.77.23.95.59l8.36,16.8c.35.71-.17,1.53-.95,1.53h-1.81c-.41,0-.78-.23-.95-.6l-5.3-10.97c-.39-.8-1.52-.8-1.91,0l-3.43,7.06c-.35.7.17,1.52.95,1.52h6.12C207.64,30.35,208.01,30.57,208.19,30.93Z%22/%3E%3Cpath%20d=%22M216.71,32.28V15.48c0-.59.48-1.06,1.07-1.06h1.77c.59,0,1.06.47,1.06,1.06v16.8c0,.59-.47,1.06-1.06,1.06h-1.77C217.19,33.34,216.71,32.87,216.71,32.28ZM222.22,30.8l-.5,1c-.36.71.15,1.54.94,1.54h7.34c.43,0,.81-.25.98-.65l.41-1c.29-.7-.22-1.47-.98-1.47h-7.24C222.77,30.22,222.4,30.45,222.22,30.8Z%22/%3E%3Cpath%20d=%22M237.12,33.34h-1.78c-.58,0-1.06-.47-1.06-1.06V15.48c0-.59.48-1.06,1.06-1.06h1.78c.58,0,1.06.47,1.06,1.06v16.8C238.18,32.87,237.7,33.34,237.12,33.34Z%22/%3E%3C/g%3E%3C/svg%3E"); }
+  #line2Wrap .glyph { -webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2262.610%2039.890%20175.460%206.190%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M63.89,40.91v5.17h-1.28v-6.19h3.23q1.37,0,2.32.95t.9,2.14-.9,2.15-2.32.95h-1.85l.52-1.02h1.33q.76,0,1.32-.57.62-.61.62-1.51,0-.89-.62-1.51-.56-.56-1.32-.56H63.89Z%22/%3E%3Cpath%20d=%22M93.41,40.91v5.17h-1.27v-6.19h5.47l-.43,1.02H93.41ZM94.04,45.06l-.52,1.02h3.62l.42-1.02H94.04ZM94.08,42.47h3.53l-.42,1.03h-3.51L94.08,42.47Z%22/%3E%3Cpath%20d=%22M125.53,39.89l-.43,1.02h-2.73q-.29,0-.46.18t-.18.48.63.65q.38.1,1.13.22.75.12,1.33.38,1.13.51,1.12,1.66-.02.8-.62,1.23-.53.37-1.29.37h-3.83l.42-1.02h3.24c.19,0,.33-.04.44-.11q.19-.13.2-.48,0-.51-.47-.72-.4-.18-1.26-.32-.87-.14-1.44-.42-.95-.45-.95-1.44,0-.76.58-1.24.55-.44,1.33-.44H125.53Z%22/%3E%3Cpath%20d=%22M150.38,46.08h-1.27v-6.19h1.27V46.08Z%22/%3E%3Cpath%20d=%22M178.99,45.06v-2.16l1.28-.43v3.61h-3.42q-1.37,0-2.33-.95t-.9-2.15.9-2.14,2.33-.95h3.24l-.43,1.02h-2.81q-.77,0-1.33.56-.62.62-.62,1.51,0,.9.62,1.51.56.57,1.33.57H178.99Z%22/%3E%3Cpath%20d=%22M207.74,45.59l-3.02-3.54v4.03h-1.26v-6.19h.96l3.32,3.89V45.59ZM208.1,39.89h1.25v6.19h-1.25V39.89Z%22/%3E%3Cpath%20d=%22M237.66,39.89l-.42,1.02h-2.73q-.29,0-.47.18t-.17.48.63.65q.38.1,1.13.22.75.12,1.33.38,1.13.51,1.11,1.66,0,.8-.61,1.23-.54.37-1.29.37h-3.83l.42-1.02h3.24c.18,0,.33-.04.44-.11q.19-.13.19-.48.01-.51-.47-.72-.39-.18-1.26-.32-.86-.14-1.43-.42-.95-.45-.96-1.44,0-.76.59-1.24.54-.44,1.33-.44H237.66Z%22/%3E%3C/g%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2262.610%2039.890%20175.460%206.190%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M63.89,40.91v5.17h-1.28v-6.19h3.23q1.37,0,2.32.95t.9,2.14-.9,2.15-2.32.95h-1.85l.52-1.02h1.33q.76,0,1.32-.57.62-.61.62-1.51,0-.89-.62-1.51-.56-.56-1.32-.56H63.89Z%22/%3E%3Cpath%20d=%22M93.41,40.91v5.17h-1.27v-6.19h5.47l-.43,1.02H93.41ZM94.04,45.06l-.52,1.02h3.62l.42-1.02H94.04ZM94.08,42.47h3.53l-.42,1.03h-3.51L94.08,42.47Z%22/%3E%3Cpath%20d=%22M125.53,39.89l-.43,1.02h-2.73q-.29,0-.46.18t-.18.48.63.65q.38.1,1.13.22.75.12,1.33.38,1.13.51,1.12,1.66-.02.8-.62,1.23-.53.37-1.29.37h-3.83l.42-1.02h3.24c.19,0,.33-.04.44-.11q.19-.13.2-.48,0-.51-.47-.72-.4-.18-1.26-.32-.87-.14-1.44-.42-.95-.45-.95-1.44,0-.76.58-1.24.55-.44,1.33-.44H125.53Z%22/%3E%3Cpath%20d=%22M150.38,46.08h-1.27v-6.19h1.27V46.08Z%22/%3E%3Cpath%20d=%22M178.99,45.06v-2.16l1.28-.43v3.61h-3.42q-1.37,0-2.33-.95t-.9-2.15.9-2.14,2.33-.95h3.24l-.43,1.02h-2.81q-.77,0-1.33.56-.62.62-.62,1.51,0,.9.62,1.51.56.57,1.33.57H178.99Z%22/%3E%3Cpath%20d=%22M207.74,45.59l-3.02-3.54v4.03h-1.26v-6.19h.96l3.32,3.89V45.59ZM208.1,39.89h1.25v6.19h-1.25V39.89Z%22/%3E%3Cpath%20d=%22M237.66,39.89l-.42,1.02h-2.73q-.29,0-.47.18t-.17.48.63.65q.38.1,1.13.22.75.12,1.33.38,1.13.51,1.11,1.66,0,.8-.61,1.23-.54.37-1.29.37h-3.83l.42-1.02h3.24c.18,0,.33-.04.44-.11q.19-.13.19-.48.01-.51-.47-.72-.39-.18-1.26-.32-.86-.14-1.43-.42-.95-.45-.96-1.44,0-.76.59-1.24.54-.44,1.33-.44H237.66Z%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+  .wipeFill { position:absolute; inset:0; background:#ffffff; }
+  #markBase { inset:0; background:linear-gradient(140deg,#404040 0%,#2b2b2b 45%,#1a1a1a 100%); }
+  #markWhite { inset:0; background:#ffffff; }
+  /* vertical sweep that turns the dark slab fully white */
+  #markSweep { inset:0; background:#ffffff;
+      -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 12%,transparent 30%,transparent 100%);
+      mask-image:linear-gradient(180deg,#000 0%,#000 12%,transparent 30%,transparent 100%);
+      -webkit-mask-size:100% 300%; mask-size:100% 300%;
+      -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+
+  /* the extrusion: eight copies of the same mark, back to front */
+  #ext { position:absolute; inset:0; }
+  #ext .glyph { -webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%228.210%2011.420%2043.420%2038.140%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M38.25,24.52l-1.81-3.16c-.53-.92-1.87-.92-2.4,0-1.84,3.21-4.51,7.86-6.17,10.75-.27.46.07,1.04.61,1.03,1.66,0,3.05.19,3.81.38.29.07.6-.05.76-.3l1.61-2.53c.27-.43.89-.43,1.17,0l4.64,7.29c.26.4-.23.85-.61.56-4.6-3.51-11.1-4.02-16.89-3.79-.54.02-.9-.57-.62-1.04,2.57-4.48,8.33-14.5,10.39-18.1.13-.21.13-.47,0-.68-.32-.57-1-1.75-1.61-2.82-.54-.92-1.87-.92-2.4,0-3.98,6.93-16.24,28.27-20.33,35.38-.53.92.14,2.07,1.21,2.07h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.72-6.48,4.7-8.2.23-.39.64-.66,1.1-.69,1.16-.08,2.31-.15,3.44-.19.26,0,.42.27.29.49h0s-4.13,7.2-4.13,7.2c-.54.93.13,2.08,1.2,2.08h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.63-6.33,4.69-8.17.27-.48.81-.75,1.35-.69,6.44.73,11.95,3.12,15.9,8.94.26.38.69.61,1.15.61h2.88c1.07,0,1.74-1.15,1.21-2.08L38.25,24.52Z%22/%3E%3C/g%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%228.210%2011.420%2043.420%2038.140%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22%23000%22%3E%3Cpath%20d=%22M38.25,24.52l-1.81-3.16c-.53-.92-1.87-.92-2.4,0-1.84,3.21-4.51,7.86-6.17,10.75-.27.46.07,1.04.61,1.03,1.66,0,3.05.19,3.81.38.29.07.6-.05.76-.3l1.61-2.53c.27-.43.89-.43,1.17,0l4.64,7.29c.26.4-.23.85-.61.56-4.6-3.51-11.1-4.02-16.89-3.79-.54.02-.9-.57-.62-1.04,2.57-4.48,8.33-14.5,10.39-18.1.13-.21.13-.47,0-.68-.32-.57-1-1.75-1.61-2.82-.54-.92-1.87-.92-2.4,0-3.98,6.93-16.24,28.27-20.33,35.38-.53.92.14,2.07,1.21,2.07h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.72-6.48,4.7-8.2.23-.39.64-.66,1.1-.69,1.16-.08,2.31-.15,3.44-.19.26,0,.42.27.29.49h0s-4.13,7.2-4.13,7.2c-.54.93.13,2.08,1.2,2.08h2.83c.49,0,.95-.26,1.2-.69,1.02-1.78,3.63-6.33,4.69-8.17.27-.48.81-.75,1.35-.69,6.44.73,11.95,3.12,15.9,8.94.26.38.69.61,1.15.61h2.88c1.07,0,1.74-1.15,1.21-2.08L38.25,24.52Z%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+  /* thin crisp rim around the face */
+  #outline { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  #outline path { fill:none; stroke:#ffffff; stroke-width:0.208;
+                  stroke-linecap:round; stroke-linejoin:round; }
+  #rim path { stroke:#949494; stroke-width:0.28; }
+  #head path { fill:none; stroke:#ffffff; stroke-width:9;
+               stroke-linecap:round; }
+
+#pre.rm #stage{display:none}
+#pre.fadeout{opacity:0;transition:opacity .28s linear}
+</style>
+</head>
+<body>
+<div id="pre" role="status" aria-label="Loading">
+  <div id="stage">
+    <div id="lockup">
+      <div id="markWrap" class="abs">
+        <div id="ext" class="abs"></div>
+        <div id="markFill" class="abs glyph">
+          <div id="markBase" class="abs"></div>
+          <div id="markWhite" class="abs"></div>
+          <div id="markSweep" class="abs"></div>
+        </div>
+        <svg id="outline" class="abs" viewBox="8.21 11.42 43.42 38.14" preserveAspectRatio="xMidYMid meet">
+          <g id="rim"></g>
+          <g id="draw"></g>
+        </svg>
+      </div>
+
+      <div id="line1Wrap" class="abs">
+        <div id="line1Ghost" class="abs" style="inset:0"><div class="glyph" style="background:#3a3a3a"></div></div>
+        <div class="glyph" id="line1White"><div class="wipeFill"></div></div>
+      </div>
+      <div id="line2Wrap" class="abs">
+        <div id="line2Ghost" class="abs" style="inset:0"><div class="glyph" style="background:#3a3a3a"></div></div>
+        <div class="glyph" id="line2White"><div class="wipeFill"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="hap-js">
+
+/* =====================================================================
+   SINGLE CONFIG OBJECT — every timing, scale, depth and colour lives here
+   ===================================================================== */
+const CFG = {
+  duration: 5.7,                       // full clip including the exit
+
+  /* the outline travels once round the outer silhouette (0.20 -> 0.84),
+     the counters close it off (0.84 -> 1.00), the finished outline holds
+     until 1.20, then leaves while the fill is already coming in (1.10). */
+  /* one closed contour of his mark's alpha: the pen starts at the apex,
+     travels the whole silhouette once and closes back at the apex, then the
+     finished outline holds while the fill comes in underneath it. */
+  outline: { start:0.20, travel:0.75, hold:1.20, fadeOut:1.48,
+             width:0.208, overlap:0.6, colour:'#ffffff' },
+
+  /* the mark sits twice its lockup size while it is alone on screen and
+     returns to exactly its lockup size by the end of the slide. */
+  introScale: 2.0,
+
+  fill:    { start:1.10, end:1.28, from:'#404040', to:'#1a1a1a' },  // dark grey diagonal face
+  sweep:   { start:1.28, end:1.80 },                                 // brightening, top to bottom
+
+  /* scale of the mark, 1.0 = final size. Two heartbeats, no overshoot. */
+  pulse: [ [1.15,1.00], [1.27,1.18], [1.32,1.16], [1.45,1.27], [1.78,1.40], [1.98,1.40],
+           [2.17,1.00], [2.35,1.22], [2.50,1.41], [2.72,1.22], [2.95,1.00] ],
+
+  /* extrusion depth 0..1 and the direction it leans, in degrees
+     (0 = right, 90 = down, -90 = up) */
+  depth: [ [1.30,0.00], [1.45,0.50], [1.78,1.00], [2.05,0.55], [2.17,0.00],
+           [2.30,0.45], [2.50,1.00], [2.85,0.00] ],
+  lean:  [ [1.30,-135], [1.60,-135], [1.78,90], [2.00,45], [2.17,45],
+           [2.40,-135], [2.70,45] ],
+
+  slab: { layers:8, depthPct:0.026,        // depth at peak = 2.6% of the mark width
+          back:'#474747', front:'#939393', rim:'#949494' },
+
+  hold:  { start:2.95, end:3.12 },         // flat white mark, centred
+  slide: { start:3.12, end:3.90, shrinkTo:3.60, bezier:[0.7,0,0.15,1] },
+
+  line1: { start:3.45, end:4.20, feather:0.30 },   // HOSSAM ALI
+  line2: { start:3.62, end:4.45, feather:0.34 },   // DESIGNS
+
+  exit:  { start:5.00, end:5.70, bezier:[0.6,0,0.2,1] },
+
+  colours:{ bg:'#000000', white:'#ffffff', ghost:'#3a3a3a' }
+};
+
+/* ---------- small helpers ---------- */
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const norm=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+
+function easeInOut(t){ return t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+function bezier(p1x,p1y,p2x,p2y){
+  // returns y for a given x, solved the usual way
+  const A=(a,b)=>1-3*b+3*a, B=(a,b)=>3*b-6*a, C=a=>3*a;
+  const calc=(t,a,b)=>((A(a,b)*t+B(a,b))*t+C(a))*t;
+  const slope=(t,a,b)=>3*A(a,b)*t*t+2*B(a,b)*t+C(a);
+  return function(x){
+    if(x<=0) return 0; if(x>=1) return 1;
+    let t=x;
+    for(let i=0;i<6;i++){
+      const s=slope(t,p1x,p2x);
+      if(Math.abs(s)<1e-6) break;
+      t-= (calc(t,p1x,p2x)-x)/s;
+    }
+    t=clamp(t,0,1);
+    return calc(t,p1y,p2y);
+  };
+}
+/* keyframe track with smooth (cosine) interpolation */
+function track(keys, t){
+  if(t<=keys[0][0]) return keys[0][1];
+  for(let i=0;i<keys.length-1;i++){
+    const [t0,v0]=keys[i], [t1,v1]=keys[i+1];
+    if(t>=t0 && t<=t1){
+      const k=easeInOut((t-t0)/(t1-t0));
+      return lerp(v0,v1,k);
+    }
+  }
+  return keys[keys.length-1][1];
+}
+
+/* ---------- build the extrusion stack ---------- */
+const ext=document.getElementById('ext');
+for(let i=0;i<CFG.slab.layers;i++){
+  const d=document.createElement('div');
+  d.className='abs glyph';
+  const k=i/(CFG.slab.layers-1);
+  // colour ramps dark grey at the back to mid grey near the face
+  const c0=parseInt(CFG.slab.back.slice(1),16), c1=parseInt(CFG.slab.front.slice(1),16);
+  const ch=n=>Math.round(lerp((c0>>n)&255,(c1>>n)&255,k));
+  d.style.background=`rgb(${ch(16)},${ch(8)},${ch(0)})`;
+  d.dataset.k=k;
+  ext.appendChild(d);
+}
+
+/* ---------- outline paths (traced from his own artwork) ---------- */
+const OUTLINE = {"w": 43.42, "h": 38.14, "paths": ["M29.926,11.420C29.460,11.420 28.995,11.650 28.730,12.110C24.750,19.040 12.490,40.380 8.400,47.490C7.870,48.410 8.540,49.560 9.610,49.560C10.553,49.560 11.497,49.560 12.440,49.560C12.930,49.560 13.390,49.300 13.640,48.870C14.660,47.090 17.360,42.390 18.340,40.670C18.570,40.280 18.980,40.010 19.440,39.980C20.600,39.900 21.750,39.830 22.880,39.790C23.140,39.790 23.300,40.060 23.170,40.280C23.170,40.280 23.170,40.280 23.170,40.280C23.170,40.280 19.040,47.480 19.040,47.480C18.500,48.410 19.170,49.560 20.240,49.560C21.183,49.560 22.127,49.560 23.070,49.560C23.560,49.560 24.020,49.300 24.270,48.870C25.290,47.090 27.900,42.540 28.960,40.700C29.230,40.220 29.770,39.950 30.310,40.010C36.750,40.740 42.260,43.130 46.210,48.950C46.470,49.330 46.900,49.560 47.360,49.560C48.320,49.560 49.280,49.560 50.240,49.560C51.310,49.560 51.980,48.410 51.450,47.480C47.050,39.827 42.650,32.173 38.250,24.520C37.647,23.467 37.043,22.413 36.440,21.360C35.910,20.440 34.570,20.440 34.040,21.360C32.200,24.570 29.530,29.220 27.870,32.110C27.600,32.570 27.940,33.150 28.480,33.140C30.140,33.140 31.530,33.330 32.290,33.520C32.580,33.590 32.890,33.470 33.050,33.220C33.587,32.377 34.123,31.533 34.660,30.690C34.930,30.260 35.550,30.260 35.830,30.690C37.377,33.120 38.923,35.550 40.470,37.980C40.730,38.380 40.240,38.830 39.860,38.540C35.260,35.030 28.760,34.520 22.970,34.750C22.430,34.770 22.070,34.180 22.350,33.710C24.920,29.230 30.680,19.210 32.740,15.610C32.870,15.400 32.870,15.140 32.740,14.930C32.420,14.360 31.740,13.180 31.130,12.110C30.860,11.650 30.392,11.420 29.926,11.420Z"]};
+const drawG=document.getElementById('draw'), rimG=document.getElementById('rim');
+const SVGNS='http://www.w3.org/2000/svg';
+/* one path per closed contour (outer edge first, then the counters). The draw
+   windows are sequential, so only one contour is ever being drawn at a time:
+   the pen traces the whole mark as a single uninterrupted line. */
+const paths=[];
+OUTLINE.paths.forEach(d=>{
+  const p=document.createElementNS(SVGNS,'path'); p.setAttribute('d',d); drawG.appendChild(p); paths.push(p);
+  const r=p.cloneNode(); rimG.appendChild(r);
+});
+let LEN=0, lens=[], cum=[], apex=[];
+/* the pen starts at the apex: the arc-length position of the topmost point of
+   his own path, so the travel begins where his mark begins. */
+function apexLen(p,L){
+  let best=1e9, at=0;
+  for(let i=0;i<=1500;i++){
+    const s=L*i/1500, pt=p.getPointAtLength(s);
+    if(pt.y<best){ best=pt.y; at=s; }
+  }
+  return at;
+}
+/* one consistent 1.5px stroke at the intro size, in his path units */
+function sizeStroke(){
+  const px=markWrap.getBoundingClientRect().width*CFG.introScale;
+  const unit=px/OUTLINE.w;
+  const w=1.5/unit;
+  drawG.setAttribute('stroke-width',w.toFixed(4));
+  rimG.setAttribute('stroke-width',(w*0.6).toFixed(4));
+}
+function measure(){
+  lens=paths.map(p=>p.getTotalLength());
+  cum=[]; let acc=0; lens.forEach(l=>{ cum.push(acc); acc+=l; });
+  LEN=acc;
+  apex=paths.map((p,i)=>apexLen(p,lens[i]));
+}
+measure();
+window.addEventListener('resize',sizeStroke);
+
+/* ---------- layout constants ---------- */
+const lockup=document.getElementById('lockup');
+const markWrap=document.getElementById('markWrap');
+const stage=document.getElementById('stage');
+/* his mark's natural slot in the lockup, captured before any transform */
+const NAT={left:markWrap.offsetLeft, top:markWrap.offsetTop};
+const MW=markWrap.offsetWidth, MH=markWrap.offsetHeight;
+sizeStroke();
+
+/* ---------- the one function that draws a frame ---------- */
+function renderAt(ms){
+  const t=ms/1000;
+
+  /* --- outline: one continuous travel round the mark's silhouette --- */
+  const o=CFG.outline;
+  const travel=norm(t,o.start,o.start+o.travel);
+  const oFade=1-norm(t,o.hold,o.fadeOut);
+  paths.forEach((p,i)=>{
+    const L=lens[i];
+    /* the dash runs a little past the total length so the two ends overlap at
+       the apex and the seam cannot show a sub-pixel gap */
+    const dash=travel<=0?0:L*travel+o.overlap;
+    p.style.strokeDasharray=dash+' '+(L*2);
+    p.style.strokeDashoffset=-apex[i];
+    p.style.opacity=(travel>0.0004?1:0)*oFade;
+  });
+
+  /* --- fill: dark grey slab, then the brightening sweep --- */
+  const baseP=norm(t,CFG.fill.start,CFG.fill.end);
+  document.getElementById('markBase').style.opacity=baseP;
+  document.getElementById('markFill').style.opacity=1;
+  const sweepP=norm(t,CFG.sweep.start,CFG.sweep.end);
+  const sweep=document.getElementById('markSweep');
+  sweep.style.opacity=sweepP>0?1:0;
+  sweep.style.maskPosition='50% '+lerp(-12,112,easeInOut(sweepP))+'%';
+  sweep.style.webkitMaskPosition='50% '+lerp(-12,112,easeInOut(sweepP))+'%';
+  document.getElementById('markWhite').style.opacity=norm(t,CFG.sweep.start+0.30,CFG.sweep.end);
+
+  /* --- pulses and extrusion --- */
+  const scale=track(CFG.pulse,t);
+  const depth=track(CFG.depth,t);
+  const lean=track(CFG.lean,t);
+  const rad=lean*Math.PI/180;
+  const s=bezier(...CFG.slide.bezier)(norm(t,CFG.slide.start,CFG.slide.end));
+  const intro=lerp(CFG.introScale,1,easeInOut(norm(t,CFG.slide.start,CFG.slide.shrinkTo)));
+  const shown=scale*intro;
+  const maxPx=CFG.slab.depthPct*markWrap.getBoundingClientRect().width/Math.max(shown,0.001);
+  const dx=Math.cos(rad)*maxPx*depth, dy=Math.sin(rad)*maxPx*depth;
+  [...ext.children].forEach(el=>{
+    const k=parseFloat(el.dataset.k)+1;      // 1..layers, back to front
+    const f=k/CFG.slab.layers;
+    el.style.transform=`translate(${dx*f}px,${dy*f}px)`;
+    el.style.opacity=depth>0.001?1:0;
+  });
+  markWrap.style.transform=`scale(${shown})`;
+  rimG.style.opacity=depth>0.02?0.95:0;
+
+  /* --- slide the mark into the lockup --- */
+  const vw=stage.getBoundingClientRect().width, vh=stage.getBoundingClientRect().height;
+  const lr=lockup.getBoundingClientRect();
+  /* his mark's own slot inside the lockup, and the same slot lifted to the
+     centre of the screen while the mark is alone */
+  const startX=vw/2-lr.left-NAT.left-MW/2, startY=vh/2-lr.top-NAT.top-MH/2;
+  markWrap.style.left=lerp(startX,NAT.left,s)+'px';
+  markWrap.style.top =lerp(startY,NAT.top ,s)+'px';
+
+  /* --- wordmark wipes --- */
+  [['line1',document.getElementById('line1Wrap')],
+   ['line2',document.getElementById('line2Wrap')]].forEach(([key,wrap])=>{
+    const c=CFG[key];
+    const p=norm(t,c.start,c.end);
+    const fill=wrap.querySelector('.wipeFill');
+    const edge=lerp(-c.feather*100, 100+c.feather*100, easeInOut(p));
+    const g=`linear-gradient(90deg,#000 ${edge-100*c.feather}%,#000 ${edge}%,rgba(0,0,0,0) ${edge+100*c.feather}%,rgba(0,0,0,0) 100%)`;
+    fill.style.maskImage=g; fill.style.webkitMaskImage=g;
+    /* the grey backing layer is revealed by the same wipe, never ahead of it,
+       so the wordmark cannot pop in complete before the wipe reaches it */
+    const ghost=wrap.querySelector('.abs[id$="Ghost"]');
+    if(ghost){ ghost.style.maskImage=g; ghost.style.webkitMaskImage=g; }
+    wrap.style.opacity=p>0?1:0;
+  });
+
+  /* --- exit: the black layer slides up --- */
+  const e=bezier(...CFG.exit.bezier)(norm(t,CFG.exit.start,CFG.exit.end));
+  document.getElementById('pre').style.transform=`translateY(${-100*e}%)`;
+}
+
+window.renderAt=renderAt;
+window.__ready=true;
+
+</script>
+<main class="stage">
+<header class="site-head">
+  <img class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+  <div class="b2right"><a class="talkpill" href="#contact">Let's Talk <span class="arw2">&#8599;</span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navdrawer"><i></i><i></i><i></i></button></div>
+</header>
+
+<div class="navscrim" id="navscrim" aria-hidden="true"></div>
+<nav class="navdrawer" id="navdrawer" aria-label="Main navigation" aria-hidden="true">
+  <div class="ndtop">
+    <img class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+    <button class="ndclose" id="ndclose" type="button" aria-label="Close menu"><span></span><span></span></button>
+  </div>
+  <ul class="ndlist">
+    <li><a href="#work"><span class="ndn">01</span>Work</a></li>
+    <li><a href="#selected-work"><span class="ndn">02</span>Selected Work</a></li>
+    <li><a href="#services"><span class="ndn">03</span>Skills &amp; Tools</a></li>
+    <li><a href="#process"><span class="ndn">04</span>Process</a></li>
+    <li><a href="#about"><span class="ndn">05</span>About</a></li>
+    <li><a href="#faq"><span class="ndn">06</span>FAQ</a></li>
+    <li><a href="#contact"><span class="ndn">07</span>Contact</a></li>
+  </ul>
+  <div class="ndfoot">
+    <a class="btn btn-red" href="#contact">Start a Project <span class="arw">&#8594;</span></a>
+    <p class="ndnote">Alexandria, Egypt &middot; Available for freelance</p>
+  </div>
+</nav>
+
+<section class="frame hero">
+    <div class="divider"></div>
+
+    <p class="label"><span class="slashes">///</span>Senior Graphic Designer &amp; Visual Artist</p>
+
+    <h1 class="headline">
+      <span class="w">Got an idea?</span>
+      <span class="r">Let's make it</span>
+      <span class="r">impossible to ignore.<img class="swash" src="/preview/p1/assets/swash-stroke.webp" alt=""></span>
+    </h1>
+
+    <p class="sub">I create advertising visuals, photo manipulations and 3D compositions that help brands stand out.</p>
+
+    <div class="actions">
+      <a class="btn btn-red" href="#work">Explore My Work <span class="arw">&#8594;</span></a>
+      <div class="row">
+        <a class="btn btn-ghost" href="#contact">Start a Project</a>
+        <a class="btn btn-ghost" href="/Hossam_Ali_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+
+    <div class="avatar" id="av" role="button" tabindex="0" aria-label="Hossam's 3D avatar. Tap to see another expression.">
+      <span class="glow" aria-hidden="true"></span>
+      <div class="stack">
+        <img class="fx fxmark" src="./assets/AV-mark.webp" alt="" aria-hidden="true">
+        <img class="fx fxbulb" src="./assets/AV-bulb.webp" alt="" aria-hidden="true">
+        <img class="pose on" data-pose="default" src="./assets/AV-def.webp" alt="Hossam's 3D avatar">
+        <img class="pose" data-pose="curious" src="./assets/AV-curious.webp" alt="" aria-hidden="true">
+        <img class="pose" data-pose="idea" src="./assets/AV-idea.webp" alt="" aria-hidden="true">
+        <img class="pose" data-pose="smirk" src="./assets/AV-smirk.webp" alt="" aria-hidden="true">
+        <img class="pose" data-pose="wink" src="./assets/AV-wink.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+  </section>
+
+  <section class="frame brands" id="brands">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <p class="label lab2"><span class="dash"></span>In good company</p>
+    <h2 class="h2">Trusted by<br>Leading <span class="r">Brands.</span></h2>
+    <div class="stats">
+      <div class="st-left"><span class="big">50+</span><span class="st-sub">brands &amp; counting.</span></div>
+      <span class="st-div" aria-hidden="true"></span>
+      <p class="st-p">I've had the opportunity to collaborate with global and regional brands across different industries.</p>
+    </div>
+    <div class="rows" aria-label="Brands I have worked with">
+      <div class="row"><div class="track"><img src="/preview/p1/assets/brand-cavilo.png" alt="Cavilo" loading="lazy"><img src="/preview/p1/assets/brand-lux.png" alt="LUX" loading="lazy"><img src="/preview/p1/assets/brand-vaseline.png" alt="Vaseline" loading="lazy"><img src="/preview/p1/assets/brand-tresemme.png" alt="TRESemmé" loading="lazy"><img src="/preview/p1/assets/brand-camay.png" alt="Camay" loading="lazy"><img src="/preview/p1/assets/brand-unilever.png" alt="Unilever" loading="lazy"><img src="/preview/p1/assets/brand-cavilo.png" alt="Cavilo" loading="lazy"><img src="/preview/p1/assets/brand-lux.png" alt="LUX" loading="lazy"><img src="/preview/p1/assets/brand-vaseline.png" alt="Vaseline" loading="lazy"><img src="/preview/p1/assets/brand-tresemme.png" alt="TRESemmé" loading="lazy"><img src="/preview/p1/assets/brand-camay.png" alt="Camay" loading="lazy"><img src="/preview/p1/assets/brand-unilever.png" alt="Unilever" loading="lazy"></div></div>
+      <div class="row rev"><div class="track"><img src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"><img src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"></div></div>
+      <div class="row"><div class="track"><img src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"><img src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section class="frame work" id="work">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <p class="label lab2"><span class="dash"></span>The work</p>
+    <h2 class="h2">Latest <span class="r it">Projects</span></h2>
+    
+    <div class="cav" id="cav">
+      <div class="cav-stage">
+        <div class="cav-card" data-cat="advertising"><img src="/preview/p1/assets/cav-shower.webp" alt="Cavilo Care shower gel campaign" loading="lazy"></div>
+        <div class="cav-card" data-cat="advertising"><img src="/preview/p1/assets/cav-facial.webp" alt="Cavilo Care facial campaign visual" loading="lazy"></div>
+        <div class="cav-card" data-cat="product"><img src="/preview/p1/assets/cav-pura1.webp" alt="Pura Dor body care campaign" loading="lazy"></div>
+        <div class="cav-card" data-cat="product"><img src="/preview/p1/assets/cav-pura2.webp" alt="Pura Dor Frangi campaign visual" loading="lazy"></div>
+        <div class="cav-card" data-cat="advertising"><img src="/preview/p1/assets/cav-sleek.jpg" alt="Sleek hair care campaign" loading="lazy"></div>
+        <div class="cav-card" data-cat="photo"><img src="/preview/p1/assets/cav-nature.webp" alt="Cavilo Care nature campaign visual" loading="lazy"></div>
+        <div class="cav-card" data-cat="photo"><img src="/preview/p1/assets/cav-radiance.webp" alt="Cavilo Care radiance campaign visual" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="cavdots" id="cavdots" role="tablist" aria-label="Cavilo gallery"></div>
+    <img class="cavlogo" src="/preview/p1/assets/cavlogo.png" alt="Cavilo">
+    <p class="meta">Advertising Campaigns &middot; 3D &amp; CGI</p>
+    <p class="desc">Skincare &amp; body care campaign</p>
+    <a class="case" href="#album" data-brand="Cavilo">View Case Study <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M17 7H9m8 0v8"/></g></svg></a>
+  </section>
+
+  <section class="frame sel" id="selected-work">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <p class="label lab3">Portfolio</p>
+    <h2 class="h2">Selected <span class="r">Work</span></h2>
+    <div class="selintro"><span class="selbar" aria-hidden="true"></span><p>A curated selection of standout projects that showcase strategy, design, and visual storytelling.</p></div>
+    <div class="swlist">
+    <a class="swcard" href="#album" data-brand="Pura Dor">
+      <img src="/preview/p1/assets/sel-pura.webp" alt="Pura Dor cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Pura Dor</span>
+        <span class="swtag">Advertising Campaigns &middot; Product Visuals</span>
+        <span class="swdesc">Body care campaign, Cavilo</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard" href="#album" data-brand="Wonder">
+      <img src="/preview/p1/assets/sel-wonder.webp" alt="Wonder cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Wonder</span>
+        <span class="swtag">Advertising Campaigns &middot; 3D &amp; CGI</span>
+        <span class="swdesc">Kids&#x27; chocolate spread campaign</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard" href="#album" data-brand="Ahlawy Dueto">
+      <img src="/preview/p1/assets/sel-ahlawy.webp" alt="Ahlawy Dueto cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Ahlawy Dueto</span>
+        <span class="swtag">Product Visuals &middot; 3D &amp; CGI</span>
+        <span class="swdesc">Biscuit launch visuals, Americana Group</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard" href="#album" data-brand="Sleek">
+      <img src="/preview/p1/assets/sel-sleek.webp" alt="Sleek cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Sleek</span>
+        <span class="swtag">Advertising Campaigns &middot; Product Visuals</span>
+        <span class="swdesc">Hair care awareness campaign, Cavilo</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard" href="#album" data-brand="Dreem &amp; Dreem Fit">
+      <img src="/preview/p1/assets/sel-dreem.webp" alt="Dreem &amp; Dreem Fit cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Dreem &amp; Dreem Fit</span>
+        <span class="swtag">Advertising Campaigns &middot; Photo Manipulation</span>
+        <span class="swdesc">Food campaign visuals</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard" href="#album" data-brand="Lipton Teas &amp; Infusions">
+      <img src="/preview/p1/assets/sel-lipton.jpg" alt="Lipton Teas &amp; Infusions cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Lipton Teas &amp; Infusions</span>
+        <span class="swtag">Branding</span>
+        <span class="swdesc">Launch event branding</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="Cavilo">
+      <img src="/assets/opt/cavilo-care-cover.webp" alt="Cavilo cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Cavilo</span>
+        <span class="swtag">Advertising Campaigns &middot; 3D &amp; CGI</span>
+        <span class="swdesc">Skincare &amp; body care campaign</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="Glow">
+      <img src="/assets/X5G2P5BN.webp" alt="Glow cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Glow</span>
+        <span class="swtag">Advertising Campaigns &middot; Product Visuals</span>
+        <span class="swdesc">Skincare awareness campaign, Cavilo</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="Knorr, Ramadan Campaign">
+      <img src="/assets/Y7XVWHRA.webp" alt="Knorr, Ramadan Campaign cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Knorr, Ramadan Campaign</span>
+        <span class="swtag">Advertising Campaigns &middot; Photo Manipulation</span>
+        <span class="swdesc">Ramadan campaign visuals</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="Knorr, Packaging">
+      <img src="/assets/Y54WYZDO.webp" alt="Knorr, Packaging cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Knorr, Packaging</span>
+        <span class="swtag">Packaging &middot; Branding</span>
+        <span class="swdesc">Meal Makers sachet packaging</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="Dove">
+      <img src="/assets/XP5IMO54.webp" alt="Dove cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Dove</span>
+        <span class="swtag">Advertising Campaigns</span>
+        <span class="swdesc">Retail &amp; event visuals, Unilever</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="MEA Jordan">
+      <img src="/assets/ZGHJWCC7.webp" alt="MEA Jordan cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">MEA Jordan</span>
+        <span class="swtag">Advertising Campaigns &middot; Photo Manipulation</span>
+        <span class="swdesc">National day &amp; seasonal social posts</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="fastbookings">
+      <img src="/assets/CIUKDX5C.webp" alt="fastbookings cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">fastbookings</span>
+        <span class="swtag">Advertising Campaigns &middot; Photo Manipulation</span>
+        <span class="swdesc">Travel app social campaign</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    <a class="swcard hidden" href="#album" data-brand="Matrix Cola">
+      <img src="/assets/ZOXWKUCQ.webp" alt="Matrix Cola cover" loading="lazy">
+      <span class="swbody">
+        <span class="swname">Matrix Cola</span>
+        <span class="swtag">3D &amp; CGI</span>
+        <span class="swdesc">3D bottle modeling &amp; rendering</span>
+      </span>
+      <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
+    </a>
+    </div>
+    <button class="showmore" id="showmore" type="button">Show more projects <span class="smn">+8</span></button>
+  </section>
+
+<section class="frame skills" id="services">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <p class="label lab2"><span class="dash"></span>Skills &amp; tools</p>
+    <h2 class="h2 h2b">Skills &amp; <span class="r">Tools</span></h2>
+    <p class="sub2">A blend of creative expertise and powerful tools to turn ideas into impactful visual experiences.</p>
+    <div class="stats3">
+      <div class="sc"><span class="scico"><img class="ico" src="/preview/p1/assets/icons/fit-award.svg" alt=""></span><span class="num">6+</span><span class="lb">Years of experience</span></div>
+      <div class="sc"><span class="scico"><img class="ico" src="/preview/p1/assets/icons/fit-handshake.svg" alt=""></span><span class="num">50+</span><span class="lb">Brands collaborated</span></div>
+      <div class="sc"><span class="scico"><img class="ico" src="/preview/p1/assets/icons/fit-layers-3.svg" alt=""></span><span class="num">100+</span><span class="lb">Projects delivered</span></div>
+    </div>
+    <p class="three60"><img class="i360" src="/preview/p1/assets/icons/fit-degree360.svg" alt="360"> visual execution, from concept to final artwork.</p>
+    <p class="label lab2 lab3"><span class="dash"></span>Core services</p>
+    <div class="svc"><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-megaphone.svg" alt=""></span><div class="stxt"><h5>Advertising Key Visuals &amp; Art Direction</h5><p>Campaign heroes built to stop the scroll, from concept to final artwork.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-box.svg" alt=""></span><div class="stxt"><h5>Packaging &amp; Product Visuals</h5><p>Packaging layout, 2D mockups and product renders ready for shelf and social.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-cube-3d.svg" alt=""></span><div class="stxt"><h5>3D Modeling &amp; CGI</h5><p>Product modeling, scene building and hybrid 3D workflows in Blender.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-images.svg" alt=""></span><div class="stxt"><h5>Photo Manipulation &amp; Compositing</h5><p>Photorealistic composites, seamless retouching, lighting and color grading.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-pen-nib-2.svg" alt=""></span><div class="stxt"><h5>Brand Identity &amp; Campaign Design</h5><p>Visual systems, social media design and event branding that stay consistent.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div></div>
+    <p class="label lab2 lab3"><span class="dash"></span>Tools &amp; workflow</p>
+    <div class="tools">
+      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-ps.svg" alt="" aria-hidden="true">Adobe Photoshop</div>
+      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-ai.svg" alt="" aria-hidden="true">Adobe Illustrator</div>
+      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-blender.svg" alt="" aria-hidden="true">Blender</div>
+      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-ai-spark.svg" alt="" aria-hidden="true">AI-assisted workflows</div>
+    </div>
+  </section>
+
+<section class="frame process" id="process">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <p class="label lab2"><span class="dash"></span>Creative process</p>
+    <h1 class="h1p">From Brief <span class="r">to Brilliant.</span></h1>
+    <div class="phead">
+      <span class="pglow" aria-hidden="true"></span>
+      <img class="pface" src="/preview/p1/assets/AV-avatar-idea.webp" alt="Hossam's 3D avatar">
+      <img class="pbulb" src="/preview/p1/assets/AV-idea-lightbulb.webp" alt="">
+    </div>
+    <div class="steps"><div class="step on"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-search.svg" alt=""></span><div><h5><em>01</em> Discover</h5><p>Understanding the brand, audience, and project objectives.</p></div></div><div class="step"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-bulb.svg" alt=""></span><div><h5><em>02</em> Conceptualize</h5><p>Developing creative directions and visual concepts.</p></div></div><div class="step"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-pen-nib.svg" alt=""></span><div><h5><em>03</em> Create</h5><p>Designing, compositing, retouching, and refining the visuals.</p></div></div><div class="step"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-layers.svg" alt=""></span><div><h5><em>04</em> Deliver</h5><p>Finalizing and preparing the artwork for its intended platforms.</p></div></div></div>
+  </section>
+
+<section class="frame about" id="about">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <div class="photo"><img src="./assets/ABOUT-MYPIC.webp" alt="Hossam Ali portrait"></div>
+    <p class="quote"><span class="qm">&ldquo;</span>Turning Ideas Into<br>Visual Impact.<span class="qm">&rdquo;</span></p>
+    <p class="label lab2"><span class="dash"></span>About me</p>
+    <h2 class="h2 h2b">The person behind<br>the <span class="r">pixels</span></h2>
+    <p class="body">I'm Hossam Ali, a Senior Graphic Designer and Visual Artist based in Alexandria, Egypt, with 6 years of experience creating visual content for brands across different industries.</p>
+    <p class="body">My work focuses on turning ideas into compelling visual experiences. From advertising campaigns and photo manipulation to brand identities, product visualization, and 3D compositions.</p>
+    <h4 class="exp-h">Work Experience <span class="dash"></span></h4>
+    <ol class="exp"><li class=on><div><b>MEA Productions</b><span>Lead Visual Artist</span></div><em>2025 &ndash; 2026</em></li><li><div><b>Kiwana Agency</b><span>Senior Photo Manipulator &amp; Compositor</span></div><em>2024 &ndash; 2025</em></li><li><div><b>DHPS Agency</b><span>Photo Manipulator</span></div><em>2022 &ndash; 2023</em></li><li><div><b>Blue Ocean Agency</b><span>Graphic Designer &amp; Digital Artist</span></div><em>2020 &ndash; 2021</em></li></ol>
+  </section>
+
+  <section class="frame faq" id="faq">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <p class="label lab2"><span class="dash"></span>Good to know</p>
+    <h2 class="h2">Questions, <span class="r">answered</span></h2>
+    <div class="faqlist">
+      <div class="qa"><button class="q" type="button">Are you available for new projects?<span class="pm" aria-hidden="true"></span></button><div class="a"><p>Yes. Open to remote, on-site and hybrid roles, with a one-month notice period.</p></div></div>
+      <div class="qa"><button class="q" type="button">What do you specialize in?<span class="pm" aria-hidden="true"></span></button><div class="a"><p>Advertising key visuals, photo manipulation and compositing, packaging and product visuals, and branding for campaigns and social.</p></div></div>
+      <div class="qa"><button class="q" type="button">What tools do you work with?<span class="pm" aria-hidden="true"></span></button><div class="a"><p>Adobe Photoshop and Illustrator, Blender for 3D and CGI, and AI-assisted creative workflows.</p></div></div>
+      <div class="qa"><button class="q" type="button">Where are you based?<span class="pm" aria-hidden="true"></span></button><div class="a"><p>Alexandria, Egypt. Open to relocation and remote collaboration.</p></div></div>
+      <div class="qa"><button class="q" type="button">How much experience do you have?<span class="pm" aria-hidden="true"></span></button><div class="a"><p>Six years as a graphic designer and visual artist, across four creative agencies.</p></div></div>
+      <div class="qa"><button class="q" type="button">Which brands have you worked with?<span class="pm" aria-hidden="true"></span></button><div class="a"><p>More than 50 brands, including Unilever, Knorr, Dreem and many more.</p></div></div>
+    </div>
+  </section>
+
+<section class="frame contact" id="contact">
+    <span class="arc arc-tr" aria-hidden="true"></span>
+    <span class="arc arc-bl" aria-hidden="true"></span>
+    <div class="chead">
+      
+      
+      <div class="chead-t">
+        <p class="label lab2 lab4"><span class="dash"></span>Have a project in mind?</p>
+        <h2 class="h2 h2c">Let's talk about your <span class="r">next big idea.</span></h2>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="feat"><img class="ico" src="/preview/p1/assets/icons/creative-direction.svg" alt=""><span>Creative<br>Direction</span></div>
+      <div class="feat"><img class="ico" src="/preview/p1/assets/icons/high-quality-visuals.svg" alt=""><span>High-Quality<br>Visuals</span></div>
+      <div class="feat"><img class="ico" src="/preview/p1/assets/icons/on-time-delivery.svg" alt=""><span>On-Time<br>Delivery</span></div>
+    </div>
+    <div class="wiz" id="wiz">
+      <p class="step1" id="wstepno">Step 1 of 4</p>
+      <div class="pdots" id="wpdots">
+        <span class="pd on"><i></i>Project Type</span>
+        <span class="pd"><i></i>Details</span>
+        <span class="pd"><i></i>Timeline</span>
+        <span class="pd"><i></i>Contact</span>
+      </div>
+
+      <div class="wstep on" data-step="1">
+        <h3>What do you need?</h3>
+        <p class="wsub">Choose one or more to get started.</p>
+        <div class="opts" id="wopts"><div class="opt" data-v="Advertising Campaign"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/advertising-campaign.svg" alt=""></span><span>Advertising Campaign</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Product Visuals"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/product-visuals.svg" alt=""></span><span>Product Visuals</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Photo Manipulation"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/photo-manipulation.svg" alt=""></span><span>Photo Manipulation</span><span class="ck">&#10003;</span></div><div class="opt" data-v="3D & CGI"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/3d-cgi.svg" alt=""></span><span>3D &amp; CGI</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Branding"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/branding.svg" alt=""></span><span>Branding</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Something Else"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/something-else.svg" alt=""></span><span>Something Else</span><span class="ck">&#10003;</span></div></div>
+        <p class="werr" id="werr1" hidden>Pick at least one to continue.</p>
+      </div>
+
+      <div class="wstep" data-step="2">
+        <h3>Tell me about it.</h3>
+        <p class="wsub">A few lines is enough to start.</p>
+        <label class="fld"><span>Brand / company</span><input id="wbrand" type="text" placeholder="e.g. Cavilo" autocomplete="organization"></label>
+        <label class="fld"><span>What are we making?</span><textarea id="wdetails" rows="4" placeholder="Campaign key visuals, packshots, 3D scene, retouching..."></textarea></label>
+      </div>
+
+      <div class="wstep" data-step="3">
+        <h3>When do you need it?</h3>
+        <p class="wsub">A rough timeline is fine.</p>
+        <div class="opts opts1" id="wtime"><div class="opt" data-v="ASAP"><span>ASAP</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Within 2 weeks"><span>Within 2 weeks</span><span class="ck">&#10003;</span></div><div class="opt" data-v="2 to 4 weeks"><span>2 to 4 weeks</span><span class="ck">&#10003;</span></div><div class="opt" data-v="1 to 2 months"><span>1 to 2 months</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Flexible"><span>Flexible</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Not sure yet"><span>Not sure yet</span><span class="ck">&#10003;</span></div></div>
+      </div>
+
+      <div class="wstep" data-step="4">
+        <h3>How can I reach you?</h3>
+        <p class="wsub">Your brief opens in WhatsApp, ready to send.</p>
+        <label class="fld"><span>Name</span><input id="wname" type="text" placeholder="Your name" autocomplete="name"></label>
+        <label class="fld"><span>Email</span><input id="wemail" type="email" inputmode="email" placeholder="you@company.com" autocomplete="email"></label>
+        <label class="fld"><span>Phone (optional)</span><input id="wphone" type="tel" inputmode="tel" placeholder="+20 ..." autocomplete="tel"></label>
+        <p class="werr" id="werr4" hidden>Add your name and a valid email.</p>
+      </div>
+
+      <div class="wnav">
+        <button class="back" id="wback" type="button" hidden>Back</button>
+        <button class="next" id="wnext" type="button"><span id="wnextlabel">Next Step</span> <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></button>
+      </div>
+      <p class="wok" id="wok" hidden>WhatsApp is opening with your brief. <a id="wfallback" href="#" target="_blank" rel="noopener">Tap here if it did not.</a></p>
+      <p class="note">Not sure? Let's talk directly.</p>
+      <div class="socials">
+        <a class="soc" href="https://wa.me/201289656044?text=Hi%20Hossam%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener"><img class="ico" src="/preview/p1/assets/icons/whatsapp.svg" alt="">WhatsApp</a>
+        <a class="soc" href="https://www.behance.net/hoossamaly" target="_blank" rel="noopener"><img class="ico" src="/preview/p1/assets/icons/behance.svg" alt="">Behance</a>
+        <a class="soc" href="https://www.linkedin.com/in/hoossam-aly-514844204" target="_blank" rel="noopener"><img class="ico" src="/preview/p1/assets/icons/linkedin.svg" alt="">LinkedIn</a>
+      </div>
+      <div class="socials">
+        <a class="soc" href="mailto:hoossamaly44@gmail.com"><img class="ico" src="/preview/p1/assets/icons/email.svg" alt="">Email</a>
+        <a class="soc soc-red" href="/Hossam_Ali_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/></g></svg>Download CV</a>
+      </div>
+      <p class="mailto"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></g></svg> Email me at <u>hoossamaly44@gmail.com</u></p>
+    </div>
+  </section>
+
+
+<div class="alb" id="alb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project album">
+  <div class="albhead">
+    <div class="albt"><span class="albn" id="albname"></span><span class="albc" id="albcat"></span></div>
+    <button class="albclose" id="albclose" type="button" aria-label="Close album"><span></span><span></span></button>
+  </div>
+  <div class="cav albdeck" id="albdeck"><div class="cav-stage" id="albstage"></div></div>
+  <p class="swhint" id="swhint" aria-hidden="true">Swipe to see more</p>
+  <div class="cavdots" id="albdots" role="tablist" aria-label="Album pages"></div>
+  <p class="albcount" id="albcount"></p>
+</div>
+</main>
+<script>
+(function(){
+  /* open at the hero: no restored scroll, no stray #contact fragment */
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  if(location.hash==='#contact'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  if(!location.hash){ window.scrollTo(0,0); window.addEventListener('load',function(){ window.scrollTo(0,0); }); }
+  var u=function(){return window.innerWidth/390};
+  /* ---- Cavilo 3D gallery ---- */
+  var cav=document.getElementById('cav');
+  var dotsEl=document.getElementById('cavdots');
+  var cards=[].slice.call(document.querySelectorAll('.cav-card'));
+  var pool=cards.slice(), idx=0, startX=0, dx=0, dragging=false;
+  function buildDots(){
+    dotsEl.innerHTML='';
+    pool.forEach(function(_,i){var b=document.createElement('i'); if(i===idx)b.className='on'; dotsEl.appendChild(b);});
+  }
+  function layout(){
+    var k=u(), n=pool.length;
+    cards.forEach(function(c){c.style.opacity=0;c.style.transform='translate3d(0,0,'+(-420*k)+'px) scale(.6)';c.style.zIndex=0;c.classList.remove('on');});
+    if(!n) return;
+    for(var o=-2;o<=2;o++){
+      var card=pool[((idx+o)%n+n)%n]; if(!card) continue;
+      var t;
+      if(o===0){t='translate3d(0,0,0) rotateY(0deg) scale(1)'; card.classList.add('on');}
+      else if(Math.abs(o)===1){t='translate3d('+(o*40*k)+'px,0,'+(-90*k)+'px) rotateY('+(o*-24)+'deg) scale(.84)';}
+      else {t='translate3d('+(o*58*k)+'px,0,'+(-185*k)+'px) rotateY('+(o*-30)+'deg) scale(.70)';}
+      card.style.transform=t;
+      card.style.opacity=(Math.abs(o)===2?0.5:1);
+      card.style.zIndex=10-Math.abs(o);
+    }
+    [].forEach.call(dotsEl.children,function(d,i){d.className=(i===idx?'on':'');});
+  }
+  function go(step){ if(!pool.length) return; idx=((idx+step)%pool.length+pool.length)%pool.length; layout(); }
+  if(cav){
+    var startY=0, axis=null, pid=null;
+    cav.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0) return;
+      dragging=true; axis=null; startX=e.clientX; startY=e.clientY; dx=0; pid=e.pointerId;
+      cav.classList.add('dragging');
+      try{cav.setPointerCapture(e.pointerId);}catch(err){}
+    });
+    cav.addEventListener('pointermove',function(e){
+      if(!dragging||e.pointerId!==pid) return;
+      var mx=e.clientX-startX, my=e.clientY-startY;
+      if(!axis){
+        if(Math.abs(mx)<8&&Math.abs(my)<8) return;
+        axis=Math.abs(mx)>Math.abs(my)?'x':'y';
+        if(axis==='y'){ stop(false); return; }
+      }
+      if(axis!=='x') return;
+      if(e.cancelable) e.preventDefault();
+      dx=mx; var on=pool[idx];
+      if(on) on.style.transform='translate3d('+(dx*0.55)+'px,0,0) rotateY('+(dx*-0.05)+'deg) scale(1)';
+    });
+    function stop(apply){
+      if(!dragging) return; dragging=false; cav.classList.remove('dragging');
+      if(pid!==null){ try{cav.releasePointerCapture(pid);}catch(err){} }
+      if(apply&&Math.abs(dx)>34){ go(dx<0?1:-1); } else { layout(); }
+      dx=0; pid=null; axis=null;
+    }
+    cav.addEventListener('pointerup',function(e){ if(e.pointerId!==pid) return; stop(true); });
+    cav.addEventListener('pointercancel',function(e){ if(e.pointerId!==pid) return; stop(false); });
+  }
+  dotsEl.addEventListener('click',function(e){ var i=[].indexOf.call(dotsEl.children,e.target); if(i>=0){idx=i;layout();} });
+  [].forEach.call(document.querySelectorAll('.chip'),function(ch){
+    ch.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('.chip'),function(c){c.classList.remove('on');});
+      ch.classList.add('on');
+      var cat=ch.getAttribute('data-cat');
+      pool=cards.filter(function(c){return cat==='all'||c.getAttribute('data-cat')===cat;});
+      idx=0; buildDots(); layout();
+    });
+  });
+  buildDots(); layout();
+  window.addEventListener('resize',layout);
+  /* auto-exchange the deck after the visitor has touched it */
+  var autoT=null, idleT=null, cavInView=false, reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function autoStop(){ if(autoT){ clearTimeout(autoT); autoT=null; } if(idleT){ clearTimeout(idleT); idleT=null; } }
+  function autoRun(delay){
+    autoStop();
+    if(!cavInView||dragging||reduced.matches) return;
+    autoT=window.setTimeout(function(){ if(!dragging&&cavInView&&!reduced.matches){ go(1); } autoRun(3400); }, delay);
+  }
+  function pauseThenResume(){ autoStop(); idleT=window.setTimeout(function(){ autoRun(1200); }, 1800); }
+  if(cav){
+    cav.addEventListener('pointerdown',function(){ autoStop(); },true);
+    cav.addEventListener('pointerup',function(){ pauseThenResume(); },true);
+    cav.addEventListener('pointercancel',function(){ pauseThenResume(); },true);
+    if('IntersectionObserver' in window){
+      var cavIO=new IntersectionObserver(function(es){
+        cavInView=es[0].isIntersecting;
+        if(cavInView){ autoRun(900); } else { autoStop(); }
+      },{threshold:.2});
+      cavIO.observe(cav);
+      document.addEventListener('visibilitychange',function(){ if(document.hidden){ autoStop(); } else if(cavInView){ autoRun(900); } });
+    } else { cavInView=true; autoRun(900); }
+  }
+  dotsEl.addEventListener('click',function(){ pauseThenResume(); });
+  /* ---- Selected Work touch motion ---- */
+  [].forEach.call(document.querySelectorAll('.swcard'),function(card){
+    var t=null;
+    card.addEventListener('pointerdown',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+      card.style.setProperty('--rx',(py*-3.2)+'deg');
+      card.style.setProperty('--ry',(px*4)+'deg');
+      card.classList.add('touched');
+      clearTimeout(t); t=setTimeout(function(){card.classList.remove('touched');},1100);
+    });
+  });
+  /* ---- FAQ ---- */
+  [].forEach.call(document.querySelectorAll('.qa'),function(qa){
+    qa.querySelector('.q').addEventListener('click',function(){
+      var on=qa.classList.contains('on');
+      [].forEach.call(document.querySelectorAll('.qa'),function(o){o.classList.remove('on');});
+      if(!on) qa.classList.add('on');
+    });
+  });
+  /* ---- motion pass: stat count-up + scroll reveal ---- */
+  (function(){
+    var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var CUKEY='pv2stats1';
+    function seenBefore(){ try{ return sessionStorage.getItem(CUKEY)==='1'; }catch(e){ return false; } }
+    function markSeen(){ try{ sessionStorage.setItem(CUKEY,'1'); }catch(e){} }
+    var nums=[].slice.call(document.querySelectorAll('.stats .big, .stats3 .num'));
+    nums.forEach(function(el){ el.setAttribute('data-final',(el.textContent||'').trim()); });
+    function countUp(){
+      if(seenBefore()) return;
+      markSeen();
+      nums.forEach(function(el){
+        var fin=el.getAttribute('data-final')||el.textContent||'';
+        var m=/(\d+)/.exec(fin); if(!m) return;
+        var target=parseInt(m[1],10), suffix=fin.replace(m[1],'');
+        if(RM.matches){ el.textContent=fin; return; }
+        var w=el.getBoundingClientRect().width;
+        el.style.display='inline-block'; el.style.textAlign='left';
+        if(w>0) el.style.minWidth=Math.ceil(w)+'px';
+        var t0=Date.now(), dur=1700;
+        var iv=setInterval(function(){
+          var p=Math.min(1,(Date.now()-t0)/dur);
+          var e=(p>=1)?1:1-Math.pow(1-p,1.9);
+          if(p<1){ el.textContent=Math.round(target*e)+suffix; }
+          else { clearInterval(iv); el.textContent=fin; }
+        },30);
+      });
+    }
+    if(nums.length){
+      if(seenBefore()||RM.matches){ countUp(); }
+      else if('IntersectionObserver' in window){
+        var armed=false;
+        var io=new IntersectionObserver(function(es){
+          es.forEach(function(en){ if(en.isIntersecting&&!armed){ armed=true; countUp(); io.disconnect(); } });
+        },{threshold:.35});
+        nums.forEach(function(el){ io.observe(el); });
+      } else { countUp(); }
+    }
+
+    if(RM.matches) return;
+    var sel=['#work .label','#work .h2','#work .swcard','#brands .label','#brands .h2','#brands .stats','#brands .rows',
+             '#services .label','#services .h2','#services .sub2','#services .sc','#services .srow','#services .tools',
+             '#services .three60','#process .label','#process .h1p','#process .steps','#about .label','#about .h2',
+             '#about .aboutp','#contact .label','#contact .h2','#contact .chead','.faq .label','.faq .h2','.faq .qa'];
+    var items=[];
+    sel.forEach(function(s){ [].forEach.call(document.querySelectorAll(s),function(el){ items.push(el); }); });
+    items.forEach(function(el){
+      var idx=[].indexOf.call(el.parentNode.children, el);
+      var isHead=el.matches('.h2, .h1p, .h2b, .h2c, .label');
+      el.style.transitionDelay=(isHead?0:Math.min(idx,4)*70)+'ms';
+      el.classList.add(isHead?'rvh':'rv');
+    });
+    if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('in'); }); return; }
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); } });
+    },{threshold:0, rootMargin:'0px 0px 2% 0px'});
+    items.forEach(function(el){ obs.observe(el); });
+    setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); }, 4000);
+  })();
+  /* ---- pass 7: selected work card previews ---- */
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('.swcard[data-brand]'));
+    if(!cards.length) return;
+    var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(RM.matches||!('IntersectionObserver' in window)) return;
+    var active=null, ratios=new Map();
+    cards.forEach(function(c){
+      var a=document.createElement('img'), b=document.createElement('img');
+      a.className='pv'; b.className='pv'; a.alt=''; b.alt=''; a.setAttribute('aria-hidden','true'); b.setAttribute('aria-hidden','true');
+      c.insertBefore(b,c.firstChild); c.insertBefore(a,c.firstChild);
+      c._pv=[a,b]; c._i=0; c._pi=-1; c._iv=null;
+    });
+    function albumOf(card){ var n=card.getAttribute('data-brand'); var m=window.__albums||{}; return m[n]||[]; }
+    function stop(card){
+      if(!card) return;
+      if(card._iv){ clearInterval(card._iv); card._iv=null; }
+      card._pv[0].classList.remove('show'); card._pv[1].classList.remove('show');
+    }
+    function advance(card){
+      var list=albumOf(card); if(!list.length) return;
+      card._pi=(card._pi+1)%list.length;
+      var cur=card._pv[card._i], nxt=card._pv[1-card._i];
+      var show=function(){ nxt.classList.add('show'); cur.classList.remove('show'); card._i=1-card._i; };
+      nxt.onload=show; nxt.onerror=function(){ nxt.onload=null; };
+      nxt.src=list[card._pi];
+      if(nxt.complete&&nxt.naturalWidth){ nxt.onload=null; show(); }
+    }
+    function start(card){
+      if(!card||card._iv) return;
+      advance(card);
+      card._iv=window.setInterval(function(){ advance(card); },1500);
+    }
+    function setActive(card){
+      if(card===active) return;
+      stop(active);
+      active=card;
+      if(active) start(active);
+    }
+    function pick(){
+      var best=null, bestR=0;
+      ratios.forEach(function(r,c){ if(r>bestR){ bestR=r; best=c; } });
+      setActive(bestR>=0.55?best:null);
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ ratios.set(en.target, en.isIntersecting?en.intersectionRatio:0); });
+      pick();
+    },{threshold:[0,.25,.55,.75,1]});
+    cards.forEach(function(c){ io.observe(c); });
+    cards.forEach(function(c){
+      c.addEventListener('pointerdown',function(){ setActive(c); },{passive:true});
+      c.addEventListener('click',function(){ setActive(null); });
+    });
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) setActive(null); });
+  })();
+
+  /* ---- preloader: his approved animation, once per session ---- */
+  (function(){
+    var pre=document.getElementById('pre');
+    if(!pre) return;
+    var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+    function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('preopen'); }
+    /* TEMPORARY viewing setting: the animation plays on every load, refresh
+       included, so he can judge it. The once-per-session gate goes back in
+       before the site is shared. */
+    document.documentElement.classList.add('preopen');
+
+    var ready=false, finished=false, exitAt=null, t0=null, raf=null, ran=false;
+    function pageReady(){ ready=true; }
+    if(document.readyState==='complete'){ pageReady(); }
+    else { window.addEventListener('load', pageReady, {once:true}); }
+    /* never trap the page: whatever happens, the overlay leaves */
+    window.setTimeout(pageReady, 8000);
+
+    function close(){
+      if(finished) return; finished=true;
+      if(raf) cancelAnimationFrame(raf);
+      document.documentElement.classList.remove('preopen');
+      pre.classList.add('fadeout');
+      window.setTimeout(drop, 320);
+    }
+    function hold(){
+      /* reduced motion: no animation, just a quiet fade */
+      if(ready){ close(); } else { window.setTimeout(function(){ close(); }, 1200); }
+    }
+    if(RM.matches){ pre.classList.add('rm'); hold(); return; }
+    if(typeof window.renderAt!=='function'){ close(); return; }
+
+    var DUR=5700, HOLD=5000;
+    function frame(now){
+      if(t0===null) t0=now;
+      var el=now-t0;
+      try{
+        if(exitAt===null){
+          window.renderAt(Math.min(el,HOLD));
+          if(el>=HOLD && ready) exitAt=now;
+        } else {
+          var e=HOLD+(now-exitAt);
+          window.renderAt(Math.min(e,DUR));
+          if(e>=DUR){ ran=true; close(); return; }
+        }
+      }catch(err){ close(); return; }
+      raf=requestAnimationFrame(frame);
+    }
+    raf=requestAnimationFrame(frame);
+  })();
+})();
+</script>
+
+<script>
+(function(){
+  /* ---------- mobile navigation drawer ---------- */
+  var burger=document.getElementById('burger'),
+      drawer=document.getElementById('navdrawer'),
+      scrim=document.getElementById('navscrim'),
+      closeBtn=document.getElementById('ndclose'),
+      rootEl=document.documentElement,
+      lastFocus=null, isOpen=false;
+  function setOpen(v){
+    isOpen=v;
+    drawer.classList.toggle('on',v);
+    scrim.classList.toggle('on',v);
+    rootEl.classList.toggle('navopen',v);
+    burger.setAttribute('aria-expanded',v?'true':'false');
+    drawer.setAttribute('aria-hidden',v?'false':'true');
+    if(v){ lastFocus=document.activeElement; try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); } }
+    else if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  if(burger && drawer && scrim && closeBtn){
+    burger.addEventListener('click',function(e){ e.preventDefault(); setOpen(!isOpen); });
+    closeBtn.addEventListener('click',function(){ setOpen(false); });
+    scrim.addEventListener('click',function(){ setOpen(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen) setOpen(false); });
+    drawer.addEventListener('click',function(e){
+      var a=e.target && e.target.closest ? e.target.closest('a') : null;
+      if(a){ var h=a.getAttribute('href')||''; if(h.charAt(0)==='#') setOpen(false); }
+    });
+  }
+
+  /* ---------- hero avatar: scroll = curious, tap = idea (his Drive assets) ---------- */
+  var av=document.getElementById('av');
+  if(av){
+    var poses=[].slice.call(av.querySelectorAll('.pose')),
+        mark=av.querySelector('.fxmark'),
+        bulb=av.querySelector('.fxbulb'),
+        cur='default', tapUntil=0, lastY=window.pageYOffset||0, idleT=0, raf=0;
+    function set(p){
+      if(p===cur) return;
+      cur=p;
+      for(var i=0;i<poses.length;i++){ poses[i].classList.toggle('on', poses[i].getAttribute('data-pose')===p); }
+      if(mark) mark.classList.toggle('on', p==='curious');
+      if(bulb) bulb.classList.toggle('on', p==='idea');
+    }
+    function scrollPose(){
+      if(Date.now()<tapUntil) return;
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      if(y>10 && y>lastY) set('curious');
+      else if(y<lastY) set('default');
+      lastY=y;
+      clearTimeout(idleT);
+      idleT=window.setTimeout(function(){ if(Date.now()>=tapUntil) set('default'); },340);
+    }
+    function tap(){
+      if(Date.now()<tapUntil) return;
+      tapUntil=Date.now()+2600;
+      set('idea');
+      window.setTimeout(function(){
+        if(Date.now()<tapUntil) return;
+        set('default'); lastY=window.pageYOffset||0;
+      },2620);
+    }
+    av.addEventListener('click',tap);
+    av.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tap(); } });
+    window.addEventListener('scroll',function(){
+      if(raf) return;
+      raf=window.requestAnimationFrame(function(){ raf=0; scrollPose(); });
+    },{passive:true});
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var ALBUM_AR={"/assets/2H4RKIM2.webp":1.7778,"/assets/365BHVTH.webp":1.0,"/assets/3VGLRRC3.webp":1.0,"/assets/4BK4N2LS.webp":1.7778,"/assets/4Y33SUBZ.webp":0.5625,"/assets/5F2BQJX7.webp":1.0,"/assets/5NUIKP6L.webp":0.705,"/assets/62LD67IF.webp":1.4147,"/assets/63VAEGJ5.webp":1.7778,"/assets/66H2MGEV.webp":1.0,"/assets/6G6LA2GF.webp":1.0,"/assets/7G2NWDXV.webp":1.0,"/assets/7J43T2OG.webp":1.4184,"/assets/AH3Y3QWN.webp":1.4184,"/assets/AU5N46CH.webp":1.4995,"/assets/BECDZ3AK.webp":1.0,"/assets/BWZKMG5D.webp":0.9131,"/assets/CARE11XX.webp":1.8659,"/assets/CIUKDX5C.webp":0.8,"/assets/D43C5VAQ.webp":1.0,"/assets/DABKV3E3.webp":0.9131,"/assets/DD55HZFW.webp":1.7778,"/assets/DQTKYD4A.webp":1.4184,"/assets/E6NGNNMJ.webp":2.0202,"/assets/EUEUTH2F.webp":1.0,"/assets/EY4QUD56.webp":1.0,"/assets/FAHXLJCQ.webp":0.9131,"/assets/FB3P2TB7.webp":1.0,"/assets/FI26RT3M.webp":1.4184,"/assets/FWLCRIG5.webp":1.0,"/assets/G35ICT2T.webp":2.7972,"/assets/HG77KXSP.webp":0.5625,"/assets/HVNCO7XY.webp":1.0,"/assets/IGCSVOHX.webp":1.0,"/assets/IIU5FCYV.webp":1.0,"/assets/ILRCTWC7.webp":1.0,"/assets/IZTM7XO3.webp":1.4147,"/assets/LIT5YK7S.webp":1.4184,"/assets/LM4IUB65.webp":1.4995,"/assets/LR3CGTIB.webp":0.8,"/assets/MCX3GM34.webp":1.8648,"/assets/MKGTXDPP.webp":2.627,"/assets/MVJGFMYG.webp":1.7778,"/assets/MYNSQUOK.webp":1.4184,"/assets/N5KZ4RDK.webp":0.8,"/assets/NR6M6CS3.webp":0.7469,"/assets/O4SWU62N.webp":0.5625,"/assets/OEON5B6G.webp":0.9131,"/assets/OKUIGQFZ.webp":1.0,"/assets/OQLKKWIG.webp":1.0,"/assets/PGGULDT2.webp":1.4184,"/assets/PHWABMQK.webp":0.5625,"/assets/PJ7VVNSY.webp":1.0,"/assets/QGVGCRPO.webp":1.0,"/assets/QU7EW3HZ.webp":0.9131,"/assets/QUOQEJRZ.webp":0.7469,"/assets/QZ5CDV62.webp":1.0,"/assets/QZEDTMH3.webp":1.0,"/assets/RZ3IVV5M.webp":0.705,"/assets/SXKWP5XY.webp":1.0,"/assets/SXSS6ASG.webp":0.9131,"/assets/T2AOHMPE.webp":1.7778,"/assets/T4V3IM5T.webp":1.7505,"/assets/TLCUZK5P.webp":1.0,"/assets/TMC6JZKZ.webp":1.7778,"/assets/TQ6G3IAO.webp":1.25,"/assets/U3KNM6IA.webp":1.0,"/assets/USNXBRTT.webp":1.4995,"/assets/VNY3N7VF.webp":1.0,"/assets/W7KXBFDJ.webp":1.0,"/assets/WBF5CWAW.webp":1.4995,"/assets/WH26MCVP.webp":1.0,"/assets/WM2MFSJE.webp":0.7469,"/assets/WOUZAL36.webp":1.0,"/assets/X5G2P5BN.webp":1.0,"/assets/XP5IMO54.webp":0.705,"/assets/XQXLK5U7.webp":1.0,"/assets/Y35MULA2.webp":1.0,"/assets/Y42ZVVYF.webp":1.4184,"/assets/Y54WYZDO.webp":0.9131,"/assets/Y7XVWHRA.webp":1.7778,"/assets/YPAZPQF3.webp":0.705,"/assets/Z5ZGEZE6.webp":0.9131,"/assets/ZBXNJ2TC.webp":1.0,"/assets/ZGHJWCC7.webp":0.5625,"/assets/ZOXWKUCQ.webp":1.4995,"/assets/ZPM7ZP2W.webp":1.0,"/assets/ZXOGWZ7B.webp":1.7505,"/assets/ZZHS2TR2.webp":2.627};
+  var ALBUMS={"Pura Dor": ["/assets/AH3Y3QWN.webp", "/assets/QUOQEJRZ.webp", "/assets/NR6M6CS3.webp", "/assets/WM2MFSJE.webp", "/assets/Y35MULA2.webp", "/assets/TMC6JZKZ.webp", "/assets/PGGULDT2.webp", "/assets/DQTKYD4A.webp"], "Wonder": ["/assets/QGVGCRPO.webp", "/assets/W7KXBFDJ.webp", "/assets/WOUZAL36.webp", "/assets/SXKWP5XY.webp", "/assets/MKGTXDPP.webp", "/assets/ZZHS2TR2.webp"], "Ahlawy Dueto": ["/assets/LR3CGTIB.webp", "/assets/TQ6G3IAO.webp", "/assets/QZEDTMH3.webp", "/assets/5F2BQJX7.webp"], "Sleek": ["/assets/OQLKKWIG.webp", "/assets/MCX3GM34.webp", "/assets/VNY3N7VF.webp", "/assets/3VGLRRC3.webp", "/assets/OKUIGQFZ.webp", "/assets/FWLCRIG5.webp", "/assets/LIT5YK7S.webp"], "Dreem & Dreem Fit": ["/assets/ZPM7ZP2W.webp", "/assets/BECDZ3AK.webp", "/assets/FB3P2TB7.webp", "/assets/6G6LA2GF.webp", "/assets/IGCSVOHX.webp", "/assets/IIU5FCYV.webp", "/assets/WH26MCVP.webp", "/assets/U3KNM6IA.webp", "/assets/TLCUZK5P.webp"], "Lipton Teas & Infusions": ["/assets/MVJGFMYG.webp", "/assets/E6NGNNMJ.webp"], "Cavilo": ["/assets/EUEUTH2F.webp", "/assets/T4V3IM5T.webp", "/assets/G35ICT2T.webp", "/assets/ZXOGWZ7B.webp", "/assets/7J43T2OG.webp", "/assets/FI26RT3M.webp", "/assets/Y42ZVVYF.webp", "/assets/MYNSQUOK.webp", "/assets/EY4QUD56.webp", "/assets/66H2MGEV.webp", "/assets/CARE11XX.webp"], "Glow": ["/assets/ILRCTWC7.webp", "/assets/X5G2P5BN.webp", "/assets/7G2NWDXV.webp"], "Knorr, Ramadan Campaign": ["/assets/Y7XVWHRA.webp", "/assets/2H4RKIM2.webp", "/assets/365BHVTH.webp", "/assets/4BK4N2LS.webp", "/assets/PJ7VVNSY.webp", "/assets/HVNCO7XY.webp", "/assets/63VAEGJ5.webp", "/assets/QZ5CDV62.webp", "/assets/ZBXNJ2TC.webp", "/assets/T2AOHMPE.webp", "/assets/XQXLK5U7.webp", "/assets/DD55HZFW.webp", "/assets/D43C5VAQ.webp"], "Knorr, Packaging": ["/assets/Y54WYZDO.webp", "/assets/DABKV3E3.webp", "/assets/Z5ZGEZE6.webp", "/assets/SXSS6ASG.webp", "/assets/OEON5B6G.webp", "/assets/QU7EW3HZ.webp", "/assets/FAHXLJCQ.webp", "/assets/BWZKMG5D.webp"], "Dove": ["/assets/XP5IMO54.webp", "/assets/RZ3IVV5M.webp", "/assets/YPAZPQF3.webp", "/assets/5NUIKP6L.webp", "/assets/IZTM7XO3.webp", "/assets/62LD67IF.webp"], "MEA Jordan": ["/assets/ZGHJWCC7.webp", "/assets/4Y33SUBZ.webp", "/assets/HG77KXSP.webp", "/assets/PHWABMQK.webp", "/assets/O4SWU62N.webp"], "fastbookings": ["/assets/CIUKDX5C.webp", "/assets/N5KZ4RDK.webp"], "Matrix Cola": ["/assets/ZOXWKUCQ.webp", "/assets/LM4IUB65.webp", "/assets/AU5N46CH.webp", "/assets/WBF5CWAW.webp", "/assets/USNXBRTT.webp"]};
+  try{ window.__albums=ALBUMS; }catch(e){}
+  var overlay=document.getElementById('alb');
+  if(!overlay) return;
+  var stage=document.getElementById('albstage'),
+      dotsEl=document.getElementById('albdots'),
+      nameEl=document.getElementById('albname'),
+      catEl=document.getElementById('albcat'),
+      countEl=document.getElementById('albcount'),
+      deckEl=document.getElementById('albdeck'),
+      hintEl=document.getElementById('swhint'),
+      closeBtn=document.getElementById('albclose'),
+      rootEl=document.documentElement;
+  var cards=[], idx=0, lastFocus=null, dragging=false, axis=null, startX=0, startY=0, dx=0, pid=null;
+
+  function u(){ return parseFloat(getComputedStyle(rootEl).getPropertyValue('--u'))||1; }
+  var hintT=null;
+  function hintShow(){ if(!hintEl) return; clearTimeout(hintT); hintEl.classList.remove('off'); }
+  function hintHide(){
+    if(!hintEl) return;
+    hintEl.classList.add('off');
+    clearTimeout(hintT);
+    hintT=window.setTimeout(function(){ if(overlay.classList.contains('on')) hintEl.classList.remove('off'); },14000);
+  }
+  function buildDots(){
+    dotsEl.innerHTML='';
+    for(var i=0;i<cards.length;i++){ var b=document.createElement('i'); if(i===idx) b.className='on'; dotsEl.appendChild(b); }
+  }
+  function layout(){
+    var k=u(), n=cards.length;
+    for(var i=0;i<n;i++){ cards[i].style.opacity=0; cards[i].style.transform='translate3d(0,0,'+(-420*k)+'px) scale(.6)'; cards[i].style.zIndex=0; cards[i].classList.remove('on'); }
+    if(!n) return;
+    for(var o=-2;o<=2;o++){
+      var card=cards[((idx+o)%n+n)%n]; if(!card) continue;
+      var t;
+      if(o===0){ t='translate3d(0,0,0) rotateY(0deg) scale(1)'; card.classList.add('on'); }
+      else if(Math.abs(o)===1){ t='translate3d('+(o*40*k)+'px,0,'+(-90*k)+'px) rotateY('+(o*-24)+'deg) scale(.84)'; }
+      else { t='translate3d('+(o*58*k)+'px,0,'+(-185*k)+'px) rotateY('+(o*-30)+'deg) scale(.70)'; }
+      card.style.transform=t;
+      card.style.opacity=(Math.abs(o)===2?0.5:1);
+      card.style.zIndex=10-Math.abs(o);
+    }
+    for(var d=0;d<dotsEl.children.length;d++){ dotsEl.children[d].className=(d===idx?'on':''); }
+    if(countEl) countEl.textContent=(idx+1)+' / '+n;
+  }
+  function stageMax(){ return Math.min(window.innerHeight*0.55, 470*u()); }
+  /* one fixed stage for the whole album: its height is the tallest card at this width,
+     so swiping between a landscape and a portrait image never moves or resizes the stage */
+  var stageH=0;
+  function computeStageH(){
+    var W=stage.clientWidth||1, mx=0;
+    var avail=(deckEl&&deckEl.clientHeight)?deckEl.clientHeight:stageMax();
+    if(avail<120) avail=stageMax();
+    for(var i=0;i<cards.length;i++){
+      var a=cards[i]._ar||1, hh=W/a;
+      if(hh>mx) mx=hh;
+    }
+    if(!mx) mx=avail;
+    stageH=Math.max(120,Math.round(Math.min(avail,mx)));
+    stage.style.height=stageH+'px';
+    if(deckEl) deckEl.style.height='';
+  }
+  function fitCard(card,ar){
+    var W=stage.clientWidth||1, H=stageH||stageMax();
+    var w=W, h=w/ar;
+    if(h>H){ h=H; w=h*ar; }
+    card.style.width=Math.round(w)+'px';
+    card.style.height=Math.round(h)+'px';
+    card.style.marginLeft=(-Math.round(w)/2)+'px';
+    card.style.marginTop=(-Math.round(h)/2)+'px';
+  }
+  function fitAll(){ computeStageH(); for(var i=0;i<cards.length;i++){ fitCard(cards[i], cards[i]._ar||1); } }
+  function go(step){ if(!cards.length) return; idx=((idx+step)%cards.length+cards.length)%cards.length; layout(); }
+
+  var histOpen=false;
+  function open(name){
+    var list=ALBUMS[name]||[];
+    stage.innerHTML='';
+    cards=[];
+    for(var i=0;i<list.length;i++){
+      var d=document.createElement('div');
+      d.className='cav-card';
+      var im=document.createElement('img');
+      im.src=list[i]; im.alt=name+' project image '+(i+1); im.decoding='async';
+      d.appendChild(im); stage.appendChild(d); cards.push(d);
+      d._ar=ALBUM_AR[list[i]]||0;
+      (function(card,img){
+        var done=function(){
+          if(card._ar) return;
+          card._ar=(img.naturalWidth&&img.naturalHeight)?(img.naturalWidth/img.naturalHeight):1;
+          fitAll(); layout();
+        };
+        img.addEventListener('error',function(){ card._bad=true; if(!card._ar) card._ar=1; card.classList.add('imgerr'); });
+        if(img.complete&&img.naturalWidth){ done(); }
+        else { img.addEventListener('load',done); }
+      })(d,im);
+    }
+    idx=0;
+    for(var q=0;q<cards.length;q++){ if(!cards[q]._ar) cards[q]._ar=1; }
+    nameEl.textContent=name;
+    catEl.textContent=(document.querySelector('.swcard[data-brand="'+name+'"] .swtag')||{}).textContent||'';
+    lastFocus=document.activeElement;
+    overlay.classList.add('on'); overlay.setAttribute('aria-hidden','false');
+    rootEl.classList.add('albopen');
+    if(!histOpen){ try{ history.pushState({pv2alb:name},''); histOpen=true; }catch(e){} }
+    buildDots(); fitAll(); layout(); hintShow();
+    try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); }
+  }
+  function doClose(){
+    overlay.classList.remove('on'); overlay.setAttribute('aria-hidden','true');
+    rootEl.classList.remove('albopen');
+    if(lastFocus&&lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  function close(){
+    if(!overlay.classList.contains('on')) return;
+    doClose();
+    if(histOpen){ histOpen=false; try{ history.back(); }catch(e){} }
+  }
+  window.addEventListener('popstate',function(){
+    if(histOpen){ histOpen=false; doClose(); }
+  });
+  [].forEach.call(document.querySelectorAll('.swcard, .case[data-brand]'),function(c){
+    c.addEventListener('click',function(e){ e.preventDefault(); open(c.getAttribute('data-brand')); });
+  });
+  closeBtn.addEventListener('click',close);
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&overlay.classList.contains('on')) close(); });
+  window.addEventListener('resize',function(){ if(overlay.classList.contains('on')){ fitAll(); layout(); } });
+  dotsEl.addEventListener('click',function(e){ var i=[].indexOf.call(dotsEl.children,e.target); if(i>=0){ idx=i; layout(); hintHide(); } });
+
+  var deck=document.getElementById('albdeck');
+  deck.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    hintHide();
+    dragging=true; axis=null; startX=e.clientX; startY=e.clientY; dx=0; pid=e.pointerId;
+    try{ deck.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  deck.addEventListener('pointermove',function(e){
+    if(!dragging||e.pointerId!==pid) return;
+    var mx=e.clientX-startX, my=e.clientY-startY;
+    if(!axis){
+      if(Math.abs(mx)<8&&Math.abs(my)<8) return;
+      axis=Math.abs(mx)>Math.abs(my)?'x':'y';
+      if(axis==='y'){ stop(false); return; }
+    }
+    if(axis!=='x') return;
+    if(e.cancelable) e.preventDefault();
+    dx=mx; var on=cards[idx];
+    if(on) on.style.transform='translate3d('+(dx*0.55)+'px,0,0) rotateY('+(dx*-0.05)+'deg) scale(1)';
+  });
+  function stop(apply){
+    if(!dragging) return; dragging=false;
+    if(pid!==null){ try{ deck.releasePointerCapture(pid); }catch(err){} }
+    if(apply&&Math.abs(dx)>34){ go(dx<0?1:-1); } else { layout(); }
+    dx=0; pid=null; axis=null;
+  }
+  deck.addEventListener('pointerup',function(e){ if(e.pointerId!==pid) return; stop(true); });
+  deck.addEventListener('pointercancel',function(e){ if(e.pointerId!==pid) return; stop(false); });
+  window.addEventListener('resize',function(){ if(overlay.classList.contains('on')) layout(); });
+
+  var sm=document.getElementById('showmore');
+  if(sm){
+    sm.addEventListener('click',function(){
+      var hid=document.querySelectorAll('.swcard.hidden');
+      if(!hid.length){ return; }
+      [].forEach.call(hid,function(c){ c.classList.remove('hidden'); });
+      sm.classList.add('done'); sm.textContent='All projects shown';
+      sm.disabled=true;
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  var wiz=document.getElementById('wiz'); if(!wiz) return;
+  var WA='https://wa.me/201289656044?text=';
+  var steps=[].slice.call(wiz.querySelectorAll('.wstep'));
+  var dots=[].slice.call(document.querySelectorAll('#wpdots .pd'));
+  var stepno=document.getElementById('wstepno');
+  var next=document.getElementById('wnext'), label=document.getElementById('wnextlabel');
+  var back=document.getElementById('wback'), ok=document.getElementById('wok');
+  var fallback=document.getElementById('wfallback');
+  var total=steps.length, cur=1, lastLink='';
+
+  function val(id){ var e=document.getElementById(id); return e? e.value.trim() : ''; }
+  function picked(sel){ return [].slice.call(document.querySelectorAll(sel+' .opt.on')).map(function(o){ return o.getAttribute('data-v'); }); }
+
+  function show(n){
+    cur=n;
+    steps.forEach(function(s,i){ s.classList.toggle('on', i===n-1); });
+    dots.forEach(function(d,i){ d.classList.toggle('on', i<=n-1); });
+    stepno.textContent='Step '+n+' of '+total;
+    back.hidden = (n===1);
+    label.textContent = (n===total) ? 'Send via WhatsApp' : 'Next Step';
+    ok.hidden = true;
+    wiz.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  [].slice.call(document.querySelectorAll('#wopts .opt')).forEach(function(t){
+    t.addEventListener('click', function(){
+      t.classList.toggle('on');
+      document.getElementById('werr1').hidden=true;
+    });
+  });
+  [].slice.call(document.querySelectorAll('#wtime .opt')).forEach(function(t){
+    t.addEventListener('click', function(){
+      var was=t.classList.contains('on');
+      [].slice.call(document.querySelectorAll('#wtime .opt')).forEach(function(o){o.classList.remove('on');});
+      if(!was) t.classList.add('on');
+    });
+  });
+
+  function brief(){
+    var types=picked('#wopts'), time=picked('#wtime');
+    var L=['New project inquiry',''];
+    L.push('Project: '+(types.length? types.join(', ') : 'Not specified'));
+    var b=val('wbrand'); if(b) L.push('Brand: '+b);
+    var d=val('wdetails'); if(d) L.push('Details: '+d);
+    L.push('Timeline: '+(time.length? time[0] : 'Flexible'));
+    L.push('');
+    L.push('Name: '+val('wname'));
+    L.push('Email: '+val('wemail'));
+    var p=val('wphone'); if(p) L.push('Phone: '+p);
+    return L.join('\n');
+  }
+
+  function go(){
+    if(cur===1){
+      if(!picked('#wopts').length){ document.getElementById('werr1').hidden=false; return; }
+      show(2); return;
+    }
+    if(cur===2){ show(3); return; }
+    if(cur===3){ show(4); return; }
+    var name=val('wname'), mail=val('wemail');
+    if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ document.getElementById('werr4').hidden=false; return; }
+    document.getElementById('werr4').hidden=true;
+    lastLink=WA+encodeURIComponent(brief());
+    fallback.href=lastLink;
+    ok.hidden=false;
+    window.open(lastLink,'_blank','noopener');
+  }
+
+  next.addEventListener('click',go);
+  back.addEventListener('click',function(){ if(cur>1) show(cur-1); });
+  show(1);
+})();
+</script>
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- brands: optical sizing so every logo carries the same visual weight ---- */
+  var logos=[].slice.call(document.querySelectorAll('.track img'));
+  function sizeLogo(im){
+    if(!im.naturalWidth||!im.naturalHeight) return;
+    var ar=im.naturalWidth/im.naturalHeight, f=1;
+    if(ar>=5) f=.86; else if(ar>=3.8) f=.92; else if(ar>=3) f=.97;
+    else if(ar<=1.4) f=1.12; else if(ar<=1.9) f=1.06;
+    im.style.height='calc('+(41*f).toFixed(2)+' * var(--u))';
+  }
+  logos.forEach(function(im){
+    if(im.complete&&im.naturalWidth){ sizeLogo(im); }
+    else { im.addEventListener('load',function(){ sizeLogo(im); }); }
+  });
+
+  /* ---- creative process: four cards light up in turn, avatar floats, bulb blinks ---- */
+  var steps=[].slice.call(document.querySelectorAll('#process .step'));
+  var proc=document.getElementById('process');
+  var si=0, ptimer=null, pvis=false;
+  function paint(){ for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('on', i===si); } }
+  function ptick(){ si=(si+1)%steps.length; paint(); }
+  function pstart(){ if(ptimer||!pvis||reduced.matches||!steps.length) return; ptimer=window.setInterval(ptick,700); }
+  function pstop(){ if(ptimer){ clearInterval(ptimer); ptimer=null; } }
+  if(proc&&steps.length){
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ pvis=es[0].isIntersecting; if(pvis) pstart(); else pstop(); },{threshold:.2}).observe(proc);
+    } else { pvis=true; pstart(); }
+    reduced.addEventListener? reduced.addEventListener('change',function(){ if(reduced.matches) pstop(); else pstart(); }) : null;
+  }
+})();
+</script>
+</body>
+</html>
