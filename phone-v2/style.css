@@ -720,8 +720,8 @@ html.albopen,html.albopen body{overflow:hidden}
 .albclose span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
 .albclose span:nth-child(2){transform:translate(-50%,-50%) rotate(-45deg)}
 .albdeck{margin-top:calc(12 * var(--u));flex:1 1 auto;display:flex;align-items:center;justify-content:center}
-.alb .cav-stage{position:relative;inset:auto;width:100%;height:calc(300 * var(--u))}
-.alb .cav-card{top:calc(20 * var(--u));width:min(calc(300 * var(--u)),86%);height:calc(250 * var(--u));margin-left:calc(-150 * var(--u));border-radius:calc(16 * var(--u))}
+.alb .cav-stage{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1 / 1}
+.alb .cav-card{left:50%;top:0;width:90%;height:auto;aspect-ratio:1 / 1;margin-left:-45%;border-radius:calc(16 * var(--u))}
 .alb .cavdots{position:static;margin-top:calc(10 * var(--u))}
 .albcount{margin-top:calc(8 * var(--u));text-align:center;color:rgba(213,208,204,.68);
   font-size:clamp(9px,calc(9 * var(--u)),10.5px);letter-spacing:calc(1.4 * var(--u))}
