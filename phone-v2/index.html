@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=65">
+<link rel="stylesheet" href="./style.css?v=66">
 </head>
 <body>
 <div class="pre" id="pre" role="status" aria-label="Loading">
   <div class="pre-in">
     <div class="pre-logo-wrap">
-      <img class="pre-logo" id="prelogo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+      <span class="pre-clip"><img class="pre-logo" id="prelogo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs"></span>
     </div>
     <div class="pre-bar"><i id="prefill"></i></div>
     <p class="pre-tag">Creating something impossible to ignore.</p>
@@ -656,7 +656,7 @@
       done=true;
       pct=100; paint();
       var held=Date.now()-started;
-      var wait=Math.max(0, (RM.matches?200:900)-held);
+      var wait=Math.max(0, (RM.matches?260:1750)-held);
       window.setTimeout(function(){
         pre.classList.add('done');
         document.documentElement.classList.remove('preopen');
@@ -676,7 +676,7 @@
     });
     window.setTimeout(function(){ bump(0.35); }, 60);
     window.addEventListener('load',function(){ bump(0.55); },{once:true});
-    window.setTimeout(function(){ finish(); }, 2600);
+    window.setTimeout(function(){ finish(); }, 3400);
   })();
 })();
 </script>
