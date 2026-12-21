@@ -964,3 +964,21 @@ html.preopen,html.preopen body{overflow:hidden}
   .pre-logo{animation:none;filter:none}
   .pre-logo-wrap:after{animation:none;opacity:0}
 }
+
+
+/* ===== pass 10b: album typography, bigger and better ranked ===== */
+.alb .swhint{font-size:clamp(13px, calc(14.6 * var(--u)), 18px);letter-spacing:calc(2.9 * var(--u));
+  line-height:1.5;min-height:calc(26 * var(--u));margin:calc(14 * var(--u)) auto calc(6 * var(--u))}
+.albn{font-size:clamp(23px, calc(29 * var(--u)), 33px);line-height:1.12;letter-spacing:-.012em}
+.albc{margin-top:calc(7 * var(--u));font-size:clamp(10.5px, calc(11.2 * var(--u)), 13px);letter-spacing:calc(1.9 * var(--u))}
+.albcount{margin-top:calc(9 * var(--u));font-size:clamp(11px, calc(10.8 * var(--u)), 12.5px);letter-spacing:calc(1.8 * var(--u))}
+
+
+/* ===== pass 10c: About portrait ~40% larger, glow behind head and shoulders, lower part melts into black ===== */
+.photo{width:calc(344 * var(--u));height:calc(344 * var(--u));margin-top:calc(20 * var(--u))}
+.photo img{object-fit:contain;object-position:50% 100%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.86) 80%,rgba(0,0,0,.36) 93%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.86) 80%,rgba(0,0,0,.36) 93%,rgba(0,0,0,0) 100%)}
+.photo:before{left:-20%;right:-20%;top:-14%;bottom:auto;height:78%;
+  background:radial-gradient(ellipse 52% 46% at 50% 34%, rgba(242,31,47,.42), rgba(242,31,47,.14) 52%, transparent 76%);
+  filter:blur(calc(16 * var(--u)))}
