@@ -1000,3 +1000,20 @@ html.preopen,html.preopen body{overflow:hidden}
 /* ===== pass 10e: hero order — headline, paragraph, avatar, then the buttons ===== */
 .hero .avatar{flex:0 0 auto;min-height:0;margin-top:calc(14 * var(--u))}
 .hero .actions{margin-top:calc(16 * var(--u))}
+
+
+/* ===== pass 10g: preloader correction — logo never moves sideways, nothing crosses the logo ===== */
+.pre-logo-wrap{width:100%;display:flex;justify-content:center;align-items:center;overflow:visible}
+.pre-clip{display:block;width:100%;margin:0 auto;transform:none;
+  animation:preclip2 1.15s cubic-bezier(.62,.02,.24,1) .12s forwards}
+@keyframes preclip2{
+  0%{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0)}
+  100%{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}}
+.pre-logo-wrap:after{display:none;animation:none;opacity:0}
+.pre-in{gap:calc(24 * var(--u))}
+.pre-bar{width:100%;margin:0 auto;height:2px}
+.pre-bar i{box-shadow:0 0 calc(9 * var(--u)) rgba(242,31,47,.55), 0 0 calc(18 * var(--u)) rgba(242,31,47,.22)}
+@media (prefers-reduced-motion:reduce){
+  .pre-clip{animation:none;-webkit-clip-path:none;clip-path:none;transform:none}
+  .pre-logo-wrap:after{display:none}
+}
