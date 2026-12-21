@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=46">
+<link rel="stylesheet" href="./style.css?v=47">
 </head>
 <body>
 <main class="stage">
@@ -621,7 +621,11 @@
     for(var d=0;d<dotsEl.children.length;d++){ dotsEl.children[d].className=(d===idx?'on':''); }
     if(countEl) countEl.textContent=(idx+1)+' / '+n;
     var ac=cards[idx];
-    if(ac&&ac.style.height){ stage.style.height=ac.style.height; if(deckEl) deckEl.style.height=ac.style.height; }
+    if(ac&&ac.style.height){
+      var box=Math.round(parseFloat(ac.style.height)*1.08);
+      stage.style.height=box+'px';
+      if(deckEl) deckEl.style.height=box+'px';
+    }
   }
   function stageMax(){ return Math.min(window.innerHeight*0.55, 470*u()); }
   function fitCard(card,ar){
