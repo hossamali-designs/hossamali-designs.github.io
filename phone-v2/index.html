@@ -84,11 +84,11 @@
       </div>
 
       <div id="line1Wrap" class="abs">
-        <div class="glyph" style="background:#3a3a3a"></div>
+        <div id="line1Ghost" class="abs" style="inset:0"><div class="glyph" style="background:#3a3a3a"></div></div>
         <div class="glyph" id="line1White"><div class="wipeFill"></div></div>
       </div>
       <div id="line2Wrap" class="abs">
-        <div class="glyph" style="background:#3a3a3a"></div>
+        <div id="line2Ghost" class="abs" style="inset:0"><div class="glyph" style="background:#3a3a3a"></div></div>
         <div class="glyph" id="line2White"><div class="wipeFill"></div></div>
       </div>
     </div>
@@ -308,6 +308,10 @@ function renderAt(ms){
     const edge=lerp(-c.feather*100, 100+c.feather*100, easeInOut(p));
     const g=`linear-gradient(90deg,#000 ${edge-100*c.feather}%,#000 ${edge}%,rgba(0,0,0,0) ${edge+100*c.feather}%,rgba(0,0,0,0) 100%)`;
     fill.style.maskImage=g; fill.style.webkitMaskImage=g;
+    /* the grey backing layer is revealed by the same wipe, never ahead of it,
+       so the wordmark cannot pop in complete before the wipe reaches it */
+    const ghost=wrap.querySelector('.abs[id$="Ghost"]');
+    if(ghost){ ghost.style.maskImage=g; ghost.style.webkitMaskImage=g; }
     wrap.style.opacity=p>0?1:0;
   });
 
