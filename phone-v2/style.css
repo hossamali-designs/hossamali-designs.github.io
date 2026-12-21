@@ -721,7 +721,7 @@ html.albopen,html.albopen body{overflow:hidden}
 .albclose span:nth-child(2){transform:translate(-50%,-50%) rotate(-45deg)}
 .albdeck{margin-top:calc(12 * var(--u));flex:1 1 auto;display:flex;align-items:center;justify-content:center}
 .alb .cav-stage{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1 / 1}
-.alb .cav-card{left:50%;top:0;width:90%;height:auto;aspect-ratio:1 / 1;margin-left:-45%;border-radius:calc(16 * var(--u))}
+.alb .cav-card{left:50%;top:0;width:100%;height:auto;aspect-ratio:1 / 1;margin-left:-50%;border-radius:calc(16 * var(--u))}
 .alb .cavdots{position:static;margin-top:calc(10 * var(--u))}
 .albcount{margin-top:calc(8 * var(--u));text-align:center;color:rgba(213,208,204,.68);
   font-size:clamp(9px,calc(9 * var(--u)),10.5px);letter-spacing:calc(1.4 * var(--u))}
