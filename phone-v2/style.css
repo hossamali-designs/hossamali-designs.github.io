@@ -962,11 +962,11 @@ html.preopen,html.preopen body{overflow:hidden}
 .pre-clip .pre-logo{position:absolute;left:0;top:0}
 .pre-clip .pre-logo.pl1{position:relative}
 .pre-clip .pl1{-webkit-clip-path:inset(0 78% 0 0);clip-path:inset(0 78% 0 0);
-  animation:plA .42s cubic-bezier(.33,0,.2,1) .04s both}
+  animation:plA .34s cubic-bezier(.33,0,.2,1) .02s both}
 .pre-clip .pl2{-webkit-clip-path:inset(0 0 25% 22%);clip-path:inset(0 0 25% 22%);
-  animation:plB .44s cubic-bezier(.33,0,.2,1) .17s both}
+  animation:plB .34s cubic-bezier(.33,0,.2,1) .26s both}
 .pre-clip .pl3{-webkit-clip-path:inset(75% 0 0 22%);clip-path:inset(75% 0 0 22%);
-  animation:plC .44s cubic-bezier(.33,0,.2,1) .31s both}
+  animation:plC .34s cubic-bezier(.33,0,.2,1) .62s both}
 @keyframes plA{
   0%{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);opacity:0}
   35%{opacity:.55}
@@ -992,7 +992,7 @@ html.preopen,html.preopen body{overflow:hidden}
   background:#ff5a66;box-shadow:0 0 calc(8 * var(--u)) rgba(242,31,47,.85), 0 0 calc(16 * var(--u)) rgba(242,31,47,.40)}
 .pre-tag{margin:0;text-align:center;text-transform:uppercase;color:rgba(244,239,236,.62);
   font-size:clamp(8.5px, calc(8.8 * var(--u)), 11px);line-height:1.6;letter-spacing:calc(2.9 * var(--u));
-  opacity:0;animation:preTagIn .42s cubic-bezier(.33,0,.2,1) .5s both}
+  opacity:0;animation:preTagIn .36s cubic-bezier(.33,0,.2,1) .92s both}
 @keyframes preTagIn{
   0%{opacity:0;letter-spacing:calc(4.6 * var(--u))}
   100%{opacity:1;letter-spacing:calc(2.9 * var(--u))}}
