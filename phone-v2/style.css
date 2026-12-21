@@ -1035,3 +1035,8 @@ html{scrollbar-gutter:stable}
 .pre-logo-wrap{display:block;width:100%;max-width:100%;overflow:visible;text-align:center;transform:none}
 .pre-clip{display:block;width:100%;max-width:100%;min-width:0;margin:0 auto;transform:none}
 .pre-logo{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+
+
+/* ===== pass 10j: clean logo reveal — no haze box, exact black behind the artwork ===== */
+.pre{background:#000}
+.pre-logo{animation:none;filter:none}
