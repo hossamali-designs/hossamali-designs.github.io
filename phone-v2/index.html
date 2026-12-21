@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=53">
+<link rel="stylesheet" href="./style.css?v=54">
 </head>
 <body>
 <main class="stage">
@@ -528,12 +528,13 @@
         var w=el.getBoundingClientRect().width;
         el.style.display='inline-block'; el.style.textAlign='left';
         if(w>0) el.style.minWidth=Math.ceil(w)+'px';
-        var t0=Date.now(), dur=950;
+        var t0=Date.now(), dur=1700;
         var iv=setInterval(function(){
-          var p=Math.min(1,(Date.now()-t0)/dur), e=1-Math.pow(1-p,3);
+          var p=Math.min(1,(Date.now()-t0)/dur);
+          var e=(p>=1)?1:1-Math.pow(2,-10*p);
           if(p<1){ el.textContent=Math.round(target*e)+suffix; }
           else { clearInterval(iv); el.textContent=fin; }
-        },40);
+        },30);
       });
     }
     if(nums.length){
@@ -684,16 +685,17 @@
      so swiping between a landscape and a portrait image never moves or resizes the stage */
   var stageH=0;
   function computeStageH(){
-    var W=stage.clientWidth||1, cap=stageMax(), mx=0;
+    var W=stage.clientWidth||1, mx=0;
+    var avail=(deckEl&&deckEl.clientHeight)?deckEl.clientHeight:stageMax();
+    if(avail<120) avail=stageMax();
     for(var i=0;i<cards.length;i++){
-      var a=cards[i]._ar||1, hh=Math.min(cap, W/a);
+      var a=cards[i]._ar||1, hh=W/a;
       if(hh>mx) mx=hh;
     }
-    if(!mx) mx=cap;
-    stageH=Math.max(1,Math.round(mx));
-    var box=Math.round(stageH*1.08);
-    stage.style.height=box+'px';
-    if(deckEl) deckEl.style.height=box+'px';
+    if(!mx) mx=avail;
+    stageH=Math.max(120,Math.round(Math.min(avail,mx)));
+    stage.style.height=stageH+'px';
+    if(deckEl) deckEl.style.height='';
   }
   function fitCard(card,ar){
     var W=stage.clientWidth||1, H=stageH||stageMax();
@@ -732,10 +734,10 @@
     for(var q=0;q<cards.length;q++){ if(!cards[q]._ar) cards[q]._ar=1; }
     nameEl.textContent=name;
     catEl.textContent=(document.querySelector('.swcard[data-brand="'+name+'"] .swtag')||{}).textContent||'';
-    buildDots(); fitAll(); layout();
     lastFocus=document.activeElement;
     overlay.classList.add('on'); overlay.setAttribute('aria-hidden','false');
     rootEl.classList.add('albopen');
+    buildDots(); fitAll(); layout();
     try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); }
   }
   function close(){
@@ -892,7 +894,7 @@
   var si=0, ptimer=null, pvis=false;
   function paint(){ for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('on', i===si); } }
   function ptick(){ si=(si+1)%steps.length; paint(); }
-  function pstart(){ if(ptimer||!pvis||reduced.matches||!steps.length) return; ptimer=window.setInterval(ptick,500); }
+  function pstart(){ if(ptimer||!pvis||reduced.matches||!steps.length) return; ptimer=window.setInterval(ptick,700); }
   function pstop(){ if(ptimer){ clearInterval(ptimer); ptimer=null; } }
   if(proc&&steps.length){
     if('IntersectionObserver' in window){

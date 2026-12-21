@@ -801,3 +801,33 @@ html.albopen,html.albopen body{overflow:hidden}
   transition:opacity .62s cubic-bezier(.22,.61,.36,1), transform .62s cubic-bezier(.22,.61,.36,1)}
 .rv.in{opacity:1;transform:translate3d(0,0,0)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1 !important;transform:none !important;transition:none !important}}
+
+
+/* ================= pass 7: final interaction pass ================= */
+/* 1. album stage: fixed size, centred in the free space under the header, above the dots */
+.alb{overflow:hidden}
+.albdeck{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  overflow:visible;margin-top:calc(8 * var(--u))}
+.alb .cav-stage{position:relative;inset:auto;width:100%;height:100%;margin:0 auto}
+.alb .cav-card{top:50%;margin-top:0;transform-origin:50% 50%}
+
+/* 4. process icons ~25% larger, his Drive artwork only */
+.sico2 img.ico{width:calc(30 * var(--u));height:calc(30 * var(--u))}
+
+/* 5. avatar marks live inside the avatar's own area, clear of every button */
+.avatar .fxmark{left:calc(4 * var(--u));top:calc(4 * var(--u));width:calc(74 * var(--u))}
+.avatar .fxbulb{left:auto;right:calc(-4 * var(--u));top:calc(0 * var(--u));width:calc(96 * var(--u))}
+
+/* 6. continuous ambient glow: shadow + opacity only, never a border switch */
+.step{border-color:rgba(244,239,236,.12);background-color:transparent;
+  box-shadow:0 0 calc(16 * var(--u)) rgba(126,10,18,.20);
+  transition:box-shadow .5s ease, background-color .5s ease}
+.step.on{border-color:rgba(244,239,236,.12);background-color:rgba(242,31,47,.045);
+  box-shadow:0 0 calc(18 * var(--u)) rgba(126,10,18,.22)}
+.step:after{content:"";position:absolute;inset:calc(-1 * var(--u));border-radius:calc(13 * var(--u));
+  pointer-events:none;opacity:0;transition:opacity .5s ease;
+  box-shadow:0 0 0 calc(1 * var(--u)) rgba(242,31,47,.50),
+             0 0 calc(26 * var(--u)) rgba(242,31,47,.28),
+             inset 0 0 calc(22 * var(--u)) rgba(242,31,47,.09)}
+.step.on:after{opacity:1}
+@media (prefers-reduced-motion:reduce){.step,.step:after{transition:none !important}}
