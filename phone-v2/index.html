@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=59">
+<link rel="stylesheet" href="./style.css?v=60">
 </head>
 <body>
 <main class="stage">
@@ -474,21 +474,28 @@
   buildDots(); layout();
   window.addEventListener('resize',layout);
   /* auto-exchange the deck after the visitor has touched it */
-  var autoT=null, interacted=false, cavInView=false, reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function autoStop(){ if(autoT){ clearTimeout(autoT); autoT=null; } }
+  var autoT=null, idleT=null, cavInView=false, reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function autoStop(){ if(autoT){ clearTimeout(autoT); autoT=null; } if(idleT){ clearTimeout(idleT); idleT=null; } }
   function autoRun(delay){
     autoStop();
-    if(!interacted||!cavInView||dragging||reduced.matches) return;
-    autoT=window.setTimeout(function(){ go(1); autoRun(3400); }, delay);
+    if(!cavInView||dragging||reduced.matches) return;
+    autoT=window.setTimeout(function(){ if(!dragging&&cavInView&&!reduced.matches){ go(1); } autoRun(3400); }, delay);
   }
+  function pauseThenResume(){ autoStop(); idleT=window.setTimeout(function(){ autoRun(1200); }, 1800); }
   if(cav){
     cav.addEventListener('pointerdown',function(){ autoStop(); },true);
-    cav.addEventListener('pointerup',function(){ interacted=true; autoRun(300); },true);
+    cav.addEventListener('pointerup',function(){ pauseThenResume(); },true);
+    cav.addEventListener('pointercancel',function(){ pauseThenResume(); },true);
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ cavInView=es[0].isIntersecting; if(cavInView){ autoRun(300); } else { autoStop(); } },{threshold:.25}).observe(cav);
-    } else { cavInView=true; }
+      var cavIO=new IntersectionObserver(function(es){
+        cavInView=es[0].isIntersecting;
+        if(cavInView){ autoRun(900); } else { autoStop(); }
+      },{threshold:.2});
+      cavIO.observe(cav);
+      document.addEventListener('visibilitychange',function(){ if(document.hidden){ autoStop(); } else if(cavInView){ autoRun(900); } });
+    } else { cavInView=true; autoRun(900); }
   }
-  dotsEl.addEventListener('click',function(){ interacted=true; autoRun(300); });
+  dotsEl.addEventListener('click',function(){ pauseThenResume(); });
   /* ---- Selected Work touch motion ---- */
   [].forEach.call(document.querySelectorAll('.swcard'),function(card){
     var t=null;
@@ -792,8 +799,9 @@
           card._ar=(img.naturalWidth&&img.naturalHeight)?(img.naturalWidth/img.naturalHeight):1;
           fitAll(); layout();
         };
+        img.addEventListener('error',function(){ card._bad=true; if(!card._ar) card._ar=1; card.classList.add('imgerr'); });
         if(img.complete&&img.naturalWidth){ done(); }
-        else { img.addEventListener('load',done); img.addEventListener('error',function(){ card._bad=true; if(!card._ar) card._ar=1; card.classList.add('imgerr'); }); }
+        else { img.addEventListener('load',done); }
       })(d,im);
     }
     idx=0;
