@@ -1007,3 +1007,8 @@ html{scrollbar-gutter:stable}
 
 /* ===== pass 12c: steadier progress ramp, no front-loaded jump ===== */
 .pre-bar i{transition:width .95s cubic-bezier(.3,.32,.35,1)}
+
+
+/* ===== pass 12d: the bar reaches 100% quickly on readiness, then the fade starts ===== */
+.pre-bar i{transition:width .85s cubic-bezier(.3,.32,.35,1)}
+.pre-bar i.full{transition:width .2s ease}

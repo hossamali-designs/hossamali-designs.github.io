@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=81">
+<link rel="stylesheet" href="./style.css?v=82">
 </head>
 <body>
 <div class="pre" id="pre" role="status" aria-label="Loading">
@@ -657,12 +657,13 @@
     function finish(){
       if(done) return;
       done=true;
+      if(fill&&fill.classList) fill.classList.add('full');
       setPct(100);
       window.setTimeout(function(){
         pre.classList.add('done');
         document.documentElement.classList.remove('preopen');
         window.setTimeout(function(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); }, 420);
-      }, RM.matches?120:170);
+      }, RM.matches?120:150);
     }
     function maybe(){
       if(done||!ready) return;
@@ -672,7 +673,7 @@
     setPct(0);
     if(RM.matches){ setPct(100); }
     else { requestAnimationFrame(function(){ requestAnimationFrame(function(){ setPct(88); }); }); }
-    window.setTimeout(function(){ ramped=true; maybe(); }, RM.matches?0:950);
+    window.setTimeout(function(){ ramped=true; maybe(); }, RM.matches?0:850);
     var crit=[];
     if(logo) crit.push(logo);
     [].forEach.call(document.querySelectorAll('.avatar .pose'),function(im){ crit.push(im); });
