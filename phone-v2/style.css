@@ -949,3 +949,53 @@ html.preopen,html.preopen body{overflow:hidden}
 /* ===== pass 11b: SWIPE TO SEE MORE 50% larger, own reserved line ===== */
 .alb .swhint{font-size:clamp(18px, calc(18.6 * var(--u)), 23px);letter-spacing:calc(3.2 * var(--u));
   line-height:1.4;min-height:calc(34 * var(--u));margin:calc(14 * var(--u)) auto calc(6 * var(--u))}
+
+
+/* ===== pass 12a: premium preloader — staged logo reveal, glowing progress edge ===== */
+.pre{background:#000;padding:0 calc(24 * var(--u));transition:opacity .36s cubic-bezier(.4,0,.2,1)}
+.pre.done{opacity:0;pointer-events:none}
+.pre-in{width:100%;max-width:calc(320 * var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(22 * var(--u))}
+.pre-logo-wrap{display:block;width:100%;max-width:100%;overflow:visible;opacity:1;transform:none;animation:none;text-align:center}
+.pre-logo-wrap:after{display:none;animation:none;opacity:0}
+.pre-clip{position:relative;display:block;width:100%;max-width:100%;min-width:0;margin:0 auto}
+.pre-logo{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+.pre-clip .pre-logo{position:absolute;left:0;top:0}
+.pre-clip .pre-logo.pl1{position:relative}
+.pre-clip .pl1{-webkit-clip-path:inset(0 78% 0 0);clip-path:inset(0 78% 0 0);
+  animation:plA .42s cubic-bezier(.33,0,.2,1) .04s both}
+.pre-clip .pl2{-webkit-clip-path:inset(0 0 25% 22%);clip-path:inset(0 0 25% 22%);
+  animation:plB .44s cubic-bezier(.33,0,.2,1) .17s both}
+.pre-clip .pl3{-webkit-clip-path:inset(75% 0 0 22%);clip-path:inset(75% 0 0 22%);
+  animation:plC .44s cubic-bezier(.33,0,.2,1) .31s both}
+@keyframes plA{
+  0%{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);opacity:.25}
+  55%{opacity:1}
+  100%{-webkit-clip-path:inset(0 78% 0 0);clip-path:inset(0 78% 0 0);opacity:1}}
+@keyframes plB{
+  0%{-webkit-clip-path:inset(0 0 25% 100%);clip-path:inset(0 0 25% 100%);opacity:.25}
+  55%{opacity:1}
+  100%{-webkit-clip-path:inset(0 0 25% 22%);clip-path:inset(0 0 25% 22%);opacity:1}}
+@keyframes plC{
+  0%{-webkit-clip-path:inset(75% 0 0 100%);clip-path:inset(75% 0 0 100%);opacity:.25}
+  55%{opacity:1}
+  100%{-webkit-clip-path:inset(75% 0 0 22%);clip-path:inset(75% 0 0 22%);opacity:1}}
+.pre-bar{position:relative;width:100%;height:2px;background:rgba(244,239,236,.10);border-radius:2px;overflow:visible}
+.pre-bar i{position:relative;display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg, rgba(242,31,47,.55), #f21f2f);
+  box-shadow:0 0 calc(7 * var(--u)) rgba(242,31,47,.40);
+  transition:width .95s cubic-bezier(.22,.72,.2,1)}
+.pre-bar i:after{content:"";position:absolute;right:calc(-2.5 * var(--u));top:50%;
+  width:calc(5 * var(--u));height:calc(5 * var(--u));transform:translateY(-50%);border-radius:50%;
+  background:#ff5a66;box-shadow:0 0 calc(8 * var(--u)) rgba(242,31,47,.85), 0 0 calc(16 * var(--u)) rgba(242,31,47,.40)}
+.pre-tag{margin:0;text-align:center;text-transform:uppercase;color:rgba(244,239,236,.62);
+  font-size:clamp(8.5px, calc(8.8 * var(--u)), 11px);line-height:1.6;letter-spacing:calc(2.9 * var(--u));
+  opacity:0;animation:preTagIn .42s cubic-bezier(.33,0,.2,1) .5s both}
+@keyframes preTagIn{
+  0%{opacity:0;letter-spacing:calc(4.6 * var(--u))}
+  100%{opacity:1;letter-spacing:calc(2.9 * var(--u))}}
+@media (prefers-reduced-motion:reduce){
+  .pre-clip .pl1,.pre-clip .pl2,.pre-clip .pl3{animation:none;-webkit-clip-path:none;clip-path:none;opacity:1}
+  .pre-clip .pl2,.pre-clip .pl3{display:none}
+  .pre-tag{animation:none;opacity:1;letter-spacing:calc(2.9 * var(--u))}
+  .pre-bar i{transition:width .2s linear}
+}

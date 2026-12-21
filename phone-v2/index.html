@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=78">
+<link rel="stylesheet" href="./style.css?v=79">
 </head>
 <body>
 <div class="pre" id="pre" role="status" aria-label="Loading">
   <div class="pre-in">
     <div class="pre-logo-wrap">
-      <img class="pre-logo" id="prelogo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+      <span class="pre-clip">
+        <img class="pre-logo pl1" id="prelogo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+        <img class="pre-logo pl2" src="/preview/p1/assets/CBMMQXMF.png" alt="" aria-hidden="true">
+        <img class="pre-logo pl3" src="/preview/p1/assets/CBMMQXMF.png" alt="" aria-hidden="true">
+      </span>
     </div>
     <div class="pre-bar"><i id="prefill"></i></div>
     <p class="pre-tag">Creating something impossible to ignore.</p>
@@ -640,43 +644,46 @@
     document.addEventListener('visibilitychange',function(){ if(document.hidden) setActive(null); });
   })();
 
-  /* ---- premium preloader: real readiness only, never blocks the site ---- */
+  /* ---- premium preloader: staged logo reveal, honest progress, ~1.5s ---- */
   (function(){
     var pre=document.getElementById('pre');
     if(!pre) return;
     var fill=document.getElementById('prefill'), logo=document.getElementById('prelogo');
     var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-    var started=Date.now(), done=false, p=0, pct=0;
+    var ready=false, ramped=false, done=false;
     document.documentElement.classList.add('preopen');
     if(RM.matches){ pre.classList.add('pre-rm'); }
-    function paint(){ fill.style.width=pct+'%'; }
-    function bump(step){ p=Math.min(1,p+step); pct=Math.round(p*100); paint(); if(p>=1) finish(); }
+    function setPct(v){ if(fill) fill.style.width=v+'%'; }
     function finish(){
       if(done) return;
       done=true;
-      pct=100; paint();
-      var held=Date.now()-started;
-      var wait=Math.max(0, (RM.matches?200:900)-held);
+      setPct(100);
       window.setTimeout(function(){
         pre.classList.add('done');
         document.documentElement.classList.remove('preopen');
-        window.setTimeout(function(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); }, 700);
-      }, wait);
+        window.setTimeout(function(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); }, 420);
+      }, RM.matches?120:170);
     }
-    paint();
-    // count the assets that actually matter for the first screen
+    function maybe(){
+      if(done||!ready) return;
+      if(RM.matches||ramped) finish();
+    }
+    function go(){ if(ready) return; ready=true; maybe(); }
+    setPct(0);
+    if(RM.matches){ setPct(100); }
+    else { requestAnimationFrame(function(){ requestAnimationFrame(function(){ setPct(88); }); }); }
+    window.setTimeout(function(){ ramped=true; maybe(); }, RM.matches?0:950);
     var crit=[];
     if(logo) crit.push(logo);
     [].forEach.call(document.querySelectorAll('.avatar .pose'),function(im){ crit.push(im); });
     var total=crit.length||1, loaded=0;
+    function one(){ loaded++; if(loaded>=total) go(); }
     crit.forEach(function(im){
       if(im.complete&&im.naturalWidth){ loaded++; return; }
-      var one=function(){ loaded++; if(loaded>=total) bump(0.9); };
       im.addEventListener('load',one,{once:true}); im.addEventListener('error',one,{once:true});
     });
-    window.setTimeout(function(){ bump(0.35); }, 60);
-    window.addEventListener('load',function(){ bump(0.55); },{once:true});
-    window.setTimeout(function(){ finish(); }, 2600);
+    if(loaded>=total) go();
+    window.setTimeout(function(){ ready=true; finish(); }, 6000);
   })();
 })();
 </script>
