@@ -999,3 +999,7 @@ html.preopen,html.preopen body{overflow:hidden}
   .pre-tag{animation:none;opacity:1;letter-spacing:calc(2.9 * var(--u))}
   .pre-bar i{transition:width .2s linear}
 }
+
+
+/* ===== pass 12b: keep the preloader lockup dead still when the scroll lock lifts ===== */
+html{scrollbar-gutter:stable}
