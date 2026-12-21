@@ -373,7 +373,7 @@ body{
   border:1px solid rgba(244,239,236,.14);display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .sico2 svg{width:calc(19 * var(--u));height:calc(19 * var(--u))}
 /* his Drive process icons are single-colour exports (black); render them as light line art like his reference */
-.sico2 img.ico{width:calc(20 * var(--u));height:calc(20 * var(--u));object-fit:contain;filter:brightness(0) invert(1);opacity:.9}
+.sico2 img.ico{width:calc(24 * var(--u));height:calc(24 * var(--u));object-fit:contain;filter:brightness(0) invert(1);opacity:.95}
 .step h5{font-family:Aime,serif;font-weight:400;font-size:calc(17 * var(--u));line-height:calc(19 * var(--u));color:var(--ink)}
 .step h5 em{font-style:normal;color:var(--red);font-weight:700;margin-right:calc(4 * var(--u))}
 .step p{font-size:calc(9.5 * var(--u));line-height:calc(12.5 * var(--u));color:var(--soft);margin-top:calc(2 * var(--u))}
