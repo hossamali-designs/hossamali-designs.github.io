@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=56">
+<link rel="stylesheet" href="./style.css?v=57">
 </head>
 <body>
 <main class="stage">
@@ -531,7 +531,7 @@
         var t0=Date.now(), dur=1700;
         var iv=setInterval(function(){
           var p=Math.min(1,(Date.now()-t0)/dur);
-          var e=(p>=1)?1:1-Math.pow(2,-10*p);
+          var e=(p>=1)?1:1-Math.pow(1-p,1.9);
           if(p<1){ el.textContent=Math.round(target*e)+suffix; }
           else { clearInterval(iv); el.textContent=fin; }
         },30);
