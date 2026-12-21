@@ -512,7 +512,7 @@ body{
 }
 .swcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .swcard.touched img{transform:scale(1.06)}
-.swcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,4,0) 38%,rgba(8,5,4,.88) 100%);pointer-events:none}
+.swcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,5,4,0) 34%,rgba(8,5,4,.35) 58%,rgba(8,5,4,.86) 84%,rgba(8,5,4,.95) 100%)}
 .swbody{
   position:absolute;left:calc(18 * var(--u));bottom:calc(16 * var(--u));right:calc(62 * var(--u));z-index:2;
   display:flex;flex-direction:column;gap:calc(5 * var(--u));
@@ -840,10 +840,10 @@ html.albopen,html.albopen body{overflow:hidden}
 .swbody,.swarrow{z-index:3}
 
 /* 3. richer reveals: heading mask, icon scale */
-.rvh{opacity:0;transform:translate3d(0,20px,0);clip-path:inset(0 0 100% 0);
-  transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1),clip-path .9s cubic-bezier(.22,.61,.36,1)}
+.rvh{opacity:0;transform:translate3d(0,16px,0);clip-path:inset(0 0 100% 0);
+  transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1),clip-path .55s cubic-bezier(.22,.61,.36,1)}
 .rvh.in{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 -14% 0)}
-.rv{transition-duration:.7s}
+.rv{transition-duration:.6s}
 .rvi{opacity:0;transform:scale(.82);transition:opacity .55s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
 .rvi.in{opacity:1;transform:none}
 .scico img.ico,.timg,.sico2 img.ico{transition:opacity .55s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
@@ -851,3 +851,10 @@ html.albopen,html.albopen body{overflow:hidden}
   .rvh{opacity:1 !important;transform:none !important;clip-path:none !important}
   .rvh,.rvi{transition:none !important}
 }
+
+
+/* ===== pass 8a: headline timing, brands spacing, cover text gradient ===== */
+.brands{padding-bottom:calc(30 * var(--u))}
+.work{padding-top:calc(22 * var(--u))}
+.work .label{margin-top:calc(6 * var(--u))}
+.rvh{will-change:opacity,transform,clip-path}

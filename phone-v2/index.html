@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=57">
+<link rel="stylesheet" href="./style.css?v=58">
 </head>
 <body>
 <main class="stage">
@@ -86,7 +86,6 @@
       <div class="row rev"><div class="track"><img src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"><img src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"></div></div>
       <div class="row"><div class="track"><img src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"><img src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"></div></div>
     </div>
-    <p class="lab2 foot"><span class="dash"></span><span>A selection of brands<br>I've worked with.</span></p>
   </section>
 
   <section class="frame work" id="work">
@@ -557,16 +556,14 @@
     sel.forEach(function(s){ [].forEach.call(document.querySelectorAll(s),function(el){ items.push(el); }); });
     items.forEach(function(el){
       var idx=[].indexOf.call(el.parentNode.children, el);
-      el.style.transitionDelay=(Math.min(idx,8)*90)+'ms';
-      var cls='rv';
-      if(el.matches('.h2, .h1p, .h2b, .h2c')) cls='rvh';
-      else if(el.matches('.sc, .srow, .tools, .three60, .qa')) cls='rv';
-      el.classList.add(cls);
+      var isHead=el.matches('.h2, .h1p, .h2b, .h2c, .label');
+      el.style.transitionDelay=(isHead?0:Math.min(idx,4)*70)+'ms';
+      el.classList.add(isHead?'rvh':'rv');
     });
     if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('in'); }); return; }
     var obs=new IntersectionObserver(function(es){
       es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); } });
-    },{threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    },{threshold:0, rootMargin:'0px 0px 2% 0px'});
     items.forEach(function(el){ obs.observe(el); });
     setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); }, 4000);
   })();
