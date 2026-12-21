@@ -948,10 +948,10 @@ window.__ready=true;
     var pre=document.getElementById('pre');
     if(!pre) return;
     var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-    var seen=false; try{ seen=sessionStorage.getItem('haPreSeen')==='1'; }catch(e){}
     function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('preopen'); }
-    if(seen){ drop(); return; }
-    try{ sessionStorage.setItem('haPreSeen','1'); }catch(e){}
+    /* TEMPORARY viewing setting: the animation plays on every load, refresh
+       included, so he can judge it. The once-per-session gate goes back in
+       before the site is shared. */
     document.documentElement.classList.add('preopen');
 
     var ready=false, finished=false, exitAt=null, t0=null, raf=null, ran=false;
