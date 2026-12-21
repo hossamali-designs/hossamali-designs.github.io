@@ -968,16 +968,19 @@ html.preopen,html.preopen body{overflow:hidden}
 .pre-clip .pl3{-webkit-clip-path:inset(75% 0 0 22%);clip-path:inset(75% 0 0 22%);
   animation:plC .44s cubic-bezier(.33,0,.2,1) .31s both}
 @keyframes plA{
-  0%{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);opacity:.25}
-  55%{opacity:1}
+  0%{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);opacity:0}
+  35%{opacity:.55}
+  60%{opacity:1}
   100%{-webkit-clip-path:inset(0 78% 0 0);clip-path:inset(0 78% 0 0);opacity:1}}
 @keyframes plB{
-  0%{-webkit-clip-path:inset(0 0 25% 100%);clip-path:inset(0 0 25% 100%);opacity:.25}
-  55%{opacity:1}
+  0%{-webkit-clip-path:inset(0 0 25% 100%);clip-path:inset(0 0 25% 100%);opacity:0}
+  35%{opacity:.55}
+  60%{opacity:1}
   100%{-webkit-clip-path:inset(0 0 25% 22%);clip-path:inset(0 0 25% 22%);opacity:1}}
 @keyframes plC{
-  0%{-webkit-clip-path:inset(75% 0 0 100%);clip-path:inset(75% 0 0 100%);opacity:.25}
-  55%{opacity:1}
+  0%{-webkit-clip-path:inset(75% 0 0 100%);clip-path:inset(75% 0 0 100%);opacity:0}
+  35%{opacity:.55}
+  60%{opacity:1}
   100%{-webkit-clip-path:inset(75% 0 0 22%);clip-path:inset(75% 0 0 22%);opacity:1}}
 .pre-bar{position:relative;width:100%;height:2px;background:rgba(244,239,236,.10);border-radius:2px;overflow:visible}
 .pre-bar i{position:relative;display:block;height:100%;width:0;border-radius:2px;
