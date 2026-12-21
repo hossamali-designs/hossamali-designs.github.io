@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=86">
+<link rel="stylesheet" href="./style.css?v=87">
 </head>
 <body>
 <div class="pre" id="pre" role="status" aria-label="Loading">
@@ -643,13 +643,15 @@
     document.addEventListener('visibilitychange',function(){ if(document.hidden) setActive(null); });
   })();
 
-  /* ---- premium preloader: staged logo reveal, honest progress, ~1.5s ---- */
+  /* ---- premium preloader: unified logo reveal, honest progress, 2s minimum on screen ---- */
   (function(){
     var pre=document.getElementById('pre');
     if(!pre) return;
     var fill=document.getElementById('prefill'), logo=document.getElementById('prelogo');
     var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
     var ready=false, ramped=false, done=false;
+    var T0=(window.performance&&performance.now)?performance.now():Date.now();
+    var MIN=2000;
     document.documentElement.classList.add('preopen');
     if(RM.matches){ pre.classList.add('pre-rm'); }
     function setPct(v){ if(fill) fill.style.width=v+'%'; }
@@ -658,11 +660,14 @@
       done=true;
       if(fill&&fill.classList) fill.classList.add('full');
       setPct(100);
+      var fade=RM.matches?120:150;
+      var now=(window.performance&&performance.now)?performance.now():Date.now();
+      var hold=RM.matches?0:Math.max(0, MIN-(now-T0)-fade);
       window.setTimeout(function(){
         pre.classList.add('done');
         document.documentElement.classList.remove('preopen');
         window.setTimeout(function(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); }, 420);
-      }, RM.matches?120:150);
+      }, hold+fade);
     }
     function maybe(){
       if(done||!ready) return;
