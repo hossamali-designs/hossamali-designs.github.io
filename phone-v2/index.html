@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=48">
+<link rel="stylesheet" href="./style.css?v=49">
 </head>
 <body>
 <main class="stage">
@@ -509,6 +509,65 @@
       if(!on) qa.classList.add('on');
     });
   });
+  /* ---- motion pass: stat count-up + scroll reveal ---- */
+  (function(){
+    var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var CUKEY='pv2stats1';
+    function seenBefore(){ try{ return sessionStorage.getItem(CUKEY)==='1'; }catch(e){ return false; } }
+    function markSeen(){ try{ sessionStorage.setItem(CUKEY,'1'); }catch(e){} }
+    var nums=[].slice.call(document.querySelectorAll('.stats .big, .stats3 .num'));
+    nums.forEach(function(el){ el.setAttribute('data-final',(el.textContent||'').trim()); });
+    function countUp(){
+      if(seenBefore()) return;
+      markSeen();
+      nums.forEach(function(el){
+        var fin=el.getAttribute('data-final')||el.textContent||'';
+        var m=/(\d+)/.exec(fin); if(!m) return;
+        var target=parseInt(m[1],10), suffix=fin.replace(m[1],'');
+        if(RM.matches){ el.textContent=fin; return; }
+        var w=el.getBoundingClientRect().width;
+        el.style.display='inline-block'; el.style.textAlign='left';
+        if(w>0) el.style.minWidth=Math.ceil(w)+'px';
+        var t0=null, dur=950;
+        function tick(ts){
+          if(t0===null) t0=ts;
+          var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
+          el.textContent=Math.round(target*e)+suffix;
+          if(p<1) requestAnimationFrame(tick); else el.textContent=fin;
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+    if(nums.length){
+      if(seenBefore()||RM.matches){ countUp(); }
+      else if('IntersectionObserver' in window){
+        var armed=false;
+        var io=new IntersectionObserver(function(es){
+          es.forEach(function(en){ if(en.isIntersecting&&!armed){ armed=true; countUp(); io.disconnect(); } });
+        },{threshold:.35});
+        nums.forEach(function(el){ io.observe(el); });
+      } else { countUp(); }
+    }
+
+    if(RM.matches) return;
+    var sel=['#work .label','#work .h2','#work .swcard','#brands .label','#brands .h2','#brands .stats','#brands .rows',
+             '#services .label','#services .h2','#services .sub2','#services .sc','#services .srow','#services .tools',
+             '#services .three60','#process .label','#process .h1p','#process .steps','#about .label','#about .h2',
+             '#about .aboutp','#contact .label','#contact .h2','#contact .chead','.faq .label','.faq .h2','.faq .qa'];
+    var items=[];
+    sel.forEach(function(s){ [].forEach.call(document.querySelectorAll(s),function(el){ items.push(el); }); });
+    items.forEach(function(el){
+      var idx=[].indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay=(Math.min(idx,8)*80)+'ms';
+      el.classList.add('rv');
+    });
+    if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('in'); }); return; }
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); } });
+    },{threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){ obs.observe(el); });
+    setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); }, 4000);
+  })();
 })();
 </script>
 
@@ -586,6 +645,7 @@
 
 <script>
 (function(){
+  var ALBUM_AR={"/assets/2H4RKIM2.webp":1.7778,"/assets/365BHVTH.webp":1.0,"/assets/3VGLRRC3.webp":1.0,"/assets/4BK4N2LS.webp":1.7778,"/assets/4Y33SUBZ.webp":0.5625,"/assets/5F2BQJX7.webp":1.0,"/assets/5NUIKP6L.webp":0.705,"/assets/62LD67IF.webp":1.4147,"/assets/63VAEGJ5.webp":1.7778,"/assets/66H2MGEV.webp":1.0,"/assets/6G6LA2GF.webp":1.0,"/assets/7G2NWDXV.webp":1.0,"/assets/7J43T2OG.webp":1.4184,"/assets/AH3Y3QWN.webp":1.4184,"/assets/AU5N46CH.webp":1.4995,"/assets/BECDZ3AK.webp":1.0,"/assets/BWZKMG5D.webp":0.9131,"/assets/CARE11XX.webp":1.8659,"/assets/CIUKDX5C.webp":0.8,"/assets/D43C5VAQ.webp":1.0,"/assets/DABKV3E3.webp":0.9131,"/assets/DD55HZFW.webp":1.7778,"/assets/DQTKYD4A.webp":1.4184,"/assets/E6NGNNMJ.webp":2.0202,"/assets/EUEUTH2F.webp":1.0,"/assets/EY4QUD56.webp":1.0,"/assets/FAHXLJCQ.webp":0.9131,"/assets/FB3P2TB7.webp":1.0,"/assets/FI26RT3M.webp":1.4184,"/assets/FWLCRIG5.webp":1.0,"/assets/G35ICT2T.webp":2.7972,"/assets/HG77KXSP.webp":0.5625,"/assets/HVNCO7XY.webp":1.0,"/assets/IGCSVOHX.webp":1.0,"/assets/IIU5FCYV.webp":1.0,"/assets/ILRCTWC7.webp":1.0,"/assets/IZTM7XO3.webp":1.4147,"/assets/LIT5YK7S.webp":1.4184,"/assets/LM4IUB65.webp":1.4995,"/assets/LR3CGTIB.webp":0.8,"/assets/MCX3GM34.webp":1.8648,"/assets/MKGTXDPP.webp":2.627,"/assets/MVJGFMYG.webp":1.7778,"/assets/MYNSQUOK.webp":1.4184,"/assets/N5KZ4RDK.webp":0.8,"/assets/NR6M6CS3.webp":0.7469,"/assets/O4SWU62N.webp":0.5625,"/assets/OEON5B6G.webp":0.9131,"/assets/OKUIGQFZ.webp":1.0,"/assets/OQLKKWIG.webp":1.0,"/assets/PGGULDT2.webp":1.4184,"/assets/PHWABMQK.webp":0.5625,"/assets/PJ7VVNSY.webp":1.0,"/assets/QGVGCRPO.webp":1.0,"/assets/QU7EW3HZ.webp":0.9131,"/assets/QUOQEJRZ.webp":0.7469,"/assets/QZ5CDV62.webp":1.0,"/assets/QZEDTMH3.webp":1.0,"/assets/RZ3IVV5M.webp":0.705,"/assets/SXKWP5XY.webp":1.0,"/assets/SXSS6ASG.webp":0.9131,"/assets/T2AOHMPE.webp":1.7778,"/assets/T4V3IM5T.webp":1.7505,"/assets/TLCUZK5P.webp":1.0,"/assets/TMC6JZKZ.webp":1.7778,"/assets/TQ6G3IAO.webp":1.25,"/assets/U3KNM6IA.webp":1.0,"/assets/USNXBRTT.webp":1.4995,"/assets/VNY3N7VF.webp":1.0,"/assets/W7KXBFDJ.webp":1.0,"/assets/WBF5CWAW.webp":1.4995,"/assets/WH26MCVP.webp":1.0,"/assets/WM2MFSJE.webp":0.7469,"/assets/WOUZAL36.webp":1.0,"/assets/X5G2P5BN.webp":1.0,"/assets/XP5IMO54.webp":0.705,"/assets/XQXLK5U7.webp":1.0,"/assets/Y35MULA2.webp":1.0,"/assets/Y42ZVVYF.webp":1.4184,"/assets/Y54WYZDO.webp":0.9131,"/assets/Y7XVWHRA.webp":1.7778,"/assets/YPAZPQF3.webp":0.705,"/assets/Z5ZGEZE6.webp":0.9131,"/assets/ZBXNJ2TC.webp":1.0,"/assets/ZGHJWCC7.webp":0.5625,"/assets/ZOXWKUCQ.webp":1.4995,"/assets/ZPM7ZP2W.webp":1.0,"/assets/ZXOGWZ7B.webp":1.7505,"/assets/ZZHS2TR2.webp":2.627};
   var ALBUMS={"Pura Dor": ["/assets/AH3Y3QWN.webp", "/assets/QUOQEJRZ.webp", "/assets/NR6M6CS3.webp", "/assets/WM2MFSJE.webp", "/assets/Y35MULA2.webp", "/assets/TMC6JZKZ.webp", "/assets/PGGULDT2.webp", "/assets/DQTKYD4A.webp"], "Wonder": ["/assets/QGVGCRPO.webp", "/assets/W7KXBFDJ.webp", "/assets/WOUZAL36.webp", "/assets/SXKWP5XY.webp", "/assets/MKGTXDPP.webp", "/assets/ZZHS2TR2.webp"], "Ahlawy Dueto": ["/assets/LR3CGTIB.webp", "/assets/TQ6G3IAO.webp", "/assets/QZEDTMH3.webp", "/assets/5F2BQJX7.webp"], "Sleek": ["/assets/OQLKKWIG.webp", "/assets/MCX3GM34.webp", "/assets/VNY3N7VF.webp", "/assets/3VGLRRC3.webp", "/assets/OKUIGQFZ.webp", "/assets/FWLCRIG5.webp", "/assets/LIT5YK7S.webp"], "Dreem & Dreem Fit": ["/assets/ZPM7ZP2W.webp", "/assets/BECDZ3AK.webp", "/assets/FB3P2TB7.webp", "/assets/6G6LA2GF.webp", "/assets/IGCSVOHX.webp", "/assets/IIU5FCYV.webp", "/assets/WH26MCVP.webp", "/assets/U3KNM6IA.webp", "/assets/TLCUZK5P.webp"], "Lipton Teas & Infusions": ["/assets/MVJGFMYG.webp", "/assets/E6NGNNMJ.webp"], "Cavilo": ["/assets/EUEUTH2F.webp", "/assets/T4V3IM5T.webp", "/assets/G35ICT2T.webp", "/assets/ZXOGWZ7B.webp", "/assets/7J43T2OG.webp", "/assets/FI26RT3M.webp", "/assets/Y42ZVVYF.webp", "/assets/MYNSQUOK.webp", "/assets/EY4QUD56.webp", "/assets/66H2MGEV.webp", "/assets/CARE11XX.webp"], "Glow": ["/assets/ILRCTWC7.webp", "/assets/X5G2P5BN.webp", "/assets/7G2NWDXV.webp"], "Knorr, Ramadan Campaign": ["/assets/Y7XVWHRA.webp", "/assets/2H4RKIM2.webp", "/assets/365BHVTH.webp", "/assets/4BK4N2LS.webp", "/assets/PJ7VVNSY.webp", "/assets/HVNCO7XY.webp", "/assets/63VAEGJ5.webp", "/assets/QZ5CDV62.webp", "/assets/ZBXNJ2TC.webp", "/assets/T2AOHMPE.webp", "/assets/XQXLK5U7.webp", "/assets/DD55HZFW.webp", "/assets/D43C5VAQ.webp"], "Knorr, Packaging": ["/assets/Y54WYZDO.webp", "/assets/DABKV3E3.webp", "/assets/Z5ZGEZE6.webp", "/assets/SXSS6ASG.webp", "/assets/OEON5B6G.webp", "/assets/QU7EW3HZ.webp", "/assets/FAHXLJCQ.webp", "/assets/BWZKMG5D.webp"], "Dove": ["/assets/XP5IMO54.webp", "/assets/RZ3IVV5M.webp", "/assets/YPAZPQF3.webp", "/assets/5NUIKP6L.webp", "/assets/IZTM7XO3.webp", "/assets/62LD67IF.webp"], "MEA Jordan": ["/assets/ZGHJWCC7.webp", "/assets/4Y33SUBZ.webp", "/assets/HG77KXSP.webp", "/assets/PHWABMQK.webp", "/assets/O4SWU62N.webp"], "fastbookings": ["/assets/CIUKDX5C.webp", "/assets/N5KZ4RDK.webp"], "Matrix Cola": ["/assets/ZOXWKUCQ.webp", "/assets/LM4IUB65.webp", "/assets/AU5N46CH.webp", "/assets/WBF5CWAW.webp", "/assets/USNXBRTT.webp"]};
   var overlay=document.getElementById('alb');
   if(!overlay) return;
@@ -620,16 +680,25 @@
     }
     for(var d=0;d<dotsEl.children.length;d++){ dotsEl.children[d].className=(d===idx?'on':''); }
     if(countEl) countEl.textContent=(idx+1)+' / '+n;
-    var ac=cards[idx];
-    if(ac&&ac.style.height){
-      var box=Math.round(parseFloat(ac.style.height)*1.08);
-      stage.style.height=box+'px';
-      if(deckEl) deckEl.style.height=box+'px';
-    }
   }
   function stageMax(){ return Math.min(window.innerHeight*0.55, 470*u()); }
+  /* one fixed stage for the whole album: its height is the tallest card at this width,
+     so swiping between a landscape and a portrait image never moves or resizes the stage */
+  var stageH=0;
+  function computeStageH(){
+    var W=stage.clientWidth||1, cap=stageMax(), mx=0;
+    for(var i=0;i<cards.length;i++){
+      var a=cards[i]._ar||1, hh=Math.min(cap, W/a);
+      if(hh>mx) mx=hh;
+    }
+    if(!mx) mx=cap;
+    stageH=Math.max(1,Math.round(mx));
+    var box=Math.round(stageH*1.08);
+    stage.style.height=box+'px';
+    if(deckEl) deckEl.style.height=box+'px';
+  }
   function fitCard(card,ar){
-    var W=stage.clientWidth||1, H=stageMax();
+    var W=stage.clientWidth||1, H=stageH||stageMax();
     var w=W, h=w/ar;
     if(h>H){ h=H; w=h*ar; }
     card.style.width=Math.round(w)+'px';
@@ -637,7 +706,7 @@
     card.style.marginLeft=(-Math.round(w)/2)+'px';
     card.style.marginTop=(-Math.round(h)/2)+'px';
   }
-  function fitAll(){ for(var i=0;i<cards.length;i++){ fitCard(cards[i], cards[i]._ar||1); } }
+  function fitAll(){ computeStageH(); for(var i=0;i<cards.length;i++){ fitCard(cards[i], cards[i]._ar||1); } }
   function go(step){ if(!cards.length) return; idx=((idx+step)%cards.length+cards.length)%cards.length; layout(); }
 
   function open(name){
@@ -650,21 +719,22 @@
       var im=document.createElement('img');
       im.src=list[i]; im.alt=name+' project image '+(i+1); im.decoding='async';
       d.appendChild(im); stage.appendChild(d); cards.push(d);
+      d._ar=ALBUM_AR[list[i]]||0;
       (function(card,img){
-        card._ar=1; fitCard(card,1);
         var done=function(){
-          var ar=(img.naturalWidth&&img.naturalHeight)?(img.naturalWidth/img.naturalHeight):1;
-          card._ar=ar; fitCard(card,ar);
-          if(cards[idx]===card){ layout(); }
+          if(card._ar) return;
+          card._ar=(img.naturalWidth&&img.naturalHeight)?(img.naturalWidth/img.naturalHeight):1;
+          fitAll(); layout();
         };
         if(img.complete&&img.naturalWidth){ done(); }
-        else { img.addEventListener('load',done); img.addEventListener('error',function(){ card._bad=true; }); }
+        else { img.addEventListener('load',done); img.addEventListener('error',function(){ card._bad=true; if(!card._ar) card._ar=1; }); }
       })(d,im);
     }
     idx=0;
+    for(var q=0;q<cards.length;q++){ if(!cards[q]._ar) cards[q]._ar=1; }
     nameEl.textContent=name;
     catEl.textContent=(document.querySelector('.swcard[data-brand="'+name+'"] .swtag')||{}).textContent||'';
-    buildDots(); layout();
+    buildDots(); fitAll(); layout();
     lastFocus=document.activeElement;
     overlay.classList.add('on'); overlay.setAttribute('aria-hidden','false');
     rootEl.classList.add('albopen');

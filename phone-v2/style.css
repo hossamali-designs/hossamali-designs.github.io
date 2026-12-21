@@ -358,9 +358,13 @@ body{
 .steps{position:relative;z-index:2;margin-top:calc(10 * var(--u));padding-left:calc(34 * var(--u));display:flex;flex-direction:column;gap:calc(9 * var(--u))}
 .steps:before{content:"";position:absolute;left:calc(11.5 * var(--u));top:calc(20 * var(--u));bottom:calc(20 * var(--u));width:1px;background:rgba(244,239,236,.18)}
 .step{position:relative;display:flex;align-items:center;gap:calc(11 * var(--u));border:1px solid rgba(244,239,236,.12);
-  border-radius:calc(12 * var(--u));padding:calc(9 * var(--u)) calc(11 * var(--u))}
-.step.on{border-color:rgba(242,31,47,.8);background:linear-gradient(90deg, rgba(242,31,47,.16), transparent 70%);
-  box-shadow:0 0 calc(24 * var(--u)) rgba(242,31,47,.28)}
+  border-radius:calc(12 * var(--u));padding:calc(9 * var(--u)) calc(11 * var(--u));
+  transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease}
+/* active step: the whole border glows evenly, no directional beam */
+.step.on{border-color:rgba(242,31,47,.9);background-color:rgba(242,31,47,.05);
+  box-shadow:0 0 0 calc(1 * var(--u)) rgba(242,31,47,.45),
+             0 0 calc(22 * var(--u)) rgba(242,31,47,.32),
+             inset 0 0 calc(18 * var(--u)) rgba(242,31,47,.08)}
 .badge{position:absolute;left:calc(-34 * var(--u));top:50%;transform:translateY(-50%);width:calc(24 * var(--u));height:calc(24 * var(--u));
   border-radius:50%;border:1px solid rgba(244,239,236,.25);background:var(--bg);display:flex;align-items:center;justify-content:center;
   font-size:calc(9 * var(--u));color:var(--soft)}
@@ -788,3 +792,10 @@ html.albopen,html.albopen body{overflow:hidden}
 .brands{padding-bottom:calc(22 * var(--u))}
 .work{padding-top:calc(12 * var(--u))}
 .work .label{margin-top:calc(18 * var(--u))}
+
+
+/* ================= motion pass: scroll reveal ================= */
+.rv{opacity:0;transform:translate3d(0,16px,0);
+  transition:opacity .62s cubic-bezier(.22,.61,.36,1), transform .62s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:translate3d(0,0,0)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1 !important;transform:none !important;transition:none !important}}
