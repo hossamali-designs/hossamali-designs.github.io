@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=58">
+<link rel="stylesheet" href="./style.css?v=59">
 </head>
 <body>
 <main class="stage">
@@ -393,6 +393,7 @@
     <button class="albclose" id="albclose" type="button" aria-label="Close album"><span></span><span></span></button>
   </div>
   <div class="cav albdeck" id="albdeck"><div class="cav-stage" id="albstage"></div></div>
+  <p class="swhint" id="swhint" aria-hidden="true">Swipe to see more</p>
   <div class="cavdots" id="albdots" role="tablist" aria-label="Album pages"></div>
   <p class="albcount" id="albcount"></p>
 </div>
@@ -710,11 +711,20 @@
       catEl=document.getElementById('albcat'),
       countEl=document.getElementById('albcount'),
       deckEl=document.getElementById('albdeck'),
+      hintEl=document.getElementById('swhint'),
       closeBtn=document.getElementById('albclose'),
       rootEl=document.documentElement;
   var cards=[], idx=0, lastFocus=null, dragging=false, axis=null, startX=0, startY=0, dx=0, pid=null;
 
   function u(){ return parseFloat(getComputedStyle(rootEl).getPropertyValue('--u'))||1; }
+  var hintT=null;
+  function hintShow(){ if(!hintEl) return; clearTimeout(hintT); hintEl.classList.remove('off'); }
+  function hintHide(){
+    if(!hintEl) return;
+    hintEl.classList.add('off');
+    clearTimeout(hintT);
+    hintT=window.setTimeout(function(){ if(overlay.classList.contains('on')) hintEl.classList.remove('off'); },14000);
+  }
   function buildDots(){
     dotsEl.innerHTML='';
     for(var i=0;i<cards.length;i++){ var b=document.createElement('i'); if(i===idx) b.className='on'; dotsEl.appendChild(b); }
@@ -783,7 +793,7 @@
           fitAll(); layout();
         };
         if(img.complete&&img.naturalWidth){ done(); }
-        else { img.addEventListener('load',done); img.addEventListener('error',function(){ card._bad=true; if(!card._ar) card._ar=1; }); }
+        else { img.addEventListener('load',done); img.addEventListener('error',function(){ card._bad=true; if(!card._ar) card._ar=1; card.classList.add('imgerr'); }); }
       })(d,im);
     }
     idx=0;
@@ -793,7 +803,7 @@
     lastFocus=document.activeElement;
     overlay.classList.add('on'); overlay.setAttribute('aria-hidden','false');
     rootEl.classList.add('albopen');
-    buildDots(); fitAll(); layout();
+    buildDots(); fitAll(); layout(); hintShow();
     try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); }
   }
   function close(){
@@ -808,11 +818,12 @@
   overlay.addEventListener('click',function(e){ if(e.target===overlay) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&overlay.classList.contains('on')) close(); });
   window.addEventListener('resize',function(){ if(overlay.classList.contains('on')){ fitAll(); layout(); } });
-  dotsEl.addEventListener('click',function(e){ var i=[].indexOf.call(dotsEl.children,e.target); if(i>=0){ idx=i; layout(); } });
+  dotsEl.addEventListener('click',function(e){ var i=[].indexOf.call(dotsEl.children,e.target); if(i>=0){ idx=i; layout(); hintHide(); } });
 
   var deck=document.getElementById('albdeck');
   deck.addEventListener('pointerdown',function(e){
     if(e.pointerType==='mouse'&&e.button!==0) return;
+    hintHide();
     dragging=true; axis=null; startX=e.clientX; startY=e.clientY; dx=0; pid=e.pointerId;
     try{ deck.setPointerCapture(e.pointerId); }catch(err){}
   });

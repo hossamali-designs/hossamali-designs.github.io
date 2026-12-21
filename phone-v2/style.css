@@ -858,3 +858,18 @@ html.albopen,html.albopen body{overflow:hidden}
 .work{padding-top:calc(22 * var(--u))}
 .work .label{margin-top:calc(6 * var(--u))}
 .rvh{will-change:opacity,transform,clip-path}
+
+
+/* ===== pass 8b: album swipe hint + broken image fallback ===== */
+.swhint{margin:calc(8 * var(--u)) auto calc(2 * var(--u));text-align:center;text-transform:uppercase;
+  font-size:clamp(8px, calc(8.4 * var(--u)), 10px);letter-spacing:calc(2.1 * var(--u));line-height:1.4;
+  background:linear-gradient(100deg, rgba(244,239,236,.26) 0%, rgba(255,255,255,.95) 44%, rgba(242,31,47,.85) 56%, rgba(244,239,236,.26) 100%);
+  background-size:280% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:swhint 3s ease-in-out infinite;transition:opacity .5s ease;pointer-events:none}
+.swhint.off{opacity:0}
+@keyframes swhint{0%{background-position:175% 0}58%,100%{background-position:-75% 0}}
+@media (prefers-reduced-motion:reduce){.swhint{animation:none;background-position:0 0}}
+.cav-card.imgerr{background:#0d0a09;border:1px solid rgba(244,239,236,.10)}
+.cav-card.imgerr:after{content:"Image unavailable";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+  text-align:center;font-size:clamp(9px,calc(9 * var(--u)),11px);letter-spacing:calc(1.4 * var(--u));
+  text-transform:uppercase;color:rgba(244,239,236,.45)}
