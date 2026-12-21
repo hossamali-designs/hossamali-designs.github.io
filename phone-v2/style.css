@@ -884,3 +884,8 @@ html.albopen,html.albopen body{overflow:hidden}
 .feat .ico{margin:0 0 calc(2 * var(--u))}
 .feat span{text-align:center}
 .photo img{object-fit:contain;object-position:50% 100%}
+
+
+/* ===== pass 8d: contact icons were black-on-black (his SVG exports carry no colour) ===== */
+.soc .ico{filter:brightness(0) invert(1);opacity:.95}
+.soc-red .ico{filter:none}
