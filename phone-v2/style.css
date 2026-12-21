@@ -889,3 +889,12 @@ html.albopen,html.albopen body{overflow:hidden}
 /* ===== pass 8d: contact icons were black-on-black (his SVG exports carry no colour) ===== */
 .soc .ico{filter:brightness(0) invert(1);opacity:.95}
 .soc-red .ico{filter:none}
+
+
+/* ===== pass 8e: larger contact icons, About portrait without any frame ===== */
+.soc .ico{width:calc(16 * var(--u));height:calc(16 * var(--u))}
+.photo{border:0;border-radius:0;box-shadow:none;overflow:visible;background:none}
+.photo img{position:relative;z-index:1}
+.photo:before{content:"";position:absolute;left:-14%;right:-14%;top:-8%;bottom:-2%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 62%, rgba(242,31,47,.30), rgba(242,31,47,.10) 46%, transparent 72%);
+  filter:blur(calc(12 * var(--u)))}
