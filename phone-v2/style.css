@@ -1017,3 +1017,21 @@ html.preopen,html.preopen body{overflow:hidden}
   .pre-clip{animation:none;-webkit-clip-path:none;clip-path:none;transform:none}
   .pre-logo-wrap:after{display:none}
 }
+
+
+/* ===== pass 10h: his original hand-drawn 360 mark from Drive, not a substitute ===== */
+.three60{gap:calc(8 * var(--u));margin-top:calc(24 * var(--u))}
+.three60:before{width:calc(268 * var(--u));height:calc(210 * var(--u));top:calc(4 * var(--u));
+  transform:translate(-50%,0);border-radius:50%;
+  background:radial-gradient(ellipse at 50% 48%, rgba(242,31,47,.34), rgba(242,31,47,.10) 52%, rgba(242,31,47,0) 76%);
+  filter:blur(calc(18 * var(--u)))}
+.i360big{position:relative;z-index:1;display:block;width:calc(224 * var(--u));height:auto;
+  filter:drop-shadow(0 0 calc(14 * var(--u)) rgba(242,31,47,.20))}
+.t360s{max-width:calc(258 * var(--u))}
+
+
+/* ===== pass 10i: preloader lockup — never clipped, never shifts sideways ===== */
+html{scrollbar-gutter:stable}
+.pre-logo-wrap{display:block;width:100%;max-width:100%;overflow:visible;text-align:center;transform:none}
+.pre-clip{display:block;width:100%;max-width:100%;min-width:0;margin:0 auto;transform:none}
+.pre-logo{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
