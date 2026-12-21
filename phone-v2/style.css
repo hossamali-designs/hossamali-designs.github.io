@@ -961,12 +961,27 @@ html.preopen,html.preopen body{overflow:hidden}
 .pre-logo{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
 .pre-clip .pre-logo{position:absolute;left:0;top:0}
 .pre-clip .pre-logo.pl1{position:relative}
-.pre-clip .pl1{-webkit-clip-path:inset(0 78% 0 0);clip-path:inset(0 78% 0 0);
-  animation:plA .34s cubic-bezier(.33,0,.2,1) .02s both}
-.pre-clip .pl2{-webkit-clip-path:inset(0 0 25% 22%);clip-path:inset(0 0 25% 22%);
-  animation:plB .34s cubic-bezier(.33,0,.2,1) .26s both}
-.pre-clip .pl3{-webkit-clip-path:inset(75% 0 0 22%);clip-path:inset(75% 0 0 22%);
-  animation:plC .34s cubic-bezier(.33,0,.2,1) .62s both}
+/* pass 13: the whole lockup revealed as one artwork by a single soft mask, plus one restrained light sweep */
+.pre-clip{-webkit-mask-image:linear-gradient(90deg,#000 0 46%,transparent 58%,transparent 100%);
+  -webkit-mask-size:220% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:100% 0;
+  mask-image:linear-gradient(90deg,#000 0 46%,transparent 58%,transparent 100%);
+  mask-size:220% 100%;mask-repeat:no-repeat;mask-position:100% 0;
+  animation:preReveal 1.02s cubic-bezier(.42,0,.18,1) .06s both}
+@keyframes preReveal{
+  from{-webkit-mask-position:100% 0;mask-position:100% 0}
+  to{-webkit-mask-position:0% 0;mask-position:0% 0}}
+.pre-sweep{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;
+  filter:drop-shadow(0 0 calc(4 * var(--u)) rgba(255,255,255,.80)) drop-shadow(0 0 calc(11 * var(--u)) rgba(255,255,255,.26));
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44%,#000 56%,transparent 100%);
+  -webkit-mask-size:240% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:-18% 0;
+  mask-image:linear-gradient(90deg,transparent 0,#000 44%,#000 56%,transparent 100%);
+  mask-size:240% 100%;mask-repeat:no-repeat;mask-position:-18% 0;
+  opacity:0;animation:preSweep 1.02s cubic-bezier(.42,0,.18,1) .06s both}
+@keyframes preSweep{
+  0%{-webkit-mask-position:-18% 0;mask-position:-18% 0;opacity:0}
+  12%{opacity:.92}
+  78%{opacity:.92}
+  100%{-webkit-mask-position:118% 0;mask-position:118% 0;opacity:0}}
 @keyframes plA{
   0%{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);opacity:0}
   35%{opacity:.55}
@@ -997,8 +1012,8 @@ html.preopen,html.preopen body{overflow:hidden}
   0%{opacity:0;letter-spacing:calc(4.6 * var(--u))}
   100%{opacity:1;letter-spacing:calc(2.9 * var(--u))}}
 @media (prefers-reduced-motion:reduce){
-  .pre-clip .pl1,.pre-clip .pl2,.pre-clip .pl3{animation:none;-webkit-clip-path:none;clip-path:none;opacity:1}
-  .pre-clip .pl2,.pre-clip .pl3{display:none}
+  .pre-clip{animation:none;-webkit-mask-image:none;mask-image:none}
+  .pre-sweep{display:none}
   .pre-tag{animation:none;opacity:1;letter-spacing:calc(2.9 * var(--u))}
   .pre-bar i{transition:width .2s linear}
 }
