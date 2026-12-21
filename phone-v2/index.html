@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=77">
+<link rel="stylesheet" href="./style.css?v=78">
 </head>
 <body>
 <div class="pre" id="pre" role="status" aria-label="Loading">
@@ -871,8 +871,8 @@
   }
   function close(){
     if(!overlay.classList.contains('on')) return;
-    if(histOpen){ histOpen=false; try{ history.back(); return; }catch(e){} }
     doClose();
+    if(histOpen){ histOpen=false; try{ history.back(); }catch(e){} }
   }
   window.addEventListener('popstate',function(){
     if(histOpen){ histOpen=false; doClose(); }
