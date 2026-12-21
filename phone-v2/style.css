@@ -1000,9 +1000,3 @@ html.preopen,html.preopen body{overflow:hidden}
 /* ===== pass 10e: hero order — headline, paragraph, avatar, then the buttons ===== */
 .hero .avatar{flex:0 0 auto;min-height:0;margin-top:calc(14 * var(--u))}
 .hero .actions{margin-top:calc(16 * var(--u))}
-
-
-/* ===== pass 10f: hero fills the first screen with the new order, buttons stay at the bottom ===== */
-.hero{min-height:100vh}
-.hero .avatar{flex:0 0 auto;min-height:0;margin-top:auto}
-.hero .actions{margin-top:calc(20 * var(--u))}
