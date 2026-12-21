@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=45">
+<link rel="stylesheet" href="./style.css?v=46">
 </head>
 <body>
 <main class="stage">
@@ -594,6 +594,7 @@
       nameEl=document.getElementById('albname'),
       catEl=document.getElementById('albcat'),
       countEl=document.getElementById('albcount'),
+      deckEl=document.getElementById('albdeck'),
       closeBtn=document.getElementById('albclose'),
       rootEl=document.documentElement;
   var cards=[], idx=0, lastFocus=null, dragging=false, axis=null, startX=0, startY=0, dx=0, pid=null;
@@ -620,7 +621,7 @@
     for(var d=0;d<dotsEl.children.length;d++){ dotsEl.children[d].className=(d===idx?'on':''); }
     if(countEl) countEl.textContent=(idx+1)+' / '+n;
     var ac=cards[idx];
-    if(ac&&ac.style.height){ stage.style.height=ac.style.height; }
+    if(ac&&ac.style.height){ stage.style.height=ac.style.height; if(deckEl) deckEl.style.height=ac.style.height; }
   }
   function stageMax(){ return Math.min(window.innerHeight*0.55, 470*u()); }
   function fitCard(card,ar){
@@ -650,6 +651,7 @@
         var done=function(){
           var ar=(img.naturalWidth&&img.naturalHeight)?(img.naturalWidth/img.naturalHeight):1;
           card._ar=ar; fitCard(card,ar);
+          if(cards[idx]===card){ layout(); }
         };
         if(img.complete&&img.naturalWidth){ done(); }
         else { img.addEventListener('load',done); img.addEventListener('error',function(){ card._bad=true; }); }
