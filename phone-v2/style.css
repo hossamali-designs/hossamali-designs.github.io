@@ -774,3 +774,9 @@ html.albopen,html.albopen body{overflow:hidden}
 .albhead{margin-bottom:0}
 .albdeck{margin-top:calc(4 * var(--u))}
 .alb .cavdots{margin-top:calc(6 * var(--u))}
+
+.alb{justify-content:flex-start}
+.albdeck{flex:0 0 auto;align-items:flex-start;margin-top:calc(10 * var(--u))}
+.alb .cav-stage{height:auto}
+.alb .cavdots{margin-top:calc(7 * var(--u))}
+.albcount{margin-bottom:auto}
