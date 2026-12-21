@@ -1003,3 +1003,7 @@ html.preopen,html.preopen body{overflow:hidden}
 
 /* ===== pass 12b: keep the preloader lockup dead still when the scroll lock lifts ===== */
 html{scrollbar-gutter:stable}
+
+
+/* ===== pass 12c: steadier progress ramp, no front-loaded jump ===== */
+.pre-bar i{transition:width .95s cubic-bezier(.3,.32,.35,1)}
