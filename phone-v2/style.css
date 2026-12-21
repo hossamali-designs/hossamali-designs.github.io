@@ -750,3 +750,27 @@ html.albopen,html.albopen body{overflow:hidden}
 .wiz [hidden]{display:none !important}
 .opt .ck{display:none}
 .opt.on .ck{display:flex}
+
+/* ================= pass 6: avatar mark, brands weight, process motion, album fit ================= */
+.avatar .fxmark{left:calc(-30 * var(--u));top:calc(-20 * var(--u));width:calc(84 * var(--u))}
+
+/* brands: ~20% larger than 34u, wider gaps, tighter vertical rhythm */
+.track img{height:calc(41 * var(--u));max-width:calc(210 * var(--u));margin-right:calc(34 * var(--u))}
+.rows{margin-top:calc(16 * var(--u));gap:calc(18 * var(--u))}
+.foot{margin-top:calc(10 * var(--u))}
+
+/* process: separate rhythms for the avatar and the bulb */
+.pface{animation:floaty 5.6s ease-in-out infinite}
+.pbulb{animation:blinkb 3.3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(calc(-9 * var(--u))) scale(1.012)}}
+@keyframes blinkb{0%,100%{opacity:.5;transform:scale(.93) rotate(-3deg)}42%{opacity:1;transform:scale(1.05) rotate(4deg)}68%{opacity:.82;transform:scale(1) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.pface,.pbulb{animation:none}}
+
+/* album: each card takes its own image ratio, nothing cropped */
+.alb .cav-stage{position:relative;inset:auto;width:100%;height:min(54vh, calc(440 * var(--u)));aspect-ratio:auto}
+.alb .cav-card{left:50%;top:50%;width:60%;height:60%;margin-left:-30%;margin-top:-30%;
+  border-radius:calc(14 * var(--u));overflow:hidden;background:#0b0908}
+.alb .cav-card img{width:100%;height:100%;object-fit:contain}
+.albhead{margin-bottom:0}
+.albdeck{margin-top:calc(4 * var(--u))}
+.alb .cavdots{margin-top:calc(6 * var(--u))}

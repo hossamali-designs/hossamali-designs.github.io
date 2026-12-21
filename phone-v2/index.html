@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=43">
+<link rel="stylesheet" href="./style.css?v=44">
 </head>
 <body>
 <main class="stage">
@@ -290,7 +290,7 @@
     <span class="arc arc-tr" aria-hidden="true"></span>
     <span class="arc arc-bl" aria-hidden="true"></span>
     <div class="photo"><img src="/preview/p1/assets/PORTRAIT.webp" alt="Hossam Ali portrait"></div>
-    <p class="quote"><span class="qm">&ldquo;</span>Turning Ideas Into<br>Visual Impact.<span class="qm">&rdquo;</span><img class="qsw" src="/preview/p1/assets/swash-stroke.webp" alt=""></p>
+    <p class="quote"><span class="qm">&ldquo;</span>Turning Ideas Into<br>Visual Impact.<span class="qm">&rdquo;</span></p>
     <p class="label lab2"><span class="dash"></span>About me</p>
     <h2 class="h2 h2b">The person behind<br>the <span class="r">pixels</span></h2>
     <p class="body">I'm Hossam Ali, a Senior Graphic Designer and Visual Artist based in Alexandria, Egypt, with 6 years of experience creating visual content for brands across different industries.</p>
@@ -400,6 +400,10 @@
 </main>
 <script>
 (function(){
+  /* open at the hero: no restored scroll, no stray #contact fragment */
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  if(location.hash==='#contact'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  if(!location.hash){ window.scrollTo(0,0); window.addEventListener('load',function(){ window.scrollTo(0,0); }); }
   var u=function(){return window.innerWidth/390};
   /* ---- Cavilo 3D gallery ---- */
   var cav=document.getElementById('cav');
@@ -469,6 +473,22 @@
   });
   buildDots(); layout();
   window.addEventListener('resize',layout);
+  /* auto-exchange the deck after the visitor has touched it */
+  var autoT=null, interacted=false, cavInView=false, reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function autoStop(){ if(autoT){ clearTimeout(autoT); autoT=null; } }
+  function autoRun(delay){
+    autoStop();
+    if(!interacted||!cavInView||dragging||reduced.matches) return;
+    autoT=window.setTimeout(function(){ go(1); autoRun(3400); }, delay);
+  }
+  if(cav){
+    cav.addEventListener('pointerdown',function(){ autoStop(); },true);
+    cav.addEventListener('pointerup',function(){ interacted=true; autoRun(300); },true);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ cavInView=es[0].isIntersecting; if(cavInView){ autoRun(300); } else { autoStop(); } },{threshold:.25}).observe(cav);
+    } else { cavInView=true; }
+  }
+  dotsEl.addEventListener('click',function(){ interacted=true; autoRun(300); });
   /* ---- Selected Work touch motion ---- */
   [].forEach.call(document.querySelectorAll('.swcard'),function(card){
     var t=null;
@@ -522,51 +542,40 @@
     });
   }
 
-  /* ---------- hero avatar: default / curious / idea (original Drive assets) ---------- */
+  /* ---------- hero avatar: scroll = curious, tap = idea (his Drive assets) ---------- */
   var av=document.getElementById('av');
   if(av){
     var poses=[].slice.call(av.querySelectorAll('.pose')),
         mark=av.querySelector('.fxmark'),
         bulb=av.querySelector('.fxbulb'),
-        cycle=['curious','idea','smirk','wink'],
-        cur='default', ideaUntil=0, lastIdx=-2, raf=0;
+        cur='default', tapUntil=0, lastY=window.pageYOffset||0, idleT=0, raf=0;
     function set(p){
       if(p===cur) return;
       cur=p;
-      for(var i=0;i<poses.length;i++){
-        poses[i].classList.toggle('on', poses[i].getAttribute('data-pose')===p);
-      }
+      for(var i=0;i<poses.length;i++){ poses[i].classList.toggle('on', poses[i].getAttribute('data-pose')===p); }
       if(mark) mark.classList.toggle('on', p==='curious');
       if(bulb) bulb.classList.toggle('on', p==='idea');
     }
-    function heroProgress(){
-      var hero=document.querySelector('.hero')||av;
-      var y=window.pageYOffset||document.documentElement.scrollTop||0;
-      var top=hero.offsetTop||0;
-      var p=(y-top)/Math.max(1,hero.offsetHeight*0.55);
-      return Math.min(1,Math.max(0,p));
-    }
     function scrollPose(){
-      if(Date.now()<ideaUntil) return;
-      var p=heroProgress(), idx=-1;
-      if(p>0.12) idx=Math.min(cycle.length-1,Math.floor((p-0.12)/0.22));
-      if(idx!==lastIdx){ lastIdx=idx; set(idx<0?'default':cycle[idx]); }
+      if(Date.now()<tapUntil) return;
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      if(y>10 && y>lastY) set('curious');
+      else if(y<lastY) set('default');
+      lastY=y;
+      clearTimeout(idleT);
+      idleT=window.setTimeout(function(){ if(Date.now()>=tapUntil) set('default'); },340);
     }
-    function idea(){
-      ideaUntil=Date.now()+2500;
-      lastIdx=-2;
+    function tap(){
+      if(Date.now()<tapUntil) return;
+      tapUntil=Date.now()+2600;
       set('idea');
-      window.setTimeout(function(){ if(Date.now()>=ideaUntil) scrollPose(); },2550);
+      window.setTimeout(function(){
+        if(Date.now()<tapUntil) return;
+        set('default'); lastY=window.pageYOffset||0;
+      },2620);
     }
-    av.addEventListener('click',function(){
-      if(Date.now()<ideaUntil) return;
-      if(cur==='curious'){ idea(); return; }
-      lastIdx=-2;
-      set('curious');
-    });
-    av.addEventListener('keydown',function(e){
-      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); av.click(); }
-    });
+    av.addEventListener('click',tap);
+    av.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tap(); } });
     window.addEventListener('scroll',function(){
       if(raf) return;
       raf=window.requestAnimationFrame(function(){ raf=0; scrollPose(); });
@@ -611,6 +620,16 @@
     for(var d=0;d<dotsEl.children.length;d++){ dotsEl.children[d].className=(d===idx?'on':''); }
     if(countEl) countEl.textContent=(idx+1)+' / '+n;
   }
+  function fitCard(card,ar){
+    var W=stage.clientWidth||1, H=stage.clientHeight||1;
+    var w=W, h=w/ar;
+    if(h>H){ h=H; w=h*ar; }
+    card.style.width=Math.round(w)+'px';
+    card.style.height=Math.round(h)+'px';
+    card.style.marginLeft=(-Math.round(w)/2)+'px';
+    card.style.marginTop=(-Math.round(h)/2)+'px';
+  }
+  function fitAll(){ for(var i=0;i<cards.length;i++){ fitCard(cards[i], cards[i]._ar||1); } }
   function go(step){ if(!cards.length) return; idx=((idx+step)%cards.length+cards.length)%cards.length; layout(); }
 
   function open(name){
@@ -621,8 +640,17 @@
       var d=document.createElement('div');
       d.className='cav-card';
       var im=document.createElement('img');
-      im.src=list[i]; im.alt=name+' project image '+(i+1); im.loading='lazy'; im.decoding='async';
+      im.src=list[i]; im.alt=name+' project image '+(i+1); im.decoding='async';
       d.appendChild(im); stage.appendChild(d); cards.push(d);
+      (function(card,img){
+        card._ar=1; fitCard(card,1);
+        var done=function(){
+          var ar=(img.naturalWidth&&img.naturalHeight)?(img.naturalWidth/img.naturalHeight):1;
+          card._ar=ar; fitCard(card,ar);
+        };
+        if(img.complete&&img.naturalWidth){ done(); }
+        else { img.addEventListener('load',done); img.addEventListener('error',function(){ card._bad=true; }); }
+      })(d,im);
     }
     idx=0;
     nameEl.textContent=name;
@@ -644,6 +672,7 @@
   closeBtn.addEventListener('click',close);
   overlay.addEventListener('click',function(e){ if(e.target===overlay) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&overlay.classList.contains('on')) close(); });
+  window.addEventListener('resize',function(){ if(overlay.classList.contains('on')){ fitAll(); layout(); } });
   dotsEl.addEventListener('click',function(e){ var i=[].indexOf.call(dotsEl.children,e.target); if(i>=0){ idx=i; layout(); } });
 
   var deck=document.getElementById('albdeck');
@@ -760,6 +789,40 @@
   next.addEventListener('click',go);
   back.addEventListener('click',function(){ if(cur>1) show(cur-1); });
   show(1);
+})();
+</script>
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- brands: optical sizing so every logo carries the same visual weight ---- */
+  var logos=[].slice.call(document.querySelectorAll('.track img'));
+  function sizeLogo(im){
+    if(!im.naturalWidth||!im.naturalHeight) return;
+    var ar=im.naturalWidth/im.naturalHeight, f=1;
+    if(ar>=5) f=.86; else if(ar>=3.8) f=.92; else if(ar>=3) f=.97;
+    else if(ar<=1.4) f=1.12; else if(ar<=1.9) f=1.06;
+    im.style.height='calc('+(41*f).toFixed(2)+' * var(--u))';
+  }
+  logos.forEach(function(im){
+    if(im.complete&&im.naturalWidth){ sizeLogo(im); }
+    else { im.addEventListener('load',function(){ sizeLogo(im); }); }
+  });
+
+  /* ---- creative process: four cards light up in turn, avatar floats, bulb blinks ---- */
+  var steps=[].slice.call(document.querySelectorAll('#process .step'));
+  var proc=document.getElementById('process');
+  var si=0, ptimer=null, pvis=false;
+  function paint(){ for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('on', i===si); } }
+  function ptick(){ si=(si+1)%steps.length; paint(); }
+  function pstart(){ if(ptimer||!pvis||reduced.matches||!steps.length) return; ptimer=window.setInterval(ptick,500); }
+  function pstop(){ if(ptimer){ clearInterval(ptimer); ptimer=null; } }
+  if(proc&&steps.length){
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ pvis=es[0].isIntersecting; if(pvis) pstart(); else pstop(); },{threshold:.2}).observe(proc);
+    } else { pvis=true; pstart(); }
+    reduced.addEventListener? reduced.addEventListener('change',function(){ if(reduced.matches) pstop(); else pstart(); }) : null;
+  }
 })();
 </script>
 </body>
