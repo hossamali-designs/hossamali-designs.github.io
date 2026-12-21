@@ -908,3 +908,35 @@ html.albopen,html.albopen body{overflow:hidden}
 .albhead{padding-bottom:calc(2 * var(--u))}
 .albcount{margin-top:calc(8 * var(--u));font-size:clamp(10px, calc(9.6 * var(--u)), 11px);letter-spacing:calc(1.6 * var(--u))}
 .alb .cavdots{margin-top:calc(8 * var(--u))}
+
+
+/* ===== pass 9b: premium preloader ===== */
+html.preopen,html.preopen body{overflow:hidden}
+.pre{position:fixed;inset:0;z-index:300;background:#050403;display:flex;align-items:center;justify-content:center;
+  opacity:1;transition:opacity .55s ease;padding:0 calc(24 * var(--u))}
+.pre.done{opacity:0;pointer-events:none}
+.pre-in{width:100%;max-width:calc(320 * var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(18 * var(--u))}
+.pre-logo-wrap{position:relative;overflow:hidden;width:100%;display:flex;justify-content:center;
+  opacity:0;transform:scale(.94);animation:prelogo .8s cubic-bezier(.22,.61,.36,1) .05s forwards}
+.pre-logo{display:block;width:100%;height:auto}
+.pre-logo-wrap:after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-45%;
+  background:linear-gradient(100deg, rgba(242,31,47,0) 0%, rgba(242,31,47,.55) 45%, rgba(255,255,255,.35) 55%, rgba(242,31,47,0) 100%);
+  mix-blend-mode:screen;animation:presweep 2.6s ease-in-out 1s infinite}
+@keyframes prelogo{to{opacity:1;transform:scale(1)}}
+@keyframes presweep{0%{left:-45%}55%,100%{left:105%}}
+.pre-bar{position:relative;width:100%;height:2px;background:rgba(244,239,236,.10);border-radius:2px;overflow:hidden}
+.pre-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;
+  background:linear-gradient(90deg, rgba(242,31,47,.55), #f21f2f);
+  box-shadow:0 0 calc(10 * var(--u)) rgba(242,31,47,.75), 0 0 calc(22 * var(--u)) rgba(242,31,47,.35);
+  transition:width .45s ease}
+.pre-tag{margin:0;text-align:center;text-transform:uppercase;color:rgba(244,239,236,.62);
+  font-size:clamp(8.5px, calc(8.8 * var(--u)), 11px);letter-spacing:calc(2.4 * var(--u));line-height:1.6;
+  opacity:0;animation:pretag .7s ease .55s forwards}
+@keyframes pretag{to{opacity:1}}
+.pre.pre-rm .pre-logo-wrap{animation-duration:.2s}
+.pre.pre-rm .pre-logo-wrap:after{animation:none;opacity:0}
+.pre.pre-rm .pre-tag{animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){
+  .pre-logo-wrap:after{animation:none;opacity:0}
+  .pre-logo-wrap,.pre-tag{animation-duration:.2s}
+}
