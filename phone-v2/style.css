@@ -1040,3 +1040,8 @@ html{scrollbar-gutter:stable}
 /* ===== pass 10j: clean logo reveal — no haze box, exact black behind the artwork ===== */
 .pre{background:#000}
 .pre-logo{animation:none;filter:none}
+
+
+/* ===== pass 10k: header pinned to the viewport (fixed, not sticky) ===== */
+.site-head{position:fixed;top:0;left:0;right:0;z-index:60;background:#000}
+.stage{padding-top:calc(56 * var(--u))}
