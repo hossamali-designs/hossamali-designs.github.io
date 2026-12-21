@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=49">
+<link rel="stylesheet" href="./style.css?v=50">
 </head>
 <body>
 <main class="stage">
@@ -528,14 +528,12 @@
         var w=el.getBoundingClientRect().width;
         el.style.display='inline-block'; el.style.textAlign='left';
         if(w>0) el.style.minWidth=Math.ceil(w)+'px';
-        var t0=null, dur=950;
-        function tick(ts){
-          if(t0===null) t0=ts;
-          var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
-          el.textContent=Math.round(target*e)+suffix;
-          if(p<1) requestAnimationFrame(tick); else el.textContent=fin;
-        }
-        requestAnimationFrame(tick);
+        var t0=Date.now(), dur=950;
+        var iv=setInterval(function(){
+          var p=Math.min(1,(Date.now()-t0)/dur), e=1-Math.pow(1-p,3);
+          if(p<1){ el.textContent=Math.round(target*e)+suffix; }
+          else { clearInterval(iv); el.textContent=fin; }
+        },40);
       });
     }
     if(nums.length){

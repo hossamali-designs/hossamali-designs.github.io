@@ -756,7 +756,7 @@ html.albopen,html.albopen body{overflow:hidden}
 .opt.on .ck{display:flex}
 
 /* ================= pass 6: avatar mark, brands weight, process motion, album fit ================= */
-.avatar .fxmark{left:calc(-30 * var(--u));top:calc(-20 * var(--u));width:calc(84 * var(--u))}
+.avatar .fxmark{left:calc(26 * var(--u));top:calc(-56 * var(--u));width:calc(78 * var(--u))}
 
 /* brands: ~20% larger than 34u, wider gaps, tighter vertical rhythm */
 .track img{height:calc(41 * var(--u));max-width:calc(210 * var(--u));margin-right:calc(34 * var(--u))}
