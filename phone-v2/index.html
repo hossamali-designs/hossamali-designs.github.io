@@ -1,7 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="preopen">
 <head>
 <meta charset="utf-8">
+<style>/* the canvas is black before anything else loads */
+html,body{background:#000;margin:0}
+</style>
+<link rel="preload" as="image" href="/preview/p1/assets/CBMMQXMF.png" fetchpriority="high">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali | Senior Graphic Designer</title><meta name="description" content="Hossam Ali is a senior graphic designer and visual artist from Alexandria, Egypt. Advertising visuals, photo manipulation, branding and 3D for 50+ brands."><link rel="canonical" href="https://hossamali-designs.github.io/"><link rel="icon" type="image/png" href="/assets/U5WLFAR3.png"><link rel="apple-touch-icon" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Hossam Ali"><meta property="og:title" content="Hossam Ali | Senior Graphic Designer"><meta property="og:description" content="Advertising visuals, photo manipulation, branding and 3D for 50+ brands. See the work, download my CV, or start a project."><meta property="og:url" content="https://hossamali-designs.github.io/"><meta property="og:image" content="https://hossamali-designs.github.io/og-image.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hossam Ali, senior graphic designer, with his 3D character avatar"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hossam Ali | Senior Graphic Designer"><meta name="twitter:description" content="Advertising visuals, photo manipulation, branding and 3D for 50+ brands."><meta name="twitter:image" content="https://hossamali-designs.github.io/og-image.png?v=3">
@@ -15,6 +19,11 @@
      rendered). No CSS transitions, no timers, no randomness.
      ============================================================ */
   #pre { position:fixed; inset:0; background:#000; z-index:999999; overflow:hidden; }
+  /* nothing of the page paints until the film hands over */
+  html.preopen body > *:not(#pre){ visibility:hidden !important; }
+  /* the static lockup must never paint: the film draws its own first frame */
+  html.preopen #pre #stage{ opacity:0; }
+  html.preopen #pre.playing #stage{ opacity:1; }
   #stage { position:absolute; inset:0; }
 
   /* the final horizontal lockup: mark on the left, wordmark on the right.
@@ -324,16 +333,69 @@ window.renderAt=renderAt;
 window.__ready=true;
 
 </script>
+<script>
+/* ---- preloader: his approved animation, once per session ---- */
+  (function(){
+    var pre=document.getElementById('pre');
+    if(!pre) return;
+    var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+    function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('preopen'); if(!location.hash){ try{ window.scrollTo(0,0); }catch(e){} } }
+    /* TEMPORARY viewing setting: the animation plays on every load, refresh
+       included, so he can judge it. The once-per-session gate goes back in
+       before the site is shared. */
+    document.documentElement.classList.add('preopen');
+
+    var ready=false, finished=false, exitAt=null, t0=null, raf=null, ran=false;
+    function pageReady(){ ready=true; }
+    if(document.readyState==='complete'){ pageReady(); }
+    else { window.addEventListener('load', pageReady, {once:true}); }
+    /* never trap the page: whatever happens, the overlay leaves */
+    window.setTimeout(pageReady, 8000);
+
+    function close(){
+      if(finished) return; finished=true;
+      if(raf) cancelAnimationFrame(raf);
+      document.documentElement.classList.remove('preopen');
+      pre.classList.add('fadeout');
+      window.setTimeout(drop, 320);
+    }
+    function hold(){
+      /* reduced motion: no animation, just a quiet fade */
+      if(ready){ close(); } else { window.setTimeout(function(){ close(); }, 1200); }
+    }
+    if(RM.matches){ pre.classList.add('rm'); hold(); return; }
+    if(typeof window.renderAt!=='function'){ close(); return; }
+    try{ window.renderAt(0); pre.classList.add('playing'); }catch(e){}
+
+    var DUR=5700, HOLD=5000;
+    function frame(now){
+      if(t0===null) t0=now;
+      var el=now-t0;
+      try{
+        if(exitAt===null){
+          window.renderAt(Math.min(el,HOLD));
+          if(el>=HOLD) exitAt=now;
+        } else {
+          var e=HOLD+(now-exitAt);
+          window.renderAt(Math.min(e,DUR));
+          if(e>=DUR){ ran=true; close(); return; }
+        }
+      }catch(err){ close(); return; }
+      raf=requestAnimationFrame(frame);
+    }
+    raf=requestAnimationFrame(frame);
+  })();
+</script>
 <main class="stage">
 <header class="site-head">
-  <img class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+  <img decoding="async" fetchpriority="high" class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
   <div class="b2right"><a class="talkpill" href="#contact">Let's Talk <span class="arw2">&#8599;</span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navdrawer"><i></i><i></i><i></i></button></div>
 </header>
 
 <div class="navscrim" id="navscrim" aria-hidden="true"></div>
 <nav class="navdrawer" id="navdrawer" aria-label="Main navigation" aria-hidden="true">
   <div class="ndtop">
-    <img class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
+    <img decoding="async" fetchpriority="high" class="logo" src="/preview/p1/assets/CBMMQXMF.png" alt="Hossam Ali Designs">
     <button class="ndclose" id="ndclose" type="button" aria-label="Close menu"><span></span><span></span></button>
   </div>
   <ul class="ndlist">
@@ -359,7 +421,7 @@ window.__ready=true;
     <h1 class="headline">
       <span class="w">Got an idea?</span>
       <span class="r">Let's make it</span>
-      <span class="r">impossible to ignore.<img class="swash" src="/preview/p1/assets/swash-stroke.webp" alt=""></span>
+      <span class="r">impossible to ignore.<img decoding="async" class="swash" src="/preview/p1/assets/swash-stroke.webp" alt=""></span>
     </h1>
 
     <p class="sub">I create advertising visuals, photo manipulations and 3D compositions that help brands stand out.</p>
@@ -375,13 +437,13 @@ window.__ready=true;
     <div class="avatar" id="av" role="button" tabindex="0" aria-label="Hossam's 3D avatar. Tap to see another expression.">
       <span class="glow" aria-hidden="true"></span>
       <div class="stack">
-        <img class="fx fxmark" src="./assets/AV-mark.webp" alt="" aria-hidden="true">
-        <img class="fx fxbulb" src="./assets/AV-bulb.webp" alt="" aria-hidden="true">
-        <img class="pose on" data-pose="default" src="./assets/AV-def.webp" alt="Hossam's 3D avatar">
-        <img class="pose" data-pose="curious" src="./assets/AV-curious.webp" alt="" aria-hidden="true">
-        <img class="pose" data-pose="idea" src="./assets/AV-idea.webp" alt="" aria-hidden="true">
-        <img class="pose" data-pose="smirk" src="./assets/AV-smirk.webp" alt="" aria-hidden="true">
-        <img class="pose" data-pose="wink" src="./assets/AV-wink.webp" alt="" aria-hidden="true">
+        <img decoding="async" class="fx fxmark" src="./assets/AV-mark.webp" alt="" aria-hidden="true">
+        <img decoding="async" class="fx fxbulb" src="./assets/AV-bulb.webp" alt="" aria-hidden="true">
+        <img decoding="async" fetchpriority="high" class="pose on" data-pose="default" src="./assets/AV-def.webp" alt="Hossam's 3D avatar">
+        <img decoding="async" class="pose" data-pose="curious" src="./assets/AV-curious.webp" alt="" aria-hidden="true">
+        <img decoding="async" class="pose" data-pose="idea" src="./assets/AV-idea.webp" alt="" aria-hidden="true">
+        <img decoding="async" class="pose" data-pose="smirk" src="./assets/AV-smirk.webp" alt="" aria-hidden="true">
+        <img decoding="async" class="pose" data-pose="wink" src="./assets/AV-wink.webp" alt="" aria-hidden="true">
       </div>
     </div>
 
@@ -398,9 +460,9 @@ window.__ready=true;
       <p class="st-p">I've had the opportunity to collaborate with global and regional brands across different industries.</p>
     </div>
     <div class="rows" aria-label="Brands I have worked with">
-      <div class="row"><div class="track"><img src="/preview/p1/assets/brand-cavilo.png" alt="Cavilo" loading="lazy"><img src="/preview/p1/assets/brand-lux.png" alt="LUX" loading="lazy"><img src="/preview/p1/assets/brand-vaseline.png" alt="Vaseline" loading="lazy"><img src="/preview/p1/assets/brand-tresemme.png" alt="TRESemmé" loading="lazy"><img src="/preview/p1/assets/brand-camay.png" alt="Camay" loading="lazy"><img src="/preview/p1/assets/brand-unilever.png" alt="Unilever" loading="lazy"><img src="/preview/p1/assets/brand-cavilo.png" alt="Cavilo" loading="lazy"><img src="/preview/p1/assets/brand-lux.png" alt="LUX" loading="lazy"><img src="/preview/p1/assets/brand-vaseline.png" alt="Vaseline" loading="lazy"><img src="/preview/p1/assets/brand-tresemme.png" alt="TRESemmé" loading="lazy"><img src="/preview/p1/assets/brand-camay.png" alt="Camay" loading="lazy"><img src="/preview/p1/assets/brand-unilever.png" alt="Unilever" loading="lazy"></div></div>
-      <div class="row rev"><div class="track"><img src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"><img src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"></div></div>
-      <div class="row"><div class="track"><img src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"><img src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"></div></div>
+      <div class="row"><div class="track"><img decoding="async" src="/preview/p1/assets/brand-cavilo.png" alt="Cavilo" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-lux.png" alt="LUX" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-vaseline.png" alt="Vaseline" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-tresemme.png" alt="TRESemmé" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-camay.png" alt="Camay" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-unilever.png" alt="Unilever" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-cavilo.png" alt="Cavilo" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-lux.png" alt="LUX" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-vaseline.png" alt="Vaseline" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-tresemme.png" alt="TRESemmé" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-camay.png" alt="Camay" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-unilever.png" alt="Unilever" loading="lazy"></div></div>
+      <div class="row rev"><div class="track"><img decoding="async" src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-dove.png" alt="Dove" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-lipton.png" alt="Lipton" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-hardees.png" alt="Hardee's" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-wonder.png" alt="Wonder" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-knorr.png" alt="Knorr" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-dreem.png" alt="Dreem" loading="lazy"></div></div>
+      <div class="row"><div class="track"><img decoding="async" src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-axe.png" alt="AXE" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-clear.png" alt="Clear" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-glow.png" alt="Glow &amp; Lovely" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-shell.png" alt="Shell" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-msc.png" alt="MSC" loading="lazy"><img decoding="async" src="/preview/p1/assets/brand-rexona.png" alt="Rexona" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -412,17 +474,17 @@ window.__ready=true;
     
     <div class="cav" id="cav">
       <div class="cav-stage">
-        <div class="cav-card" data-cat="advertising"><img src="/preview/p1/assets/cav-shower.webp" alt="Cavilo Care shower gel campaign" loading="lazy"></div>
-        <div class="cav-card" data-cat="advertising"><img src="/preview/p1/assets/cav-facial.webp" alt="Cavilo Care facial campaign visual" loading="lazy"></div>
-        <div class="cav-card" data-cat="product"><img src="/preview/p1/assets/cav-pura1.webp" alt="Pura Dor body care campaign" loading="lazy"></div>
-        <div class="cav-card" data-cat="product"><img src="/preview/p1/assets/cav-pura2.webp" alt="Pura Dor Frangi campaign visual" loading="lazy"></div>
-        <div class="cav-card" data-cat="advertising"><img src="/preview/p1/assets/cav-sleek.jpg" alt="Sleek hair care campaign" loading="lazy"></div>
-        <div class="cav-card" data-cat="photo"><img src="/preview/p1/assets/cav-nature.webp" alt="Cavilo Care nature campaign visual" loading="lazy"></div>
-        <div class="cav-card" data-cat="photo"><img src="/preview/p1/assets/cav-radiance.webp" alt="Cavilo Care radiance campaign visual" loading="lazy"></div>
+        <div class="cav-card" data-cat="advertising"><img decoding="async" src="/preview/p1/assets/cav-shower.webp" alt="Cavilo Care shower gel campaign" loading="lazy"></div>
+        <div class="cav-card" data-cat="advertising"><img decoding="async" src="/preview/p1/assets/cav-facial.webp" alt="Cavilo Care facial campaign visual" loading="lazy"></div>
+        <div class="cav-card" data-cat="product"><img decoding="async" src="/preview/p1/assets/cav-pura1.webp" alt="Pura Dor body care campaign" loading="lazy"></div>
+        <div class="cav-card" data-cat="product"><img decoding="async" src="/preview/p1/assets/cav-pura2.webp" alt="Pura Dor Frangi campaign visual" loading="lazy"></div>
+        <div class="cav-card" data-cat="advertising"><img decoding="async" src="/preview/p1/assets/cav-sleek.jpg" alt="Sleek hair care campaign" loading="lazy"></div>
+        <div class="cav-card" data-cat="photo"><img decoding="async" src="/preview/p1/assets/cav-nature.webp" alt="Cavilo Care nature campaign visual" loading="lazy"></div>
+        <div class="cav-card" data-cat="photo"><img decoding="async" src="/preview/p1/assets/cav-radiance.webp" alt="Cavilo Care radiance campaign visual" loading="lazy"></div>
       </div>
     </div>
     <div class="cavdots" id="cavdots" role="tablist" aria-label="Cavilo gallery"></div>
-    <img class="cavlogo" src="/preview/p1/assets/cavlogo.png" alt="Cavilo">
+    <img decoding="async" class="cavlogo" src="/preview/p1/assets/cavlogo.png" alt="Cavilo">
     <p class="meta">Advertising Campaigns &middot; 3D &amp; CGI</p>
     <p class="desc">Skincare &amp; body care campaign</p>
     <a class="case" href="#album" data-brand="Cavilo">View Case Study <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M17 7H9m8 0v8"/></g></svg></a>
@@ -436,7 +498,7 @@ window.__ready=true;
     <div class="selintro"><span class="selbar" aria-hidden="true"></span><p>A curated selection of standout projects that showcase strategy, design, and visual storytelling.</p></div>
     <div class="swlist">
     <a class="swcard" href="#album" data-brand="Cavilo">
-      <img src="/assets/opt/cavilo-care-cover.webp" alt="Cavilo cover" loading="lazy">
+      <img decoding="async" src="/assets/opt/cavilo-care-cover.webp" alt="Cavilo cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Cavilo</span>
         <span class="swtag">Advertising Campaigns &middot; 3D &amp; CGI</span>
@@ -445,7 +507,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard" href="#album" data-brand="Pura Dor">
-      <img src="/assets/QUOQEJRZ.webp" alt="Pura Dor cover" loading="lazy">
+      <img decoding="async" src="/assets/QUOQEJRZ.webp" alt="Pura Dor cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Pura Dor</span>
         <span class="swtag">Advertising Campaigns &middot; Product Visuals</span>
@@ -454,7 +516,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard" href="#album" data-brand="Sleek">
-      <img src="/assets/FWLCRIG5.webp" alt="Sleek cover" loading="lazy">
+      <img decoding="async" src="/assets/FWLCRIG5.webp" alt="Sleek cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Sleek</span>
         <span class="swtag">Advertising Campaigns &middot; Product Visuals</span>
@@ -463,7 +525,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard" href="#album" data-brand="Care">
-      <img src="/assets/care-p10.webp" alt="Care cover" loading="lazy">
+      <img decoding="async" src="/assets/care-p10.webp" alt="Care cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Care</span>
         <span class="swtag">Advertising Campaigns &middot; Product Visuals</span>
@@ -472,7 +534,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard" href="#album" data-brand="Dreem">
-      <img src="/assets/dreem-post9.webp" alt="Dreem cover" loading="lazy">
+      <img decoding="async" src="/assets/dreem-post9.webp" alt="Dreem cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Dreem</span>
         <span class="swtag">Advertising Campaigns &middot; Photo Manipulation</span>
@@ -481,7 +543,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard" href="#album" data-brand="Wonder">
-      <img src="/assets/SXKWP5XY.webp" alt="Wonder cover" loading="lazy">
+      <img decoding="async" src="/assets/SXKWP5XY.webp" alt="Wonder cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Wonder</span>
         <span class="swtag">Advertising Campaigns &middot; 3D &amp; CGI</span>
@@ -490,7 +552,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard hidden" href="#album" data-brand="Ahlawy Dueto">
-      <img src="/assets/DVQFXLFL.jpg" alt="Ahlawy Dueto cover" loading="lazy">
+      <img decoding="async" src="/assets/DVQFXLFL.jpg" alt="Ahlawy Dueto cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Ahlawy Dueto</span>
         <span class="swtag">Product Visuals &middot; 3D &amp; CGI</span>
@@ -499,7 +561,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard hidden" href="#album" data-brand="Dreem Fit">
-      <img src="/assets/dreemfit-photo3.webp" alt="Dreem Fit cover" loading="lazy">
+      <img decoding="async" src="/assets/dreemfit-photo3.webp" alt="Dreem Fit cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Dreem Fit</span>
         <span class="swtag">Advertising Campaigns &middot; Photo Manipulation</span>
@@ -508,7 +570,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard hidden" href="#album" data-brand="Lipton Teas &amp; Infusions">
-      <img src="/assets/FSM37YFQ.jpg" alt="Lipton Teas &amp; Infusions cover" loading="lazy">
+      <img decoding="async" src="/assets/FSM37YFQ.jpg" alt="Lipton Teas &amp; Infusions cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Lipton Teas &amp; Infusions</span>
         <span class="swtag">Branding</span>
@@ -517,7 +579,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard hidden" href="#album" data-brand="Glow">
-      <img src="/assets/X5G2P5BN.webp" alt="Glow cover" loading="lazy">
+      <img decoding="async" src="/assets/X5G2P5BN.webp" alt="Glow cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Glow</span>
         <span class="swtag">Advertising Campaigns &middot; Product Visuals</span>
@@ -526,7 +588,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard hidden" href="#album" data-brand="Knorr, Ramadan Campaign">
-      <img src="/assets/Y7XVWHRA.webp" alt="Knorr, Ramadan Campaign cover" loading="lazy">
+      <img decoding="async" src="/assets/Y7XVWHRA.webp" alt="Knorr, Ramadan Campaign cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Knorr, Ramadan Campaign</span>
         <span class="swtag">Advertising Campaigns &middot; Photo Manipulation</span>
@@ -535,7 +597,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard hidden" href="#album" data-brand="Knorr, Packaging">
-      <img src="/assets/Y54WYZDO.webp" alt="Knorr, Packaging cover" loading="lazy">
+      <img decoding="async" src="/assets/Y54WYZDO.webp" alt="Knorr, Packaging cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Knorr, Packaging</span>
         <span class="swtag">Packaging &middot; Branding</span>
@@ -544,7 +606,7 @@ window.__ready=true;
       <span class="swarrow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></svg></span>
     </a>
     <a class="swcard hidden" href="#album" data-brand="Dove">
-      <img src="/assets/WZHATUUT.jpg" alt="Dove cover" loading="lazy">
+      <img decoding="async" src="/assets/WZHATUUT.jpg" alt="Dove cover" loading="lazy">
       <span class="swbody">
         <span class="swname">Dove</span>
         <span class="swtag">Advertising Campaigns</span>
@@ -565,19 +627,19 @@ window.__ready=true;
     <h2 class="h2 h2b">Skills &amp; <span class="r">Tools</span></h2>
     <p class="sub2">A blend of creative expertise and powerful tools to turn ideas into impactful visual experiences.</p>
     <div class="stats3">
-      <div class="sc"><span class="scico"><img class="ico" src="/preview/p1/assets/icons/fit-award.svg" alt=""></span><span class="num">6+</span><span class="lb">Years of experience</span></div>
-      <div class="sc"><span class="scico"><img class="ico" src="/preview/p1/assets/icons/fit-handshake.svg" alt=""></span><span class="num">50+</span><span class="lb">Brands collaborated</span></div>
-      <div class="sc"><span class="scico"><img class="ico" src="/preview/p1/assets/icons/fit-layers-3.svg" alt=""></span><span class="num">100+</span><span class="lb">Projects delivered</span></div>
+      <div class="sc"><span class="scico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-award.svg" alt=""></span><span class="num">6+</span><span class="lb">Years of experience</span></div>
+      <div class="sc"><span class="scico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-handshake.svg" alt=""></span><span class="num">50+</span><span class="lb">Brands collaborated</span></div>
+      <div class="sc"><span class="scico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-layers-3.svg" alt=""></span><span class="num">100+</span><span class="lb">Projects delivered</span></div>
     </div>
-    <p class="three60"><img class="i360" src="/preview/p1/assets/icons/fit-degree360.svg" alt="360"> visual execution, from concept to final artwork.</p>
+    <p class="three60"><img decoding="async" class="i360" src="/preview/p1/assets/icons/fit-degree360.svg" alt="360"> visual execution, from concept to final artwork.</p>
     <p class="label lab2 lab3"><span class="dash"></span>Core services</p>
-    <div class="svc"><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-megaphone.svg" alt=""></span><div class="stxt"><h5>Advertising Key Visuals &amp; Art Direction</h5><p>Campaign heroes built to stop the scroll, from concept to final artwork.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-box.svg" alt=""></span><div class="stxt"><h5>Packaging &amp; Product Visuals</h5><p>Packaging layout, 2D mockups and product renders ready for shelf and social.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-cube-3d.svg" alt=""></span><div class="stxt"><h5>3D Modeling &amp; CGI</h5><p>Product modeling, scene building and hybrid 3D workflows in Blender.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-images.svg" alt=""></span><div class="stxt"><h5>Photo Manipulation &amp; Compositing</h5><p>Photorealistic composites, seamless retouching, lighting and color grading.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img class="ico" src="/preview/p1/assets/icons/fit-pen-nib-2.svg" alt=""></span><div class="stxt"><h5>Brand Identity &amp; Campaign Design</h5><p>Visual systems, social media design and event branding that stay consistent.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div></div>
+    <div class="svc"><div class="srow"><span class="sico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-megaphone.svg" alt=""></span><div class="stxt"><h5>Advertising Key Visuals &amp; Art Direction</h5><p>Campaign heroes built to stop the scroll, from concept to final artwork.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-box.svg" alt=""></span><div class="stxt"><h5>Packaging &amp; Product Visuals</h5><p>Packaging layout, 2D mockups and product renders ready for shelf and social.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-cube-3d.svg" alt=""></span><div class="stxt"><h5>3D Modeling &amp; CGI</h5><p>Product modeling, scene building and hybrid 3D workflows in Blender.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-images.svg" alt=""></span><div class="stxt"><h5>Photo Manipulation &amp; Compositing</h5><p>Photorealistic composites, seamless retouching, lighting and color grading.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div><div class="srow"><span class="sico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/fit-pen-nib-2.svg" alt=""></span><div class="stxt"><h5>Brand Identity &amp; Campaign Design</h5><p>Visual systems, social media design and event branding that stay consistent.</p></div><span class="sarw"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></g></svg></span></div></div>
     <p class="label lab2 lab3"><span class="dash"></span>Tools &amp; workflow</p>
     <div class="tools">
-      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-ps.svg" alt="" aria-hidden="true">Adobe Photoshop</div>
-      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-ai.svg" alt="" aria-hidden="true">Adobe Illustrator</div>
-      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-blender.svg" alt="" aria-hidden="true">Blender</div>
-      <div class="tool"><img class="timg" src="/preview/p1/assets/icons/drive-ai-spark.svg" alt="" aria-hidden="true">AI-assisted workflows</div>
+      <div class="tool"><img decoding="async" class="timg" src="/preview/p1/assets/icons/drive-ps.svg" alt="" aria-hidden="true">Adobe Photoshop</div>
+      <div class="tool"><img decoding="async" class="timg" src="/preview/p1/assets/icons/drive-ai.svg" alt="" aria-hidden="true">Adobe Illustrator</div>
+      <div class="tool"><img decoding="async" class="timg" src="/preview/p1/assets/icons/drive-blender.svg" alt="" aria-hidden="true">Blender</div>
+      <div class="tool"><img decoding="async" class="timg" src="/preview/p1/assets/icons/drive-ai-spark.svg" alt="" aria-hidden="true">AI-assisted workflows</div>
     </div>
   </section>
 
@@ -588,16 +650,16 @@ window.__ready=true;
     <h1 class="h1p">From Brief <span class="r">to Brilliant.</span></h1>
     <div class="phead">
       <span class="pglow" aria-hidden="true"></span>
-      <img class="pface" src="/preview/p1/assets/AV-avatar-idea.webp" alt="Hossam's 3D avatar">
-      <img class="pbulb" src="/preview/p1/assets/AV-idea-lightbulb.webp" alt="">
+      <img decoding="async" class="pface" src="/preview/p1/assets/AV-avatar-idea.webp" alt="Hossam's 3D avatar">
+      <img decoding="async" class="pbulb" src="/preview/p1/assets/AV-idea-lightbulb.webp" alt="">
     </div>
-    <div class="steps"><div class="step on"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-search.svg" alt=""></span><div><h5><em>01</em> Discover</h5><p>Understanding the brand, audience, and project objectives.</p></div></div><div class="step"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-bulb.svg" alt=""></span><div><h5><em>02</em> Conceptualize</h5><p>Developing creative directions and visual concepts.</p></div></div><div class="step"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-pen-nib.svg" alt=""></span><div><h5><em>03</em> Create</h5><p>Designing, compositing, retouching, and refining the visuals.</p></div></div><div class="step"><span class="sico2"><img class="ico" src="/preview/p1/assets/icons/drive-layers.svg" alt=""></span><div><h5><em>04</em> Deliver</h5><p>Finalizing and preparing the artwork for its intended platforms.</p></div></div></div>
+    <div class="steps"><div class="step on"><span class="sico2"><img decoding="async" class="ico" src="/preview/p1/assets/icons/drive-search.svg" alt=""></span><div><h5><em>01</em> Discover</h5><p>Understanding the brand, audience, and project objectives.</p></div></div><div class="step"><span class="sico2"><img decoding="async" class="ico" src="/preview/p1/assets/icons/drive-bulb.svg" alt=""></span><div><h5><em>02</em> Conceptualize</h5><p>Developing creative directions and visual concepts.</p></div></div><div class="step"><span class="sico2"><img decoding="async" class="ico" src="/preview/p1/assets/icons/drive-pen-nib.svg" alt=""></span><div><h5><em>03</em> Create</h5><p>Designing, compositing, retouching, and refining the visuals.</p></div></div><div class="step"><span class="sico2"><img decoding="async" class="ico" src="/preview/p1/assets/icons/drive-layers.svg" alt=""></span><div><h5><em>04</em> Deliver</h5><p>Finalizing and preparing the artwork for its intended platforms.</p></div></div></div>
   </section>
 
 <section class="frame about" id="about">
     <span class="arc arc-tr" aria-hidden="true"></span>
     <span class="arc arc-bl" aria-hidden="true"></span>
-    <div class="photo"><img src="./assets/ABOUT-MYPIC.webp" alt="Hossam Ali portrait"></div>
+    <div class="photo"><img decoding="async" src="./assets/ABOUT-MYPIC.webp" alt="Hossam Ali portrait"></div>
     <p class="quote"><span class="qm">&ldquo;</span>Turning Ideas Into<br>Visual Impact.<span class="qm">&rdquo;</span></p>
     <p class="label lab2"><span class="dash"></span>About me</p>
     <h2 class="h2 h2b">The person behind<br>the <span class="r">pixels</span></h2>
@@ -634,9 +696,9 @@ window.__ready=true;
       </div>
     </div>
     <div class="feats">
-      <div class="feat"><img class="ico" src="/preview/p1/assets/icons/creative-direction.svg" alt=""><span>Creative<br>Direction</span></div>
-      <div class="feat"><img class="ico" src="/preview/p1/assets/icons/high-quality-visuals.svg" alt=""><span>High-Quality<br>Visuals</span></div>
-      <div class="feat"><img class="ico" src="/preview/p1/assets/icons/on-time-delivery.svg" alt=""><span>On-Time<br>Delivery</span></div>
+      <div class="feat"><img decoding="async" class="ico" src="/preview/p1/assets/icons/creative-direction.svg" alt=""><span>Creative<br>Direction</span></div>
+      <div class="feat"><img decoding="async" class="ico" src="/preview/p1/assets/icons/high-quality-visuals.svg" alt=""><span>High-Quality<br>Visuals</span></div>
+      <div class="feat"><img decoding="async" class="ico" src="/preview/p1/assets/icons/on-time-delivery.svg" alt=""><span>On-Time<br>Delivery</span></div>
     </div>
     <div class="wiz" id="wiz">
       <p class="step1" id="wstepno">Step 1 of 4</p>
@@ -650,7 +712,7 @@ window.__ready=true;
       <div class="wstep on" data-step="1">
         <h3>What do you need?</h3>
         <p class="wsub">Choose one or more to get started.</p>
-        <div class="opts" id="wopts"><div class="opt" data-v="Advertising Campaign"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/advertising-campaign.svg" alt=""></span><span>Advertising Campaign</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Product Visuals"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/product-visuals.svg" alt=""></span><span>Product Visuals</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Photo Manipulation"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/photo-manipulation.svg" alt=""></span><span>Photo Manipulation</span><span class="ck">&#10003;</span></div><div class="opt" data-v="3D & CGI"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/3d-cgi.svg" alt=""></span><span>3D &amp; CGI</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Branding"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/branding.svg" alt=""></span><span>Branding</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Something Else"><span class="oico"><img class="ico" src="/preview/p1/assets/icons/something-else.svg" alt=""></span><span>Something Else</span><span class="ck">&#10003;</span></div></div>
+        <div class="opts" id="wopts"><div class="opt" data-v="Advertising Campaign"><span class="oico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/advertising-campaign.svg" alt=""></span><span>Advertising Campaign</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Product Visuals"><span class="oico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/product-visuals.svg" alt=""></span><span>Product Visuals</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Photo Manipulation"><span class="oico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/photo-manipulation.svg" alt=""></span><span>Photo Manipulation</span><span class="ck">&#10003;</span></div><div class="opt" data-v="3D & CGI"><span class="oico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/3d-cgi.svg" alt=""></span><span>3D &amp; CGI</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Branding"><span class="oico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/branding.svg" alt=""></span><span>Branding</span><span class="ck">&#10003;</span></div><div class="opt" data-v="Something Else"><span class="oico"><img decoding="async" class="ico" src="/preview/p1/assets/icons/something-else.svg" alt=""></span><span>Something Else</span><span class="ck">&#10003;</span></div></div>
         <p class="werr" id="werr1" hidden>Pick at least one to continue.</p>
       </div>
 
@@ -683,12 +745,12 @@ window.__ready=true;
       <p class="wok" id="wok" hidden>WhatsApp is opening with your brief. <a id="wfallback" href="#" target="_blank" rel="noopener">Tap here if it did not.</a></p>
       <p class="note">Not sure? Let's talk directly.</p>
       <div class="socials">
-        <a class="soc" href="https://wa.me/201289656044?text=Hi%20Hossam%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener"><img class="ico" src="/preview/p1/assets/icons/whatsapp.svg" alt="">WhatsApp</a>
-        <a class="soc" href="https://www.behance.net/hoossamaly" target="_blank" rel="noopener"><img class="ico" src="/preview/p1/assets/icons/behance.svg" alt="">Behance</a>
-        <a class="soc" href="https://www.linkedin.com/in/hoossam-aly-514844204" target="_blank" rel="noopener"><img class="ico" src="/preview/p1/assets/icons/linkedin.svg" alt="">LinkedIn</a>
+        <a class="soc" href="https://wa.me/201289656044?text=Hi%20Hossam%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20project." target="_blank" rel="noopener"><img decoding="async" class="ico" src="/preview/p1/assets/icons/whatsapp.svg" alt="">WhatsApp</a>
+        <a class="soc" href="https://www.behance.net/hoossamaly" target="_blank" rel="noopener"><img decoding="async" class="ico" src="/preview/p1/assets/icons/behance.svg" alt="">Behance</a>
+        <a class="soc" href="https://www.linkedin.com/in/hoossam-aly-514844204" target="_blank" rel="noopener"><img decoding="async" class="ico" src="/preview/p1/assets/icons/linkedin.svg" alt="">LinkedIn</a>
       </div>
       <div class="socials">
-        <a class="soc" href="mailto:hoossamaly44@gmail.com"><img class="ico" src="/preview/p1/assets/icons/email.svg" alt="">Email</a>
+        <a class="soc" href="mailto:hoossamaly44@gmail.com"><img decoding="async" class="ico" src="/preview/p1/assets/icons/email.svg" alt="">Email</a>
         <a class="soc soc-red" href="/Hossam_Ali_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/></g></svg>Download CV</a>
       </div>
       <p class="mailto"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></g></svg> Email me at <u>hoossamaly44@gmail.com</u></p>
@@ -940,56 +1002,7 @@ window.__ready=true;
     document.addEventListener('visibilitychange',function(){ if(document.hidden) setActive(null); });
   })();
 
-  /* ---- preloader: his approved animation, once per session ---- */
-  (function(){
-    var pre=document.getElementById('pre');
-    if(!pre) return;
-    var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-    function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('preopen'); }
-    /* TEMPORARY viewing setting: the animation plays on every load, refresh
-       included, so he can judge it. The once-per-session gate goes back in
-       before the site is shared. */
-    document.documentElement.classList.add('preopen');
-
-    var ready=false, finished=false, exitAt=null, t0=null, raf=null, ran=false;
-    function pageReady(){ ready=true; }
-    if(document.readyState==='complete'){ pageReady(); }
-    else { window.addEventListener('load', pageReady, {once:true}); }
-    /* never trap the page: whatever happens, the overlay leaves */
-    window.setTimeout(pageReady, 8000);
-
-    function close(){
-      if(finished) return; finished=true;
-      if(raf) cancelAnimationFrame(raf);
-      document.documentElement.classList.remove('preopen');
-      pre.classList.add('fadeout');
-      window.setTimeout(drop, 320);
-    }
-    function hold(){
-      /* reduced motion: no animation, just a quiet fade */
-      if(ready){ close(); } else { window.setTimeout(function(){ close(); }, 1200); }
-    }
-    if(RM.matches){ pre.classList.add('rm'); hold(); return; }
-    if(typeof window.renderAt!=='function'){ close(); return; }
-
-    var DUR=5700, HOLD=5000;
-    function frame(now){
-      if(t0===null) t0=now;
-      var el=now-t0;
-      try{
-        if(exitAt===null){
-          window.renderAt(Math.min(el,HOLD));
-          if(el>=HOLD && ready) exitAt=now;
-        } else {
-          var e=HOLD+(now-exitAt);
-          window.renderAt(Math.min(e,DUR));
-          if(e>=DUR){ ran=true; close(); return; }
-        }
-      }catch(err){ close(); return; }
-      raf=requestAnimationFrame(frame);
-    }
-    raf=requestAnimationFrame(frame);
-  })();
+  /* preloader driver moved to the top of the body so the film starts at once */
 })();
 </script>
 
@@ -1255,7 +1268,7 @@ window.__ready=true;
   function val(id){ var e=document.getElementById(id); return e? e.value.trim() : ''; }
   function picked(sel){ return [].slice.call(document.querySelectorAll(sel+' .opt.on')).map(function(o){ return o.getAttribute('data-v'); }); }
 
-  function show(n){
+  function show(n,noScroll){
     cur=n;
     steps.forEach(function(s,i){ s.classList.toggle('on', i===n-1); });
     dots.forEach(function(d,i){ d.classList.toggle('on', i<=n-1); });
@@ -1263,7 +1276,7 @@ window.__ready=true;
     back.hidden = (n===1);
     label.textContent = (n===total) ? 'Send via WhatsApp' : 'Next Step';
     ok.hidden = true;
-    wiz.scrollIntoView({behavior:'smooth', block:'start'});
+    if(!noScroll) wiz.scrollIntoView({behavior:'smooth', block:'start'});
   }
 
   [].slice.call(document.querySelectorAll('#wopts .opt')).forEach(function(t){
@@ -1312,7 +1325,7 @@ window.__ready=true;
 
   next.addEventListener('click',go);
   back.addEventListener('click',function(){ if(cur>1) show(cur-1); });
-  show(1);
+  show(1,true);   /* first paint: never scroll the page away from the hero */
 })();
 </script>
 <script>
