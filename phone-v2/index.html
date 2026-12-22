@@ -219,12 +219,18 @@ let LEN=0, lens=[], cum=[], apex=[];
 /* the pen starts at the apex: the arc-length position of the topmost point of
    his own path, so the travel begins where his mark begins. */
 function apexLen(p,L){
-  let best=1e9, at=0;
-  for(let i=0;i<=1500;i++){
-    const s=L*i/1500, pt=p.getPointAtLength(s);
-    if(pt.y<best){ best=pt.y; at=s; }
+  /* coarse-to-fine: the same topmost point of the contour as the old 1,501-sample
+     scan, at L/8192 resolution, in about 68 getPointAtLength calls instead of 1,501.
+     The scan ran inline during parse and was the longest task on the page. */
+  let lo=0, hi=L, step=L/16, bestS=0, bestY=1e9;
+  for(let pass=0;pass<4;pass++){
+    for(let s=lo;s<=hi+1e-6;s+=step){
+      const y=p.getPointAtLength(s).y;
+      if(y<bestY){ bestY=y; bestS=s; }
+    }
+    lo=Math.max(0,bestS-step); hi=Math.min(L,bestS+step); step=step/8;
   }
-  return at;
+  return bestS;
 }
 /* one consistent 1.5px stroke at the intro size, in his path units */
 function sizeStroke(){
@@ -417,18 +423,7 @@ window.__ready=true;
       }catch(err){ close(); return; }
       raf=requestAnimationFrame(frame);
     }
-    /* the film waits until the main thread can actually animate it: the page's
-       own first layout otherwise lands on top of the stroke and freezes it.
-       On a fast device the first check passes and the film starts at once. */
-    var gateT0=performance.now(), free=0;
-    (function gate(){
-      var a=performance.now();
-      setTimeout(function(){
-        if(performance.now()-a<70) free++; else free=0;
-        if(free>=2 || performance.now()-gateT0>4000) start();
-        else setTimeout(gate,60);
-      },50);
-    })();
+    start();
   })();
 </script>
 <main class="stage">
