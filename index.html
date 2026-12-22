@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><script>(function(){function m(){if(window.innerWidth<900){location.replace('./m/');return true;}return false;}if(!m()){document.addEventListener('DOMContentLoaded',m,{once:true});window.addEventListener('load',m,{once:true});}})();</script>
+<!doctype html><html lang="en" class="preopen preboot"><head><script>(function(){function m(){if(window.innerWidth<900){location.replace('./m/');return true;}return false;}if(!m()){document.addEventListener('DOMContentLoaded',m,{once:true});window.addEventListener('load',m,{once:true});}})();</script>
 <base href="./">
 <script>(function(){document.addEventListener("click",function(e){var t=e.target;while(t&&t.tagName!=="A")t=t.parentElement;if(!t)return;var h=t.getAttribute("href")||"";if(h.charAt(0)!=="#")return;var id=h.slice(1);var el=id?document.getElementById(id):null;if(!el)return;e.preventDefault();el.scrollIntoView();if(history.replaceState)history.replaceState(null,"",h);},true);})();</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Hossam Ali | Senior Graphic Designer</title><meta name="description" content="Hossam Ali is a senior graphic designer and visual artist from Alexandria, Egypt. Advertising visuals, photo manipulation, branding and 3D for 50+ brands."><link rel="canonical" href="https://hossamali-designs.github.io/"><link rel="icon" type="image/png" href="./assets/U5WLFAR3.png"><link rel="apple-touch-icon" href="./favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Hossam Ali"><meta property="og:title" content="Hossam Ali | Senior Graphic Designer"><meta property="og:description" content="Advertising visuals, photo manipulation, branding and 3D for 50+ brands. See the work, download my CV, or start a project."><meta property="og:url" content="https://hossamali-designs.github.io/"><meta property="og:image" content="https://hossamali-designs.github.io/og-image.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hossam Ali, senior graphic designer, with his 3D character avatar"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hossam Ali | Senior Graphic Designer"><meta name="twitter:description" content="Advertising visuals, photo manipulation, branding and 3D for 50+ brands."><meta name="twitter:image" content="https://hossamali-designs.github.io/og-image.png?v=3"><link rel="preload" as="image" href="./assets/opt/hero-sky-4k.webp?v=4bd72f21" fetchpriority="high"><link rel="preload" as="image" href="./assets/X2GIRPXV.webp" fetchpriority="high"><link rel="stylesheet" href="./main.css?v=93825730"><link rel="stylesheet" href="./main-2.css?v=c0d2ed2a"><link rel="stylesheet" href="./main-3.css?v=ec463650"><link rel="stylesheet" href="./main-phone-39.css?v=b3de2cf2" media="(max-width:899px)"><link rel="stylesheet" href="./polish.css?v=p37"><style id="hap-css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Hossam Ali | Senior Graphic Designer</title><meta name="description" content="Hossam Ali is a senior graphic designer and visual artist from Alexandria, Egypt. Advertising visuals, photo manipulation, branding and 3D for 50+ brands."><link rel="canonical" href="https://hossamali-designs.github.io/"><link rel="icon" type="image/png" href="./assets/U5WLFAR3.png"><link rel="apple-touch-icon" href="./favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Hossam Ali"><meta property="og:title" content="Hossam Ali | Senior Graphic Designer"><meta property="og:description" content="Advertising visuals, photo manipulation, branding and 3D for 50+ brands. See the work, download my CV, or start a project."><meta property="og:url" content="https://hossamali-designs.github.io/"><meta property="og:image" content="https://hossamali-designs.github.io/og-image.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hossam Ali, senior graphic designer, with his 3D character avatar"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hossam Ali | Senior Graphic Designer"><meta name="twitter:description" content="Advertising visuals, photo manipulation, branding and 3D for 50+ brands."><meta name="twitter:image" content="https://hossamali-designs.github.io/og-image.png?v=3"><link rel="preload" as="image" href="./assets/opt/hero-sky-4k.webp?v=4bd72f21" fetchpriority="high"><link rel="preload" as="image" href="./assets/X2GIRPXV.webp" fetchpriority="high"><link rel="stylesheet" href="./main.css?v=93825730"><link rel="stylesheet" href="./main-2.css?v=c0d2ed2a"><link rel="stylesheet" href="./main-3.css?v=ec463650"><link rel="stylesheet" href="./main-phone-39.css?v=b3de2cf2" media="(max-width:899px)"><link rel="stylesheet" href="./polish.css?v=p50"><style id="hap-css">
 
   /* ============================================================
      HOSSAM ALI DESIGNS — full screen preloader
@@ -10,6 +10,11 @@
      rendered). No CSS transitions, no timers, no randomness.
      ============================================================ */
   #pre { position:fixed; inset:0; background:#000; z-index:999999; overflow:hidden; }
+  /* nothing of the page paints until the film draws its first frame */
+  html.preboot body > *:not(#pre){ visibility:hidden !important; }
+  /* the static lockup must never paint: the film draws its own first frame */
+  html.preopen #pre #stage{ opacity:0; }
+  html.preopen #pre.playing #stage{ opacity:1; }
   #stage { position:absolute; inset:0; }
 
   /* the final horizontal lockup: mark on the left, wordmark on the right.
@@ -237,6 +242,32 @@ const NAT={left:markWrap.offsetLeft, top:markWrap.offsetTop};
 const MW=markWrap.offsetWidth, MH=markWrap.offsetHeight;
 sizeStroke();
 
+
+/* ---- per-frame work is cached: no layout reads and no DOM lookups inside the loop ---- */
+const EL={
+  markBase:document.getElementById('markBase'),
+  markFill:document.getElementById('markFill'),
+  markWhite:document.getElementById('markWhite'),
+  sweep:document.getElementById('markSweep'),
+  pre:document.getElementById('pre'),
+  wipe:{}, ghost:{}
+};
+['line1','line2'].forEach(function(k){
+  const w=document.getElementById(k+'Wrap');
+  EL.wipe[k]=w.querySelector('.wipeFill');
+  EL.ghost[k]=w.querySelector('.abs[id$="Ghost"]');
+});
+const EXT=[].slice.call(ext.children);
+let lastShown=1, _geo=null;
+function GEO(){
+  if(!_geo){
+    const sr=stage.getBoundingClientRect();
+    _geo={vw:sr.width, vh:sr.height, lr:lockup.getBoundingClientRect(), base:markWrap.offsetWidth};
+  }
+  return _geo;
+}
+window.addEventListener('resize', function(){ _geo=null; });
+
 /* ---------- the one function that draws a frame ---------- */
 function renderAt(ms){
   const t=ms/1000;
@@ -257,14 +288,14 @@ function renderAt(ms){
 
   /* --- fill: dark grey slab, then the brightening sweep --- */
   const baseP=norm(t,CFG.fill.start,CFG.fill.end);
-  document.getElementById('markBase').style.opacity=baseP;
-  document.getElementById('markFill').style.opacity=1;
+  EL.markBase.style.opacity=baseP;
+  EL.markFill.style.opacity=1;
   const sweepP=norm(t,CFG.sweep.start,CFG.sweep.end);
-  const sweep=document.getElementById('markSweep');
+  const sweep=EL.sweep;
   sweep.style.opacity=sweepP>0?1:0;
   sweep.style.maskPosition='50% '+lerp(-12,112,easeInOut(sweepP))+'%';
   sweep.style.webkitMaskPosition='50% '+lerp(-12,112,easeInOut(sweepP))+'%';
-  document.getElementById('markWhite').style.opacity=norm(t,CFG.sweep.start+0.30,CFG.sweep.end);
+  EL.markWhite.style.opacity=norm(t,CFG.sweep.start+0.30,CFG.sweep.end);
 
   /* --- pulses and extrusion --- */
   const scale=track(CFG.pulse,t);
@@ -274,20 +305,20 @@ function renderAt(ms){
   const s=bezier(...CFG.slide.bezier)(norm(t,CFG.slide.start,CFG.slide.end));
   const intro=lerp(CFG.introScale,1,easeInOut(norm(t,CFG.slide.start,CFG.slide.shrinkTo)));
   const shown=scale*intro;
-  const maxPx=CFG.slab.depthPct*markWrap.getBoundingClientRect().width/Math.max(shown,0.001);
+  const maxPx=CFG.slab.depthPct*(GEO().base*lastShown)/Math.max(shown,0.001);
   const dx=Math.cos(rad)*maxPx*depth, dy=Math.sin(rad)*maxPx*depth;
-  [...ext.children].forEach(el=>{
+  EXT.forEach(el=>{
     const k=parseFloat(el.dataset.k)+1;      // 1..layers, back to front
     const f=k/CFG.slab.layers;
     el.style.transform=`translate(${dx*f}px,${dy*f}px)`;
     el.style.opacity=depth>0.001?1:0;
   });
-  markWrap.style.transform=`scale(${shown})`;
+  markWrap.style.transform=`scale(${shown})`; lastShown=shown;
   rimG.style.opacity=depth>0.02?0.95:0;
 
   /* --- slide the mark into the lockup --- */
-  const vw=stage.getBoundingClientRect().width, vh=stage.getBoundingClientRect().height;
-  const lr=lockup.getBoundingClientRect();
+  const vw=GEO().vw, vh=GEO().vh;
+  const lr=GEO().lr;
   /* his mark's own slot inside the lockup, and the same slot lifted to the
      centre of the screen while the mark is alone */
   const startX=vw/2-lr.left-NAT.left-MW/2, startY=vh/2-lr.top-NAT.top-MH/2;
@@ -299,25 +330,80 @@ function renderAt(ms){
    ['line2',document.getElementById('line2Wrap')]].forEach(([key,wrap])=>{
     const c=CFG[key];
     const p=norm(t,c.start,c.end);
-    const fill=wrap.querySelector('.wipeFill');
+    const fill=EL.wipe[key];
     const edge=lerp(-c.feather*100, 100+c.feather*100, easeInOut(p));
     const g=`linear-gradient(90deg,#000 ${edge-100*c.feather}%,#000 ${edge}%,rgba(0,0,0,0) ${edge+100*c.feather}%,rgba(0,0,0,0) 100%)`;
     fill.style.maskImage=g; fill.style.webkitMaskImage=g;
     /* the grey backing layer is revealed by the same wipe, never ahead of it,
        so the wordmark cannot pop in complete before the wipe reaches it */
-    const ghost=wrap.querySelector('.abs[id$="Ghost"]');
+    const ghost=EL.ghost[key];
     if(ghost){ ghost.style.maskImage=g; ghost.style.webkitMaskImage=g; }
     wrap.style.opacity=p>0?1:0;
   });
 
   /* --- exit: the black layer slides up --- */
   const e=bezier(...CFG.exit.bezier)(norm(t,CFG.exit.start,CFG.exit.end));
-  document.getElementById('pre').style.transform=`translateY(${-100*e}%)`;
+  EL.pre.style.transform=`translateY(${-100*e}%)`;
 }
 
 window.renderAt=renderAt;
 window.__ready=true;
 
+</script>
+<script>
+(function(){
+  var pre=document.getElementById('pre');
+  if(!pre) return;
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('hapopen'); document.documentElement.classList.remove('preopen'); document.documentElement.classList.remove('preboot'); }
+  document.documentElement.classList.add('hapopen');
+  var ready=false, finished=false, exitAt=null, t0=null, raf=null;
+  function pageReady(){ ready=true; }
+  if(document.readyState==='complete'){ pageReady(); } else { window.addEventListener('load', pageReady, {once:true}); }
+  window.setTimeout(pageReady, 8000);
+  function close(){
+    if(finished) return; finished=true;
+    if(raf) cancelAnimationFrame(raf);
+    document.documentElement.classList.remove('hapopen');
+    pre.classList.add('fadeout');
+    window.setTimeout(drop, 320);
+  }
+  if(RM.matches){ pre.classList.add('rm'); if(ready){ close(); } else { window.setTimeout(close, 1200); } return; }
+  if(typeof window.renderAt!=='function'){ close(); return; }
+  var DUR=5700, HOLD=5000, started=false;
+  function start(){
+    if(started) return; started=true;
+    try{ window.renderAt(0); pre.classList.add('playing'); document.documentElement.classList.remove('preboot'); }catch(e){}
+    raf=requestAnimationFrame(frame);
+  }
+  function frame(now){
+    if(t0===null) t0=now;
+    var el=now-t0;
+    try{
+      if(exitAt===null){
+        window.renderAt(Math.min(el,HOLD));
+        if(el>=HOLD && ready) exitAt=now;
+      } else {
+        var e=HOLD+(now-exitAt);
+        window.renderAt(Math.min(e,DUR));
+        if(e>=DUR){ close(); return; }
+      }
+    }catch(err){ close(); return; }
+    raf=requestAnimationFrame(frame);
+  }
+  /* the film waits until the main thread can actually animate it: the page's
+     own first layout otherwise lands on top of the stroke and freezes it.
+     On a fast device the first check passes and the film starts at once. */
+  var gateT0=performance.now(), free=0;
+  (function gate(){
+    var a=performance.now();
+    setTimeout(function(){
+      if(performance.now()-a<70) free++; else free=0;
+      if(free>=2 || performance.now()-gateT0>4000) start();
+      else setTimeout(gate,60);
+    },50);
+  })();
+})();
 </script>
 <div id="root"></div><script>/* Below-the-fold images load lazily; images already in view still load at once.
    An image the page creates off-document (new Image(), the avatar's decode gate) must stay eager:
@@ -334,7 +420,7 @@ window.__ready=true;
     try { if (!this.__pfEager) { this.loading = "lazy"; this.decoding = "async"; } } catch (e) {}
     d.set.call(this, v);
   }});
-})();</script><script src="./main.js?v=6daf869f"></script><script data-goatcounter="https://hossamali.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>  <script src="./nav.js?v=p37" defer></script><script src="./main-3.js?v=p37" defer></script><script src="./polish.js?v=p37" defer></script>
+})();</script><script src="./main.js?v=6daf869f"></script><script data-goatcounter="https://hossamali.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>  <script src="./nav.js?v=p50" defer></script><script src="./main-3.js?v=p50" defer></script><script src="./polish.js?v=p50" defer></script>
 
 
 <script>
@@ -440,45 +526,6 @@ window.__ready=true;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
   else watch();
-})();
-</script>
-<script>
-(function(){
-  var pre=document.getElementById('pre');
-  if(!pre) return;
-  var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('hapopen'); }
-  document.documentElement.classList.add('hapopen');
-  var ready=false, finished=false, exitAt=null, t0=null, raf=null;
-  function pageReady(){ ready=true; }
-  if(document.readyState==='complete'){ pageReady(); } else { window.addEventListener('load', pageReady, {once:true}); }
-  window.setTimeout(pageReady, 8000);
-  function close(){
-    if(finished) return; finished=true;
-    if(raf) cancelAnimationFrame(raf);
-    document.documentElement.classList.remove('hapopen');
-    pre.classList.add('fadeout');
-    window.setTimeout(drop, 320);
-  }
-  if(RM.matches){ pre.classList.add('rm'); if(ready){ close(); } else { window.setTimeout(close, 1200); } return; }
-  if(typeof window.renderAt!=='function'){ close(); return; }
-  var DUR=5700, HOLD=5000;
-  function frame(now){
-    if(t0===null) t0=now;
-    var el=now-t0;
-    try{
-      if(exitAt===null){
-        window.renderAt(Math.min(el,HOLD));
-        if(el>=HOLD && ready) exitAt=now;
-      } else {
-        var e=HOLD+(now-exitAt);
-        window.renderAt(Math.min(e,DUR));
-        if(e>=DUR){ close(); return; }
-      }
-    }catch(err){ close(); return; }
-    raf=requestAnimationFrame(frame);
-  }
-  raf=requestAnimationFrame(frame);
 })();
 </script>
 </body></html>

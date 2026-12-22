@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="preopen">
+<html lang="en" class="preopen preboot">
 <head>
 <meta charset="utf-8">
 <style>/* the canvas is black before anything else loads */
@@ -20,7 +20,8 @@ html,body{background:#000;margin:0}
      ============================================================ */
   #pre { position:fixed; inset:0; background:#000; z-index:999999; overflow:hidden; }
   /* nothing of the page paints until the film hands over */
-  html.preopen body > *:not(#pre){ visibility:hidden !important; }
+  /* hidden only until the film draws its first frame, then the real page renders under the overlay */
+  html.preboot body > *:not(#pre){ visibility:hidden !important; }
   /* the static lockup must never paint: the film draws its own first frame */
   html.preopen #pre #stage{ opacity:0; }
   html.preopen #pre.playing #stage{ opacity:1; }
@@ -251,6 +252,32 @@ const NAT={left:markWrap.offsetLeft, top:markWrap.offsetTop};
 const MW=markWrap.offsetWidth, MH=markWrap.offsetHeight;
 sizeStroke();
 
+
+/* ---- per-frame work is cached: no layout reads and no DOM lookups inside the loop ---- */
+const EL={
+  markBase:document.getElementById('markBase'),
+  markFill:document.getElementById('markFill'),
+  markWhite:document.getElementById('markWhite'),
+  sweep:document.getElementById('markSweep'),
+  pre:document.getElementById('pre'),
+  wipe:{}, ghost:{}
+};
+['line1','line2'].forEach(function(k){
+  const w=document.getElementById(k+'Wrap');
+  EL.wipe[k]=w.querySelector('.wipeFill');
+  EL.ghost[k]=w.querySelector('.abs[id$="Ghost"]');
+});
+const EXT=[].slice.call(ext.children);
+let lastShown=1, _geo=null;
+function GEO(){
+  if(!_geo){
+    const sr=stage.getBoundingClientRect();
+    _geo={vw:sr.width, vh:sr.height, lr:lockup.getBoundingClientRect(), base:markWrap.offsetWidth};
+  }
+  return _geo;
+}
+window.addEventListener('resize', function(){ _geo=null; });
+
 /* ---------- the one function that draws a frame ---------- */
 function renderAt(ms){
   const t=ms/1000;
@@ -271,14 +298,14 @@ function renderAt(ms){
 
   /* --- fill: dark grey slab, then the brightening sweep --- */
   const baseP=norm(t,CFG.fill.start,CFG.fill.end);
-  document.getElementById('markBase').style.opacity=baseP;
-  document.getElementById('markFill').style.opacity=1;
+  EL.markBase.style.opacity=baseP;
+  EL.markFill.style.opacity=1;
   const sweepP=norm(t,CFG.sweep.start,CFG.sweep.end);
-  const sweep=document.getElementById('markSweep');
+  const sweep=EL.sweep;
   sweep.style.opacity=sweepP>0?1:0;
   sweep.style.maskPosition='50% '+lerp(-12,112,easeInOut(sweepP))+'%';
   sweep.style.webkitMaskPosition='50% '+lerp(-12,112,easeInOut(sweepP))+'%';
-  document.getElementById('markWhite').style.opacity=norm(t,CFG.sweep.start+0.30,CFG.sweep.end);
+  EL.markWhite.style.opacity=norm(t,CFG.sweep.start+0.30,CFG.sweep.end);
 
   /* --- pulses and extrusion --- */
   const scale=track(CFG.pulse,t);
@@ -288,20 +315,20 @@ function renderAt(ms){
   const s=bezier(...CFG.slide.bezier)(norm(t,CFG.slide.start,CFG.slide.end));
   const intro=lerp(CFG.introScale,1,easeInOut(norm(t,CFG.slide.start,CFG.slide.shrinkTo)));
   const shown=scale*intro;
-  const maxPx=CFG.slab.depthPct*markWrap.getBoundingClientRect().width/Math.max(shown,0.001);
+  const maxPx=CFG.slab.depthPct*(GEO().base*lastShown)/Math.max(shown,0.001);
   const dx=Math.cos(rad)*maxPx*depth, dy=Math.sin(rad)*maxPx*depth;
-  [...ext.children].forEach(el=>{
+  EXT.forEach(el=>{
     const k=parseFloat(el.dataset.k)+1;      // 1..layers, back to front
     const f=k/CFG.slab.layers;
     el.style.transform=`translate(${dx*f}px,${dy*f}px)`;
     el.style.opacity=depth>0.001?1:0;
   });
-  markWrap.style.transform=`scale(${shown})`;
+  markWrap.style.transform=`scale(${shown})`; lastShown=shown;
   rimG.style.opacity=depth>0.02?0.95:0;
 
   /* --- slide the mark into the lockup --- */
-  const vw=stage.getBoundingClientRect().width, vh=stage.getBoundingClientRect().height;
-  const lr=lockup.getBoundingClientRect();
+  const vw=GEO().vw, vh=GEO().vh;
+  const lr=GEO().lr;
   /* his mark's own slot inside the lockup, and the same slot lifted to the
      centre of the screen while the mark is alone */
   const startX=vw/2-lr.left-NAT.left-MW/2, startY=vh/2-lr.top-NAT.top-MH/2;
@@ -313,20 +340,20 @@ function renderAt(ms){
    ['line2',document.getElementById('line2Wrap')]].forEach(([key,wrap])=>{
     const c=CFG[key];
     const p=norm(t,c.start,c.end);
-    const fill=wrap.querySelector('.wipeFill');
+    const fill=EL.wipe[key];
     const edge=lerp(-c.feather*100, 100+c.feather*100, easeInOut(p));
     const g=`linear-gradient(90deg,#000 ${edge-100*c.feather}%,#000 ${edge}%,rgba(0,0,0,0) ${edge+100*c.feather}%,rgba(0,0,0,0) 100%)`;
     fill.style.maskImage=g; fill.style.webkitMaskImage=g;
     /* the grey backing layer is revealed by the same wipe, never ahead of it,
        so the wordmark cannot pop in complete before the wipe reaches it */
-    const ghost=wrap.querySelector('.abs[id$="Ghost"]');
+    const ghost=EL.ghost[key];
     if(ghost){ ghost.style.maskImage=g; ghost.style.webkitMaskImage=g; }
     wrap.style.opacity=p>0?1:0;
   });
 
   /* --- exit: the black layer slides up --- */
   const e=bezier(...CFG.exit.bezier)(norm(t,CFG.exit.start,CFG.exit.end));
-  document.getElementById('pre').style.transform=`translateY(${-100*e}%)`;
+  EL.pre.style.transform=`translateY(${-100*e}%)`;
 }
 
 window.renderAt=renderAt;
@@ -339,7 +366,7 @@ window.__ready=true;
     var pre=document.getElementById('pre');
     if(!pre) return;
     var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-    function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('preopen'); if(!location.hash){ try{ window.scrollTo(0,0); }catch(e){} } }
+    function drop(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); document.documentElement.classList.remove('preopen'); document.documentElement.classList.remove('preboot'); if(!location.hash){ try{ window.scrollTo(0,0); }catch(e){} } }
     /* TEMPORARY viewing setting: the animation plays on every load, refresh
        included, so he can judge it. The once-per-session gate goes back in
        before the site is shared. */
@@ -365,9 +392,14 @@ window.__ready=true;
     }
     if(RM.matches){ pre.classList.add('rm'); hold(); return; }
     if(typeof window.renderAt!=='function'){ close(); return; }
-    try{ window.renderAt(0); pre.classList.add('playing'); }catch(e){}
-    /* decode the header logo while the film plays, so it is painted the instant the page appears */
-    try{ [].forEach.call(document.querySelectorAll('img.logo'), function(i){ if(i.decode) i.decode(); }); }catch(e){}
+    var started=false;
+    function start(){
+      if(started) return; started=true;
+      try{ window.renderAt(0); pre.classList.add('playing'); document.documentElement.classList.remove('preboot'); }catch(e){}
+      /* decode the header logo while the film plays, so it is painted the instant the page appears */
+      try{ [].forEach.call(document.querySelectorAll('img.logo'), function(i){ if(i.decode) i.decode(); }); }catch(e){}
+      raf=requestAnimationFrame(frame);
+    }
 
     var DUR=5700, HOLD=5000;
     function frame(now){
@@ -385,7 +417,18 @@ window.__ready=true;
       }catch(err){ close(); return; }
       raf=requestAnimationFrame(frame);
     }
-    raf=requestAnimationFrame(frame);
+    /* the film waits until the main thread can actually animate it: the page's
+       own first layout otherwise lands on top of the stroke and freezes it.
+       On a fast device the first check passes and the film starts at once. */
+    var gateT0=performance.now(), free=0;
+    (function gate(){
+      var a=performance.now();
+      setTimeout(function(){
+        if(performance.now()-a<70) free++; else free=0;
+        if(free>=2 || performance.now()-gateT0>4000) start();
+        else setTimeout(gate,60);
+      },50);
+    })();
   })();
 </script>
 <main class="stage">
