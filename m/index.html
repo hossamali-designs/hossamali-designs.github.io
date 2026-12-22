@@ -366,6 +366,8 @@ window.__ready=true;
     if(RM.matches){ pre.classList.add('rm'); hold(); return; }
     if(typeof window.renderAt!=='function'){ close(); return; }
     try{ window.renderAt(0); pre.classList.add('playing'); }catch(e){}
+    /* decode the header logo while the film plays, so it is painted the instant the page appears */
+    try{ [].forEach.call(document.querySelectorAll('img.logo'), function(i){ if(i.decode) i.decode(); }); }catch(e){}
 
     var DUR=5700, HOLD=5000;
     function frame(now){
