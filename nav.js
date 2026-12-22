@@ -13,7 +13,7 @@
     if(top.querySelector('.pf-nav')) return;
     var nav=document.createElement('nav');
     nav.className='pf-nav'; nav.setAttribute('aria-label','Sections');
-    [['Home','#top'],['Work','#work'],['About','#about'],['Services','#services'],['Process','#process'],['Contact','#contact']].forEach(function(it){
+    [['Home','#hero'],['Work','#work'],['Services','#services'],['Process','#process'],['About','#about'],['FAQ','#faq'],['Contact','#contact']].forEach(function(it){
       var a=document.createElement('a'); a.className='pf-nav-link'; a.href=it[1]; a.textContent=it[0]; nav.appendChild(a);
     });
     var cv=document.createElement('a'); cv.className='pf-nav-cv'; cv.href='./Hossam_Ali_CV.pdf'; cv.setAttribute('download','Hossam_Ali_CV.pdf');
@@ -31,8 +31,9 @@
     if(bar&&!document.getElementById('top')){bar.id='top';}
   }
   function tagIds(){
+    var hero=document.querySelector('.pf-hero'); if(hero&&!hero.id) hero.id='hero';
     var secs=[].slice.call(document.querySelectorAll('.pf > *'));
-    [['services','Skills & Tools'],['process','Creative process'],['about','The person behind the pixels']].forEach(function(p){
+    [['services','Skills & Tools'],['process','Creative process'],['about','The person behind the pixels'],['faq','Questions, answered']].forEach(function(p){
       if(document.getElementById(p[0])) return;
       for(var i=0;i<secs.length;i++){ if((secs[i].textContent||'').slice(0,400).indexOf(p[1])>-1){ secs[i].id=p[0]; return; } }
     });
@@ -171,7 +172,7 @@
     while(e&&e!==document.body){var cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+4)return e;e=e.parentElement;}
     return null;
   }
-  var ACTIVE=['top','work','about','services','process','contact'];
+  var ACTIVE=['hero','work','services','process','about','faq','contact'];
   function setActive(id){
     var links=document.querySelectorAll('.pf-nav-link');
     for(var i=0;i<links.length;i++){links[i].classList.toggle('is-active',links[i].getAttribute('href')==='#'+id);}
@@ -184,8 +185,8 @@
     /* measure each section inside the scroller's own content, so a sticky header at the
        viewport top cannot win the comparison for the whole page */
     for(var i=0;i<ACTIVE.length;i++){
-      /* #top is the sticky header, whose rect never moves; measure the hero instead */
-      var el=ACTIVE[i]==='top'?document.querySelector('.pf-hero'):document.getElementById(ACTIVE[i]);
+      /* the hero carries the id now, so Home measures the hero itself */
+      var el=document.getElementById(ACTIVE[i]);
       if(!el) continue;
       var t=el.getBoundingClientRect().top-top+st;
       if(t<=line && t>best){ best=t; cur=ACTIVE[i]; }
@@ -202,6 +203,21 @@
       var a=e.target.closest&&e.target.closest('.pf-nav-link');
       if(a&&a.getAttribute('href')&&a.getAttribute('href').charAt(0)==='#'){ setActive(a.getAttribute('href').slice(1)); }
     },true);
+  }
+
+  /* the FAQ accordion changes the page height, so the active link is measured
+     again after every toggle and whenever that section resizes. Without this
+     an expanded answer could leave the nav pointing at the section above it. */
+  function spyAfterLayout(){
+    var faq=document.getElementById('faq');
+    if(!faq||faq.dataset.pfSpy==='1') return;
+    faq.dataset.pfSpy='1';
+    document.addEventListener('click',function(e){
+      if(e.target.closest&&e.target.closest('.pf-faq-q')){
+        setTimeout(followScroll,60); setTimeout(followScroll,320); setTimeout(followScroll,700);
+      }
+    },true);
+    if(window.ResizeObserver){ new ResizeObserver(function(){ followScroll(); }).observe(faq); }
   }
 
   /* hash jumps land before the app has settled, so re-apply the position once it has */
@@ -344,7 +360,79 @@
       else document.querySelector('.pf').appendChild(wrap);
     }
 
+    /* ---- Dec 22 2026: two content changes, made before anything counts the
+       collection. Dreem and Dreem Fit are separate cards now, and Care joins
+       the Cavilo cards. The compiled build only knows the projects it shipped
+       with, so a new card forwards its click to the project that holds its
+       work: the Dreem set for the two Dreem cards, the Cavilo gallery for Care. */
+    function cardNamed(re){
+      var found=null;
+      [].slice.call(grid.querySelectorAll('.pf-work-card')).forEach(function(c){
+        var n=c.querySelector('.pf-work-name');
+        if(n&&re.test(n.textContent.replace(/\s+/g,' ').trim())) found=c;
+      });
+      return found;
+    }
+    function newCard(src,opt){
+      var b=src.cloneNode(true);
+      b.removeAttribute('data-pfcard');
+      b.setAttribute('aria-label','Open '+opt.name+' project');
+      var nm=b.querySelector('.pf-work-name'); if(nm) nm.textContent=opt.name;
+      var tg=b.querySelector('.pf-work-tag'); if(tg&&opt.tag) tg.textContent=opt.tag;
+      var ds=b.querySelector('.pf-work-desc'); if(ds&&opt.desc) ds.textContent=opt.desc;
+      var im=b.querySelector('img');
+      if(im&&opt.img){ im.removeAttribute('srcset'); im.setAttribute('src',opt.img); im.setAttribute('loading','lazy'); }
+      if(im&&opt.alt) im.setAttribute('alt',opt.alt);
+      var vw=b.querySelector('.pf-work-view'); if(vw) vw.textContent='View Project \u2197';
+      var open=('open' in opt)?opt.open:src;
+      if(open) b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open.click(); });
+      var wrap=document.createElement('div');
+      wrap.className='pf-reveal pf-in';
+      wrap.style.transitionDelay='0ms';
+      wrap.appendChild(b);
+      return wrap;
+    }
+
+    /* Dreem and Dreem Fit are two projects in the data, each with its own
+       gallery of its own brand's images. The cards only need the artwork from
+       his Drive folders and the campaign line. */
+    function dressDreemCard(name,img,desc,alt){
+      var c=cardNamed(new RegExp('^'+name+'$'));
+      if(!c) return null;
+      var im=c.querySelector('img');
+      if(im){ im.removeAttribute('srcset'); im.setAttribute('src',img); im.setAttribute('loading','lazy'); im.setAttribute('alt',alt); }
+      var ds=c.querySelector('.pf-work-desc'); if(ds) ds.textContent=desc;
+      c.setAttribute('aria-label','Open '+name+' project');
+      return c;
+    }
+    dressDreemCard('Dreem','./assets/dreem-post9.webp','Pancake mix campaign','Dreem pancake mix campaign visual');
+    dressDreemCard('Dreem Fit','./assets/dreemfit-photo3.webp','Fit pancake mix campaign','Dreem Fit pancake mix campaign visual');
+dressDreemCard('Care','./assets/care-p10.webp','Body care campaign, Cavilo','Care body care campaign visual');
+
+    /* page one in the order he set: Pura Dor, Sleek, Care / Dreem, Wonder,
+       Ahlawy Dueto. Everything else keeps the order it already had. */
+    (function(){
+      var want=['Pura Dor','Sleek','Care','Dreem','Wonder','Ahlawy Dueto'];
+      var nameOf=function(w){ var n=w.querySelector('.pf-work-name'); return n?n.textContent.replace(/\s+/g,' ').trim():''; };
+      var cells=[].slice.call(grid.children);
+      var first=[], rest=[];
+      cells.forEach(function(w){ var nm=nameOf(w); if(want.indexOf(nm)>-1) first.push({nm:nm,w:w}); else rest.push(w); });
+      if(first.length!==want.length) return;
+      first.sort(function(a,b){ return want.indexOf(a.nm)-want.indexOf(b.nm); });
+      first.map(function(o){ return o.w; }).concat(rest).forEach(function(w){ grid.appendChild(w); });
+    })();
+
     var cards=[].slice.call(grid.querySelectorAll('.pf-work-card'));
+    /* Dec 22 2026: he took Matrix Cola out of the collection, so the grid holds
+       twelve projects and the third page disappears with it. The card's reveal
+       wrapper goes too, or an empty grid cell would keep its slot. */
+    cards=cards.filter(function(c){
+      var nm=c.querySelector('.pf-work-name');
+      if(!nm||!/^matrix\s*cola$/i.test(nm.textContent.replace(/\s+/g,' ').trim())) return true;
+      var wrap=c.closest('.pf-reveal')||c;
+      if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      return false;
+    });
     for(var i=0;i<cards.length;i++){
       var c=cards[i];
       var iw=c.querySelector('.pf-work-imgwrap');
@@ -395,17 +483,23 @@
       for(var i=0;i<swDots.childNodes.length;i++){ swDots.childNodes[i].classList.toggle('on', i===cur); }
     }
     function cellsOf(){ var o=[]; for(var k=0;k<cards.length;k++){ o.push(cards[k].closest('.pf-reveal')||cards[k]); } return o; }
-    function pageStart(){
-      var s=(nextBtn.__pfpage||0)*perPage;
-      if(s+perPage>cards.length) s=Math.max(0,cards.length-perPage);
-      return s;
-    }
     function applyPage(){
-      var st=pageStart();
+      /* the original grid: six projects at a time, in order, the last page shows
+         only what is left - no project is ever shown on two pages */
+      var start=(nextBtn.__pfpage||0)*perPage;
+      var pages=Math.max(1,Math.ceil(cards.length/perPage));
+      if(start>=cards.length) start=Math.max(0,(pages-1)*perPage);
       for(var k=0;k<cards.length;k++){
-        var vis=(k>=st && k<st+perPage);
+        var vis=(k>=start && k<start+perPage);
         cards[k].classList.toggle('pf-card-hidden',!vis);
         if(vis){ var rv=cards[k].closest('.pf-reveal'); if(rv) rv.classList.add('pf-in'); }
+      }
+      /* a short last page must not collapse the section: the grid keeps the
+         height of a full two-row page, measured once from the real cards */
+      if(!grid.__pfMinH){
+        var rr=getComputedStyle(grid).gridTemplateRows.split(' ').map(parseFloat).filter(function(v){return v>0;});
+        var gap=parseFloat(getComputedStyle(grid).rowGap)||0;
+        if(rr.length){ grid.__pfMinH=Math.round(rr[0]*2+gap); grid.style.minHeight=grid.__pfMinH+'px'; }
       }
       buildDots();
     }
@@ -523,7 +617,7 @@
       if(/^View Cavilo gallery$/i.test(t)){ btns[i].style.display='none'; btns[i].setAttribute('data-pfdropped','1'); }
     }
   }
-  function apply(){ selectedWork(); workHead(); dropGalleryBtn(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
+  function apply(){ selectedWork(); workHead(); dropGalleryBtn(); bleed(); tagTop(); brands(); splitEm(); swash(); placeSwash(); followScroll(); var top=document.querySelector('.pf-topbar'); if(top) buildNav(top); tagIds(); spyAfterLayout(); heroBits(); kickerBreak(); heroPager(); brandsPager(); }
   var tries=0;
   var iv=setInterval(function(){ apply(); if(++tries>40) clearInterval(iv); },350);
   window.addEventListener('resize',function(){ bleed(); placeSwash(); });
@@ -669,21 +763,30 @@
     next.addEventListener('click',function(){ taken=true; go(idx+1); stopAuto(); });
     wrap.addEventListener('pointerdown',function(){ taken=true; stopAuto(); });
     wrap.addEventListener('touchstart',function(){ taken=true; stopAuto(); },{passive:true});
-    /* Dec 15 2026: the panels stand still until two seconds after the section is
-       in front of the visitor, then advance every five seconds as before. Nothing
-       starts on page load, so nobody arrives at the hero with the carousel
-       already mid-cycle. The arrows work from the first moment and still stop
-       the autoplay for good. */
-    function restart(){
+    /* Dec 15 2026: nothing starts on page load, so nobody arrives at the hero
+       with the carousel already mid-cycle. Dec 22 2026: the moment the section
+       is in front of the visitor the panels start moving, then advance every
+       three seconds. The arrows work from the first moment and still stop the
+       autoplay for good. */
+    function restart(force,now){
       if(taken) return;
+      /* reduced motion: never start by itself; a visitor can still press play */
+      if(!force && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       stopAuto();
-      arm=setTimeout(function(){
-        arm=null;
+      function begin(){
         if(taken) return;
         go(idx+1);
-        timer=setInterval(function(){ go(idx+1); },5000);
-      },2000);
+        timer=setInterval(function(){ go(idx+1); },3000);
+      }
+      /* in view: the show moves straight away with no idle beat first; a resume
+         after a hover or a focus visit keeps its short pause on the way out */
+      if(now){ begin(); return; }
+      arm=setTimeout(function(){ arm=null; begin(); },2000);
     }
+    /* the polish layer builds the play/pause control from this API */
+    wrap.__cav={ pause:stopAuto, resume:function(){ taken=false; restart(true); },
+                 isPlaying:function(){ return !taken&&(!!timer||!!arm); },
+                 isTaken:function(){ return taken; } };
     window.addEventListener('resize',size);
     /* the page zoom settles after load, so keep the panels in step with the real width */
     if(window.ResizeObserver){
@@ -694,7 +797,7 @@
     /* the clock starts when the section first comes into view, not on load */
     (function(){
       var sec=wrap.closest('section')||wrap, armed=false;
-      function armAuto(){ if(armed) return; armed=true; restart(); }
+      function armAuto(){ if(armed) return; armed=true; restart(false,true); }
       if(!window.IntersectionObserver){ armAuto(); return; }
       var io=new IntersectionObserver(function(es){
         for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ io.disconnect(); armAuto(); break; } }
@@ -912,15 +1015,10 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
         img.style.width='calc(1920px / var(--pfz))';
         img.style.height='calc(1080px / var(--pfz))';
       }
-      /* his background as a window-wide layer, because the artboard is letterboxed */
-      var root=document.getElementById('root');
-      if(root){
-        var bg=document.getElementById('pf-aboutbg');
-        if(!bg){ bg=document.createElement('div'); bg.id='pf-aboutbg'; bg.setAttribute('aria-hidden','true'); root.insertBefore(bg,root.firstChild); }
-        var rr=root.getBoundingClientRect();
-        bg.style.setProperty('top',(r.top-rr.top+root.scrollTop).toFixed(1)+'px','important');
-        bg.style.setProperty('height',r.height.toFixed(1)+'px','important');
-      }
+      /* Dec 22 2026: he removed the red-arcs background layer, so it is no longer
+         created here; the portrait layer and the quote keep their own positions */
+      var staleBg=document.getElementById('pf-aboutbg');
+      if(staleBg&&staleBg.parentNode) staleBg.parentNode.removeChild(staleBg);
       var motto=sec.querySelector('.pf-about-motto');
       if(motto&&motto.offsetParent){
         var pr=motto.offsetParent.getBoundingClientRect();

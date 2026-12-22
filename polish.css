@@ -1,0 +1,117 @@
+/* ============================================================================
+   Desktop V2 — isolated polish layer (experimental preview, not live)
+   Loaded last so it can adjust the build without touching the compiled bundle.
+   Every numbered block is independent: delete one block to revert that change.
+   Hero and Contact typography are deliberately NOT touched here.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   A3 · visible keyboard focus
+   The build had no :focus-visible styling of its own, so keyboard users could
+   not see where they were. One ring, brand red, on every interactive element.
+   ------------------------------------------------------------------------- */
+:where(.pf, .pf-topbar) :is(a, button, [tabindex], input, textarea, select, summary):focus-visible,
+.pf-nav :is(a, button):focus-visible,
+.pf-c2-panel :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid #ff2d3f;
+  outline-offset: 3px;
+}
+#root:focus-visible {
+  outline: 2px solid rgba(255, 45, 63, .7);
+  outline-offset: -3px;
+}
+
+/* ---------------------------------------------------------------------------
+   C1 · typography consistency (sections other than Hero and Contact)
+
+   Role scale in use after this pass (desktop, 1920 artboard):
+     section label / eyebrow   23.04px  .file-group-label
+     sub-section eyebrow       16px     .pf-subhead
+     section heading           60px     .file-group-heading
+     brands lockup heading     40px     (deliberately scaled block, left alone)
+     body / supporting text    18–19px  .file-p, .pf-faq-a-in, .pf-step-detail
+     section intro paragraph   15px     .pf-work-intro, .pf-brands-para
+     card title                26.88px  .pf-work-name
+     card metadata             10.5px / 13.5px  .pf-work-tag / .pf-work-desc
+     footer                    14px     .file-closing
+   Only the four deviations below were changed; everything else already matched.
+   ------------------------------------------------------------------------- */
+
+/* Level A - the section eyebrow. "Creative process" and "Good to know" were
+   the only two rendered in mixed case with 0.23px tracking; every other
+   section eyebrow is uppercase at 3.6864px. They now share one treatment.
+   (The brands lockup keeps its own uniformly scaled eyebrow.) */
+.pf :is(.file-group-label, .pf-subhead):not(.pf-brands-lockup .file-group-label) {
+  font-size: 23.04px;
+  line-height: 32.256px;
+  font-weight: 500;
+  letter-spacing: 3.6864px;
+  text-transform: uppercase;
+}
+
+/* FAQ questions sat on a 20px line-height against a 22px font, so a question
+   that wraps (narrow windows) had its lines touching. 1.3 keeps them apart. */
+.pf-faq-q { line-height: 1.3; }
+
+/* About body text was set at 1.33 leading while every other body paragraph on
+   the page sits at 1.47–1.55. Brought to 1.5. */
+.pf .file-p { line-height: 1.5; }
+
+/* The Selected Work intro paragraph used 1.55 leading; the same role in the
+   brands section uses 1.5. Matched. */
+.pf-work-intro { line-height: 1.5; }
+
+/* The featured Cavilo card was the only card whose title was 24px while the
+   other twelve cards use 26.88px. Matched to the majority. */
+.pf-work-card .pf-work-name,
+.pf-work-featured .pf-work-name { font-size: 26.88px; }
+
+/* ---------------------------------------------------------------------------
+   B5 · Contact step 1: Next Step waits for a choice
+   ------------------------------------------------------------------------- */
+.pf-c2-next[disabled] {
+  opacity: .42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------------------
+   C2 · Brands marquee: stand still when the visitor asked for less motion
+   (the edge fade and the hover pause already exist in the build)
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pf-brandtrack { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   C4 · About: editorial two-column composition
+   Left ~40% keeps his portrait layer and the quote beneath it. The right column
+   (heading, biography, work experience) runs out to the page's right gutter
+   instead of stopping at 1331px and leaving 590px empty. The section's 1080px
+   height, its scroll snap and the portrait file are untouched.
+   ------------------------------------------------------------------------- */
+body .pf > section:has(.pf-about-grid) .pf-about {
+  width: calc(1157px / var(--pfz)) !important;    /* 691 -> 1848 = 60% of the artboard */
+}
+body .pf > section:has(.pf-about-grid) .file-text .file-p {
+  max-width: calc(700px / var(--pfz)) !important; /* wider measure than 640, still readable */
+}
+body .pf > section:has(.pf-about-grid) .file-rows,
+body .pf > section:has(.pf-about-grid) .file-row {
+  width: calc(1157px / var(--pfz)) !important;    /* dates ride the far right edge */
+}
+body .pf > section:has(.pf-about-grid) .file-row + .file-row .file-row-body {
+  border-top: 1px solid rgba(255, 255, 255, .07) !important;
+  padding-top: calc(14px / var(--pfz)) !important;
+}
+body .pf > section:has(.pf-about-grid) .pf-about-photo {
+  transform: scale(1.06) !important;              /* a touch more presence ... */
+  transform-origin: 20% 49% !important;           /* ... anchored on the subject */
+}
+body .pf > section:has(.pf-about-grid) .file-group-heading {
+  width: auto !important;                         /* the box was narrower than the 60px text */
+}
+body .pf > section:has(.pf-about-grid) .file-group-heading::before,
+body .pf > section:has(.pf-about-grid) .file-group-heading::after {
+  font-size: 60px !important;                     /* the Level B size used everywhere else */
+}

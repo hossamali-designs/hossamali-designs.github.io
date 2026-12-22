@@ -2524,11 +2524,11 @@ body .pf>section.file-group:has(.pf-about-grid){height:var(--pg,720px)!important
 #pf-sky{
   position:absolute;top:0;left:0;width:100vw;height:1080px;min-height:100vh;z-index:0;
   pointer-events:none;
-  background-color:#000;
-  background-image:url(./assets/opt/hero-sky.webp);
+  background-color:#050000;
+  background-image:url(./assets/opt/hero-sky-4k.webp?v=4bd72f21);
   background-repeat:no-repeat;
   background-size:cover;
-  background-position:right center;
+  background-position:center right;
 }
 body{background-color:#000}
 main.file-card{background-color:transparent!important}
